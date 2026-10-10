@@ -1,5 +1,47 @@
 [
   {
+    "id": "tip-1791628488029",
+    "creatorId": "shubham",
+    "tipperName": "NumberLeaker",
+    "amount": 50,
+    "message": "Call my sister at nine eight two zero one two three four five six",
+    "timestamp": "2026-10-10T10:34:48.029Z",
+    "status": "PENDING_MODERATION",
+    "score": 90,
+    "flag": "PHONE_NUMBER_LEAK",
+    "flagReason": "Privacy violation: Spelled-out Phone Leak (9820123456)",
+    "paymentMode": "Direct UPI",
+    "txnId": "UPI273237952267"
+  },
+  {
+    "id": "tip-1791628488025",
+    "creatorId": "shubham",
+    "tipperName": "TrollUser",
+    "amount": 50,
+    "message": "gg bro keep grinding",
+    "timestamp": "2026-10-10T10:34:48.025Z",
+    "status": "APPROVED",
+    "score": 92,
+    "flag": "HINGLISH_PROFANITY",
+    "flagReason": "Profanity / abusive language detected: \"behenkelode\"",
+    "paymentMode": "Direct UPI",
+    "txnId": "UPI625463423095"
+  },
+  {
+    "id": "tip-1791628488020",
+    "creatorId": "shubham",
+    "tipperName": "Aarav VIP",
+    "amount": 100,
+    "message": "Insane 1v4 clutch brother! Much love ❤️",
+    "timestamp": "2026-10-10T10:34:48.020Z",
+    "status": "APPROVED",
+    "score": 0,
+    "flag": "CLEAN",
+    "flagReason": "No abusive language, phone leaks, or links detected",
+    "paymentMode": "Direct UPI",
+    "txnId": "UPI195070980176"
+  },
+  {
     "id": "tip-1791620472205",
     "creatorId": "shubham",
     "tipperName": "NumberLeaker",

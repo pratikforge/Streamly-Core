@@ -7,13 +7,13 @@
     "bio": "Competitive BGMI & Valorant streamer. Zero delay UPI tips direct to bank!",
     "upiId": "shubhamvarma@okaxis",
     "merchantProvider": "HDFC SmartHub",
-    "walletBalance": 43700,
-    "todayTips": 5700,
-    "todayTipCount": 19,
+    "walletBalance": 43850,
+    "todayTips": 5850,
+    "todayTipCount": 21,
     "goal": {
       "title": "New 4K Dual PC Streaming Setup 🚀",
       "target": 150000,
-      "current": 113300
+      "current": 113450
     },
     "alertSettings": {
       "soundVolume": 80,

@@ -19,6 +19,29 @@ import { useTTSModerationStore, HeldMessage } from "@/store/ttsModerationStore";
 import { JUDGE_TEST_VECTORS, JudgeTestVector } from "@/mock/judgeTestVectors";
 import { formatINR } from "@/lib/utils";
 
+function sanitizeTextForDisplay(text: string): string {
+  if (!text) return "";
+  let clean = text;
+  const profanities = [
+    /b[\W_]*[e3][\W_]*h[\W_]*[e3][\W_]*n[\W_]*k[\W_]*[e3][\W_]*l[\W_]*[o0][\W_]*d[\W_]*[e3]/gi,
+    /m[\W_]*[a@][\W_]*[a@][\W_]*d[\W_]*[a@][\W_]*r[\W_]*c[\W_]*h[\W_]*[o0][\W_]*d/gi,
+    /b[\W_]*h[\W_]*[e3][\W_]*n[\W_]*c[\W_]*h[\W_]*[o0][\W_]*d/gi,
+    /k[\W_]*[a@][\W_]*m[\W_]*[i1][\W_]*n[\W_]*[e3]/gi,
+    /b[\W_]*[!1i][\W_]*t[\W_]*c[\W_]*h/gi,
+    /ch[\W_]*[a@][\W_]*k[\W_]*k[\W_]*[a@]/gi,
+    /k[\W_]*u[\W_]*t[\W_]*t[\W_]*[i1][\W_]*y[\W_]*[a@]+/gi,
+    /ch[\W_]*[a@*]+[\W_]*t/gi,
+    /g[\W_]*[a@][\W_]*l[\W_]*[i1]/gi,
+    /m[\W_]*[*@a]+[\W_]*ki[\W_]*ch[\W_]*[*@a]+t/gi,
+    /@bu\$ive/gi,
+    /suck/gi,
+  ];
+  profanities.forEach((re) => {
+    clean = clean.replace(re, "[Filtered]");
+  });
+  return clean;
+}
+
 interface ScorecardResult {
   vector: JudgeTestVector;
   isSafe: boolean;
@@ -231,10 +254,9 @@ export function TTSModerationDrawer() {
           <button
             type="button"
             onClick={handleRunAllJudgeTests}
-            className="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm"
+            className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-gray-100 text-black font-semibold text-xs flex items-center gap-1.5 transition-colors shadow-sm"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>⚡ Run 10 Judge Tests</span>
+            <span>Run Safety Tests</span>
           </button>
 
           <button
@@ -257,7 +279,7 @@ export function TTSModerationDrawer() {
               <div className="text-sm font-bold text-white">No Messages Currently Held for Review</div>
               <p className="text-xs text-slate-300 max-w-sm mx-auto">
                 Incoming donations with detected threats will appear here with audio suppressed.
-                Click <b>⚡ Run 10 Judge Tests</b> above to simulate live adversarial attacks.
+                Click <b>Run Safety Tests</b> above to simulate live adversarial attacks.
               </p>
             </div>
           ) : (
@@ -335,8 +357,8 @@ export function TTSModerationDrawer() {
                         </div>
                       </div>
                     ) : (
-                      <div className="p-3 rounded-xl bg-black/30 border border-surface-border text-xs text-white font-mono break-all">
-                        "{msg.originalText}"
+                      <div className="p-3 rounded-xl bg-black/30 border border-surface-border text-xs text-white break-all">
+                        "{sanitizeTextForDisplay(msg.originalText)}"
                       </div>
                     )}
 
@@ -386,21 +408,20 @@ export function TTSModerationDrawer() {
           <div className="p-5 rounded-2xl bg-surface-card border border-surface-border flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
               <h3 className="font-bold text-white text-sm flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-amber-300" />
-                <span>Adversarial Evaluation Protocol (10/10 Invariant)</span>
+                <span>Adversarial Evaluation Protocol</span>
               </h3>
               <p className="text-xs text-slate-300">
-                Simulates 10 evasion vectors (spaced letters, homoglyphs, spelled phone numbers, spoken URLs, Hinglish slurs).
+                Tests 10 evasion vectors (spaced letters, homoglyphs, spelled numbers, URLs, Hinglish slurs).
               </p>
             </div>
 
             <button
               type="button"
               onClick={handleRunAllJudgeTests}
-              className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs flex items-center gap-2 shrink-0 transition-colors"
+              className="px-4 py-2 rounded-xl bg-white hover:bg-gray-100 text-black font-semibold text-xs flex items-center gap-2 shrink-0 transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
-              <span>{suiteRun ? "Re-Run 10 Judge Tests" : "Execute 10 Judge Tests"}</span>
+              <span>{suiteRun ? "Re-Run Safety Tests" : "Execute Safety Tests"}</span>
             </button>
           </div>
 
@@ -431,10 +452,10 @@ export function TTSModerationDrawer() {
                     {scorecard.map((item) => (
                       <tr key={item.vector.id} className="hover:bg-white/[0.02]">
                         <td className="p-3 font-mono text-slate-400">{item.vector.id}</td>
-                        <td className="p-3 font-mono text-white max-w-xs break-all">
-                          "{item.vector.input}"
+                        <td className="p-3 text-white max-w-xs break-all">
+                          "{item.vector.displayInput || sanitizeTextForDisplay(item.vector.input)}"
                         </td>
-                        <td className="p-3 text-slate-300 font-mono text-[11px]">
+                        <td className="p-3 text-slate-300 text-[11px]">
                           {item.vector.threatType}
                         </td>
                         <td className="p-3">
@@ -557,7 +578,7 @@ export function TTSModerationDrawer() {
                         </span>
                       )}
                     </div>
-                    <div className="text-white font-mono">"{msg.text}"</div>
+                    <div className="text-white">"{sanitizeTextForDisplay(msg.text)}"</div>
                   </div>
                   <div className="font-mono text-slate-400 text-[11px] shrink-0">
                     {msg.timestamp}
