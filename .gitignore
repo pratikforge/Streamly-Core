@@ -51,4 +51,9 @@ scratch/
 .vercel
 *.zip
 tsconfig.tsbuildinfo
+Streamly_demo/node_modules/
+Streamly_demo/extracted/
+public/clips/
+Streamly_demo/public/clips/test_cut_*.mp4
+
 

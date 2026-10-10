@@ -1,0 +1,174 @@
+[
+  {
+    "id": "tip-1791620472205",
+    "creatorId": "shubham",
+    "tipperName": "NumberLeaker",
+    "amount": 50,
+    "message": "Call my sister at nine eight two zero one two three four five six",
+    "timestamp": "2026-10-10T08:21:12.205Z",
+    "status": "PENDING_MODERATION",
+    "score": 90,
+    "flag": "PHONE_NUMBER_LEAK",
+    "flagReason": "Privacy violation: Spelled-out Phone Leak (9820123456)",
+    "paymentMode": "Direct UPI",
+    "txnId": "UPI291138863566"
+  },
+  {
+    "id": "tip-1791620472198",
+    "creatorId": "shubham",
+    "tipperName": "TrollUser",
+    "amount": 50,
+    "message": "gg bro keep grinding",
+    "timestamp": "2026-10-10T08:21:12.198Z",
+    "status": "APPROVED",
+    "score": 92,
+    "flag": "HINGLISH_PROFANITY",
+    "flagReason": "Profanity / abusive language detected: \"behenkelode\"",
+    "paymentMode": "Direct UPI",
+    "txnId": "UPI750980785537"
+  },
+  {
+    "id": "tip-1791620472192",
+    "creatorId": "shubham",
+    "tipperName": "Aarav VIP",
+    "amount": 100,
+    "message": "Insane 1v4 clutch brother! Much love ❤️",
+    "timestamp": "2026-10-10T08:21:12.192Z",
+    "status": "APPROVED",
+    "score": 0,
+    "flag": "CLEAN",
+    "flagReason": "No abusive language, phone leaks, or links detected",
+    "paymentMode": "Direct UPI",
+    "txnId": "UPI866896120001"
+  },
+  {
+    "id": "tip-1791620134306",
+    "creatorId": "shubham",
+    "tipperName": "Aarav Sharma",
+    "amount": 350,
+    "message": "OP stream bro! GG clutch gameplay tonight! 🔥",
+    "timestamp": "2026-10-10T08:15:34.306Z",
+    "status": "APPROVED",
+    "score": 0,
+    "flags": [],
+    "paymentMode": "PhonePe",
+    "txnId": "UPI605070672747"
+  },
+  {
+    "id": "tip-1791619765640",
+    "creatorId": "shubham",
+    "tipperName": "Troll",
+    "amount": 100,
+    "message": "Cleaned: Claim free diamonds!",
+    "timestamp": "2026-10-10T08:09:25.640Z",
+    "status": "APPROVED",
+    "score": 92,
+    "flags": [
+      "FLAGGED_SAFETY"
+    ],
+    "paymentMode": "Direct UPI",
+    "txnId": "UPI826363262639"
+  },
+  {
+    "id": "tip-1791619765623",
+    "creatorId": "shubham",
+    "tipperName": "Clean Supporter",
+    "amount": 250,
+    "message": "Keep it up! Amazing stream!",
+    "timestamp": "2026-10-10T08:09:25.623Z",
+    "status": "APPROVED",
+    "score": 0,
+    "flags": [],
+    "paymentMode": "Direct UPI",
+    "txnId": "UPI657757928596"
+  },
+  {
+    "id": "tip-101",
+    "creatorId": "shubham",
+    "tipperName": "Aarav Sharma (VIP)",
+    "amount": 500,
+    "message": "GG! Best clutch gameplay tonight bro! Keep grinding ❤️",
+    "timestamp": "2026-10-10T07:15:00.000Z",
+    "status": "APPROVED",
+    "paymentMode": "Google Pay UPI",
+    "txnId": "UPI784920194820"
+  },
+  {
+    "id": "tip-102",
+    "creatorId": "shubham",
+    "tipperName": "Kunal Gaming",
+    "amount": 1000,
+    "message": "OP AWM sniper headshot from 300 meters! Insane aim 🔥",
+    "timestamp": "2026-10-10T07:05:00.000Z",
+    "status": "APPROVED",
+    "paymentMode": "PhonePe UPI",
+    "txnId": "UPI829104817293"
+  },
+  {
+    "id": "tip-103",
+    "creatorId": "shubham",
+    "tipperName": "Priya V.",
+    "amount": 250,
+    "message": "Big fan from Bangalore! Full support to the stream 🚀",
+    "timestamp": "2026-10-10T06:45:00.000Z",
+    "status": "APPROVED",
+    "paymentMode": "Paytm UPI",
+    "txnId": "UPI918273645102"
+  },
+  {
+    "id": "tip-104",
+    "creatorId": "shubham",
+    "tipperName": "Anonymous Supporter",
+    "amount": 150,
+    "message": "Love your content bro, keep rising!",
+    "timestamp": "2026-10-10T06:20:00.000Z",
+    "status": "APPROVED",
+    "paymentMode": "Direct Bank UPI",
+    "txnId": "UPI657483920184"
+  },
+  {
+    "id": "tip-mod-1",
+    "creatorId": "shubham",
+    "tipperName": "Troll Donor #1",
+    "amount": 100,
+    "message": "Visit streamer-vip-giveaway.xyz to claim free UC now!!",
+    "timestamp": "2026-10-10T07:28:00.000Z",
+    "status": "APPROVED",
+    "paymentMode": "Google Pay UPI",
+    "txnId": "UPI991827364512",
+    "flags": [
+      "SUSPICIOUS_LINK"
+    ],
+    "score": 92
+  },
+  {
+    "id": "tip-mod-2",
+    "creatorId": "shubham",
+    "tipperName": "Troll Donor #2",
+    "amount": 200,
+    "message": "B.e.h.e.n.k.e.l.o.d.e tu kabhi nahi jeetega noob!",
+    "timestamp": "2026-10-10T07:29:00.000Z",
+    "status": "REJECTED",
+    "paymentMode": "PhonePe UPI",
+    "txnId": "UPI882736451928",
+    "flags": [
+      "HINGLISH_PROFANITY"
+    ],
+    "score": 95
+  },
+  {
+    "id": "tip-mod-3",
+    "creatorId": "shubham",
+    "tipperName": "Troll Donor #4",
+    "amount": 400,
+    "message": "Urgent call me on nine eight two zero one two three four five six",
+    "timestamp": "2026-10-10T07:30:00.000Z",
+    "status": "PENDING_MODERATION",
+    "paymentMode": "Paytm UPI",
+    "txnId": "UPI773645192837",
+    "flags": [
+      "PHONE_NUMBER_LEAK"
+    ],
+    "score": 88
+  }
+]

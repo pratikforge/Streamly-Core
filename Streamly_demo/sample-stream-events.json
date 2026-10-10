@@ -1,0 +1,47 @@
+{
+  "streamTitle": "Vibrathon 2026 Finals - BGMI Grand Finals Clutch Moments",
+  "streamDurationSeconds": 900,
+  "chatEvents": [
+    { "time": 10, "user": "Ninja99", "text": "let's go boys!" },
+    { "time": 25, "user": "Karan_Gamer", "text": "who are we playing against?" },
+    { "time": 135, "user": "Viper", "text": "wait he is alone against 4" },
+    { "time": 138, "user": "Aman", "text": "no way he survives this" },
+    { "time": 140, "user": "Rohan", "text": "KNOCKED ONE!" },
+    { "time": 141, "user": "Simran", "text": "KNOCKED TWO OMG OMG" },
+    { "time": 142, "user": "ProSniper", "text": "CLUTCH CLUTCH CLUTCH 🔥🔥🔥" },
+    { "time": 143, "user": "Karan", "text": "POG POG POG POG" },
+    { "time": 144, "user": "Rahul", "text": "WHAT A CLUTCH HE DID IT" },
+    { "time": 145, "user": "Kabir", "text": "GOD LEVEL GAMEPLAY OP OP OP" },
+    { "time": 146, "user": "Sneha", "text": "INSANE REFLEXES BRO 🔥" },
+    { "time": 147, "user": "GamerBoy", "text": "CLIP IT CLIP IT NOW!!!" },
+    { "time": 148, "user": "Vikram", "text": "W W W W W IN THE CHAT" },
+    { "time": 149, "user": "Ankit", "text": "BIGGEST CLUTCH OF THE TOURNAMENT" },
+    { "time": 150, "user": "Divya", "text": "gg wp brother" },
+    { "time": 340, "user": "Karan", "text": "big donations coming in" },
+    { "time": 342, "user": "Rohan", "text": "check the alert screen!" },
+    { "time": 345, "user": "Aarav", "text": "sent 2500 rupees bro keep going!" },
+    { "time": 348, "user": "Vikram", "text": "another 2000 from Shreya!" },
+    { "time": 350, "user": "Aditya", "text": "donation rain today 🔥" },
+    { "time": 505, "user": "Tanmay", "text": "how much left for goal?" },
+    { "time": 508, "user": "Karan", "text": "only 1000 rupees left!" },
+    { "time": 510, "user": "Siddharth", "text": "GOAL REACHED 50K UNLOCKED!!!" },
+    { "time": 512, "user": "Pooja", "text": "CONGRATS ON 50K GOAL 🎉🎉🎉" },
+    { "time": 514, "user": "Dev", "text": "party time streamer!" },
+    { "time": 515, "user": "Manoj", "text": "W GOAL COMPLETE" },
+    { "time": 730, "user": "Aryan", "text": "watch this sniper angle" },
+    { "time": 732, "user": "Samir", "text": "HEADSHOT THROUGH SMOKE!!!" },
+    { "time": 734, "user": "Neeraj", "text": "NO SCOPE HEADSHOT GG" },
+    { "time": 735, "user": "Kartik", "text": "REPORT HIM HACKER LEVEL HAHA" },
+    { "time": 736, "user": "Deepak", "text": "FIRE PLAY OP 🔥🔥🔥" }
+  ],
+  "donationEvents": [
+    { "time": 144, "amount": 1000, "tipperName": "Vipul", "message": "INSANE CLUTCH BRO take this 1000!" },
+    { "time": 342, "amount": 2500, "tipperName": "Aarav Sharma", "message": "GG! Best gameplay in tournament!" },
+    { "time": 345, "amount": 2000, "tipperName": "Shreya Kapoor", "message": "Love from Mumbai ❤️" },
+    { "time": 348, "amount": 2000, "tipperName": "Kunal Verma", "message": "Keep smashing it bro!" },
+    { "time": 510, "amount": 1000, "tipperName": "Devansh", "message": "50K Goal complete celebration!" }
+  ],
+  "goalEvents": [
+    { "time": 510, "title": "New GPU Fund Goal", "target": 50000, "achieved": true }
+  ]
+}

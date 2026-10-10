@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -16,20 +16,26 @@ import {
   Bell,
   Settings,
   ShieldCheck,
+  ShieldAlert,
   ArrowUpRight,
   Sparkles,
   Layers,
   Sliders,
   DollarSign,
   Download,
+  Film,
 } from "lucide-react";
 import { useStreamlyStore } from "@/store";
 import { formatINR } from "@/lib/utils";
+import { HighlightSection } from "@/components/dashboard/HighlightSection";
+import { TTSModerationDrawer } from "@/components/dashboard/TTSModerationDrawer";
+import { useTTSModerationStore } from "@/store/ttsModerationStore";
+import { JUDGE_TEST_VECTORS } from "@/mock/judgeTestVectors";
 
 export default function DashboardPage() {
   const { currentCreator, triggerDemoAlert } = useStreamlyStore();
   
-  const [activeTab, setActiveTab] = useState<"OVERVIEW" | "WIDGETS" | "SETTINGS" | "GOALS">("OVERVIEW");
+  const [activeTab, setActiveTab] = useState<"OVERVIEW" | "HIGHLIGHTS" | "TTS_SAFETY" | "WIDGETS" | "SETTINGS" | "GOALS">("OVERVIEW");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [testSent, setTestSent] = useState<string | null>(null);
 
@@ -119,6 +125,23 @@ export default function DashboardPage() {
     setTimeout(() => setGoalSaved(false), 2500);
   };
 
+  const handleLoadJudgeDemo = () => {
+    // 1. Switch to Highlights tab so judge sees instant highlight generation
+    setActiveTab("HIGHLIGHTS");
+
+    // 2. Hydrate TTS Moderation queue with the 10 tricky test vectors
+    const { screenAndProcess, clearQueues } = useTTSModerationStore.getState();
+    clearQueues();
+    JUDGE_TEST_VECTORS.forEach((vector, idx) => {
+      screenAndProcess({
+        id: `judge-${idx + 1}`,
+        donorName: `Troll Donor #${idx + 1}`,
+        amount: (idx + 1) * 100,
+        text: vector.input,
+      });
+    });
+  };
+
   const recentTips = [
     { id: "TXN_784920", name: "Aarav Sharma", amount: 500, time: "2 mins ago", msg: "GG! Best clutch gameplay!", status: "SETTLED" },
     { id: "TXN_784919", name: "Kunal Gaming", amount: 1000, time: "14 mins ago", msg: "Op sniper shot!", status: "SETTLED" },
@@ -151,6 +174,41 @@ export default function DashboardPage() {
         </div>
 
         <div className="flex items-center gap-3">
+          {/* ⚡ Global 1-Click Judge Demo Preset Button */}
+          <button
+            type="button"
+            onClick={handleLoadJudgeDemo}
+            className="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-black flex items-center gap-1.5 transition-all shadow-sm active:scale-95 cursor-pointer"
+            title="Hydrates both AI Highlights & TTS Safety Filter with Judge Demo Data"
+          >
+            <Zap className="w-3.5 h-3.5 fill-black" />
+            <span>⚡ Load Judge Demo</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("HIGHLIGHTS")}
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
+              activeTab === "HIGHLIGHTS"
+                ? "bg-brand-600 text-white shadow-purple-glow"
+                : "bg-surface-card hover:bg-surface-cardHover text-gray-200 border border-surface-border"
+            }`}
+          >
+            <Film className="w-3.5 h-3.5 text-brand-400" />
+            <span>Highlights</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("TTS_SAFETY")}
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
+              activeTab === "TTS_SAFETY"
+                ? "bg-brand-600 text-white shadow-purple-glow"
+                : "bg-surface-card hover:bg-surface-cardHover text-gray-200 border border-surface-border"
+            }`}
+          >
+            <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
+            <span>TTS Safety</span>
+          </button>
           <Link
             href={`/creator/${creatorSlug}`}
             target="_blank"
@@ -182,6 +240,8 @@ export default function DashboardPage() {
         <div className="flex items-center gap-2 border-b border-surface-border pb-3 overflow-x-auto">
           {[
             { id: "OVERVIEW", label: "Studio Overview", icon: Radio },
+            { id: "HIGHLIGHTS", label: "AI Highlights & Clipper", icon: Film },
+            { id: "TTS_SAFETY", label: "TTS Donation Safety", icon: ShieldAlert },
             { id: "WIDGETS", label: "OBS Widget Hub", icon: Layers },
             { id: "GOALS", label: "Donation Goals", icon: Target },
             { id: "SETTINGS", label: "Alert & TTS Settings", icon: Sliders },
@@ -192,7 +252,7 @@ export default function DashboardPage() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all shrink-0 ${
+                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all shrink-0 cursor-pointer ${
                   active
                     ? "bg-brand-600 text-white shadow-purple-glow"
                     : "text-text-secondary hover:text-white hover:bg-surface-card"
@@ -310,7 +370,21 @@ export default function DashboardPage() {
           </div>
         )}
 
-        {/* TAB 2: OBS WIDGET HUB */}
+        {/* TAB 2: AI HIGHLIGHTS & CLIPPER */}
+        {activeTab === "HIGHLIGHTS" && (
+          <div className="space-y-6 animate-fade-in">
+            <HighlightSection />
+          </div>
+        )}
+
+        {/* TAB: TTS DONATION SAFETY & MODERATION */}
+        {activeTab === "TTS_SAFETY" && (
+          <div className="space-y-6 animate-fade-in">
+            <TTSModerationDrawer />
+          </div>
+        )}
+
+        {/* TAB 3: OBS WIDGET HUB */}
         {activeTab === "WIDGETS" && (
           <div className="space-y-6 animate-fade-in">
             <div>
