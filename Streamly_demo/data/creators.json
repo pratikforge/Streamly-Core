@@ -1,0 +1,50 @@
+{
+  "shubham": {
+    "id": "shubham",
+    "slug": "shubham",
+    "name": "Shubham Varma",
+    "avatar": "/images/avatars/rohan.jpg",
+    "bio": "Competitive BGMI & Valorant streamer. Zero delay UPI tips direct to bank!",
+    "upiId": "shubhamvarma@okaxis",
+    "merchantProvider": "HDFC SmartHub",
+    "walletBalance": 43700,
+    "todayTips": 5700,
+    "todayTipCount": 19,
+    "goal": {
+      "title": "New 4K Dual PC Streaming Setup 🚀",
+      "target": 150000,
+      "current": 113300
+    },
+    "alertSettings": {
+      "soundVolume": 80,
+      "minAmount": 20,
+      "ttsEnabled": true,
+      "ttsVoice": "hi-IN",
+      "layout": "above"
+    }
+  },
+  "casetoo": {
+    "id": "casetoo",
+    "slug": "casetoo",
+    "name": "Casetoo (Aditya Sharma)",
+    "avatar": "/images/creators/casetoo-logo.jpg",
+    "bio": "India's #1 BGMI Roaster & Gamer. 3M+ Strong! Direct UPI Tips with 0% platform delay.",
+    "upiId": "casetoo@okaxis",
+    "merchantProvider": "Paytm Business",
+    "walletBalance": 184500,
+    "todayTips": 12500,
+    "todayTipCount": 38,
+    "goal": {
+      "title": "Next-Gen 240Hz Gaming Monitors & Rig 🖥️",
+      "target": 250000,
+      "current": 184500
+    },
+    "alertSettings": {
+      "soundVolume": 85,
+      "minAmount": 50,
+      "ttsEnabled": true,
+      "ttsVoice": "hi-IN",
+      "layout": "above"
+    }
+  }
+}

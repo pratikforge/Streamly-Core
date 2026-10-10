@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OBS Leaderboard Overlay • StreamTipz</title>
+    <style>
+      body {
+        margin: 0; padding: 0; background: transparent; overflow: hidden;
+        font-family: 'Inter', system-ui, sans-serif; color: #fff;
+        width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center;
+      }
+      .ticker-box {
+        background: linear-gradient(135deg, rgba(24, 24, 27, 0.95), rgba(9, 9, 11, 0.95));
+        border: 1.5px solid rgba(245, 158, 11, 0.4);
+        border-radius: 12px; padding: 12px 20px; display: flex; align-items: center; gap: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      }
+      .badge-icon { font-size: 1.4rem; }
+      .supporter-row { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+    <div class="ticker-box" id="ticker-box">
+        <span class="badge-icon">👑</span>
+        <div class="supporter-row">
+            <span style="color:#fbbf24;" id="top-supporter-name">Aarav Sharma (VIP)</span>
+            <span style="color:#34d399;" id="top-supporter-amount">₹5,200</span>
+            <span style="color:#71717a; font-size: 0.8rem;">• Top Supporter of the Month</span>
+        </div>
+    </div>
+
+    <script>
+      const pathParts = window.location.pathname.split('/');
+      const creatorId = pathParts[pathParts.length - 1] || 'shubham';
+
+      fetch('/api/creators/' + creatorId)
+        .then(res => res.json())
+        .then(data => {
+          if (data.topSupporters && data.topSupporters.length > 0) {
+            document.getElementById('top-supporter-name').textContent = data.topSupporters[0].name;
+            document.getElementById('top-supporter-amount').textContent = '₹' + data.topSupporters[0].total.toLocaleString('en-IN');
+          }
+        });
+    </script>
+</body>
+</html>

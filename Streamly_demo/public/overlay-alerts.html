@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OBS Alert Overlay • StreamTipz</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        overflow: hidden;
+        font-family: 'Inter', system-ui, sans-serif;
+        color: #fff;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .alert-card {
+        display: none;
+        background: linear-gradient(135deg, rgba(24, 24, 27, 0.95), rgba(9, 9, 11, 0.95));
+        border: 2px solid #10b981;
+        border-radius: 20px;
+        padding: 24px 32px;
+        text-align: center;
+        box-shadow: 0 0 50px rgba(16, 185, 129, 0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+        max-width: 580px;
+        animation: alertPopIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      @keyframes alertPopIn {
+        0% { opacity: 0; transform: scale(0.6) translateY(40px); }
+        100% { opacity: 1; transform: scale(1) translateY(0); }
+      }
+
+      .alert-gif {
+        width: 140px;
+        height: 140px;
+        object-fit: contain;
+        margin-bottom: 8px;
+        filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+      }
+
+      .alert-title {
+        font-size: 1.8rem;
+        font-weight: 900;
+        margin: 0;
+        color: #fff;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+      }
+
+      .alert-amount {
+        font-size: 2.2rem;
+        font-weight: 900;
+        color: #34d399;
+        margin: 4px 0 10px;
+        text-shadow: 0 0 20px rgba(52, 211, 153, 0.8);
+      }
+
+      .alert-message {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #f1f5f9;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 12px 18px;
+        line-height: 1.4;
+      }
+    </style>
+</head>
+<body>
+    <div class="alert-card" id="alert-box">
+        <img src="/throwing-money.gif" alt="Alert GIF" class="alert-gif" id="alert-image">
+        <div class="alert-title" id="alert-donor">Aarav Sharma</div>
+        <div class="alert-amount" id="alert-amount">₹500</div>
+        <div class="alert-message" id="alert-msg">GG! Insane clutch in the last round! 🔥</div>
+    </div>
+
+    <script>
+      const pathParts = window.location.pathname.split('/');
+      const creatorId = pathParts[pathParts.length - 1] || 'shubham';
+      let alertTimeout = null;
+
+      function playChime() {
+        try {
+          const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+          osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+          osc.frequency.exponentialRampToValueAtTime(1046.50, audioCtx.currentTime + 0.4); // C6
+          gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.8);
+        } catch(e){}
+      }
+
+      function speakTTS(text) {
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utt = new SpeechSynthesisUtterance(text);
+            utt.rate = 1.05;
+            window.speechSynthesis.speak(utt);
+          }
+        } catch(e){}
+      }
+
+      function showAlert(donor, amount, msg, muteAudio) {
+        const box = document.getElementById('alert-box');
+        document.getElementById('alert-donor').textContent = donor;
+        document.getElementById('alert-amount').textContent = '₹' + amount;
+        document.getElementById('alert-msg').textContent = msg;
+
+        box.style.display = 'block';
+        if (!muteAudio) {
+          playChime();
+          speakTTS(donor + ' donated ' + amount + ' rupees. ' + msg);
+        }
+
+        if (alertTimeout) clearTimeout(alertTimeout);
+        alertTimeout = setTimeout(() => {
+          box.style.display = 'none';
+        }, 6500);
+      }
+
+      // Connect SSE
+      const sse = new EventSource('/api/events/' + creatorId);
+      sse.onmessage = function(e) {
+        try {
+          const data = JSON.parse(e.data);
+          if (data.type === 'ALERT') {
+            showAlert(data.tipperName || 'Supporter', data.amount || 50, data.message || '', data.muteAudio);
+          }
+        } catch(err){}
+      };
+    </script>
+</body>
+</html>
