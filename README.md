@@ -1,4 +1,4 @@
-# Streamly
+# Streamly Core
 
 > **Direct Creator Tipping & Livestream Engagement Platform**
 >
@@ -28,9 +28,9 @@ Streamly is engineered as a **Modular Monolith with Event-Driven Workers** desig
 ## 🔒 Canonical Architecture Documents
 
 Authoritative engineering directives and contracts:
-- [TECHSTACK.md](Techstack%20and%20architeture/TECHSTACK.md) — Canonical technology stack rules & restrictions.
-- [ARCHITECTURE.md](Techstack%20and%20architeture/ARCHITECTURE.md) — High-level system architecture, payment lifecycle, and fail-safe designs.
-- [AGENTS.md](AGENTS.md) — Operational handbook, multi-agent review personas, and external engineering references.
+- [`spec/TECHSTACK.md`](spec/TECHSTACK.md) — Canonical technology stack rules & restrictions.
+- [`spec/ARCHITECTURE.md`](spec/ARCHITECTURE.md) — High-level system architecture, payment lifecycle, and fail-safe designs.
+- [`spec/01_enhanced_problem_statement.md`](spec/01_enhanced_problem_statement.md) — Validated problem space & creator economics.
 
 ---
 
@@ -41,6 +41,15 @@ Authoritative engineering directives and contracts:
 3. **Idempotency & Deduplication**: Duplicate webhooks will never trigger duplicate credits or alerts.
 4. **Decoupled Realtime Delivery**: Socket.IO delivers live alerts to OBS browser widgets. If realtime drops, payments remain 100% valid.
 5. **Fail-Safe Design**: Non-critical services (AI, TTS, analytics) failing will never block Tier 0 operations (payments, auth, core tipping).
+
+---
+
+## ⚡ Hackathon Operating System & Pipeline
+
+The project incorporates the autonomous speedrun framework:
+- **Universal Standards**: [`spec_universal/`](spec_universal/)
+- **Project Specifications**: [`spec/`](spec/)
+- **Master Operating System**: [`spec_universal/hackathon_pipeline/00_master_hackathon_operating_system.md`](spec_universal/hackathon_pipeline/00_master_hackathon_operating_system.md)
 
 ---
 

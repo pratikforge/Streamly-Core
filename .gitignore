@@ -1,3 +1,11 @@
+graphify-out/cache/
+__pycache__/
+*.py[cod]
+
+# Platform-specific binaries (downloaded on demand per OS)
+**/scripts/bin/
+*.exe
+
 # Dependencies
 node_modules/
 .pnp
@@ -26,6 +34,7 @@ pnpm-debug.log*
 .env.development.local
 .env.test.local
 .env.production.local
+!.env.example
 
 # IDE & OS
 .DS_Store
@@ -39,11 +48,7 @@ Thumbs.db
 # Docker / Temporary
 *.tmp
 scratch/
-
 .vercel
-.env*
-!.env.example
 *.zip
-Woblo/
 tsconfig.tsbuildinfo
 
