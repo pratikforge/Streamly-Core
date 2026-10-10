@@ -168,45 +168,44 @@ export default function DashboardPage() {
               STREAMLY STUDIO
             </span>
           </Link>
-          <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-600/20 text-brand-300 border border-brand-500/30">
-            <span>PRO CREATOR</span> • 0% Platform Cut
+          <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium text-slate-400 border border-surface-border">
+            <span>0% Platform Commission</span>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          {/* ⚡ Global 1-Click Judge Demo Preset Button */}
+          {/* Global 1-Click Judge Demo Preset Button */}
           <button
             type="button"
             onClick={handleLoadJudgeDemo}
-            className="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-black flex items-center gap-1.5 transition-all shadow-sm active:scale-95 cursor-pointer"
-            title="Hydrates both AI Highlights & TTS Safety Filter with Judge Demo Data"
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-gray-100 text-black flex items-center gap-1.5 transition-all cursor-pointer"
+            title="Hydrates both AI Highlights & TTS Safety Filter with Demo Data"
           >
-            <Zap className="w-3.5 h-3.5 fill-black" />
-            <span>⚡ Load Judge Demo</span>
+            <span>Load Demo Data</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab("HIGHLIGHTS")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
               activeTab === "HIGHLIGHTS"
-                ? "bg-brand-600 text-white shadow-purple-glow"
+                ? "bg-white text-black"
                 : "bg-surface-card hover:bg-surface-cardHover text-gray-200 border border-surface-border"
             }`}
           >
-            <Film className="w-3.5 h-3.5 text-brand-400" />
+            <Film className="w-3.5 h-3.5" />
             <span>Highlights</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("TTS_SAFETY")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
               activeTab === "TTS_SAFETY"
-                ? "bg-brand-600 text-white shadow-purple-glow"
+                ? "bg-white text-black"
                 : "bg-surface-card hover:bg-surface-cardHover text-gray-200 border border-surface-border"
             }`}
           >
-            <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
+            <ShieldAlert className="w-3.5 h-3.5" />
             <span>TTS Safety</span>
           </button>
           <Link
@@ -254,7 +253,7 @@ export default function DashboardPage() {
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all shrink-0 cursor-pointer ${
                   active
-                    ? "bg-brand-600 text-white shadow-purple-glow"
+                    ? "bg-white text-black font-semibold"
                     : "text-text-secondary hover:text-white hover:bg-surface-card"
                 }`}
               >
@@ -295,24 +294,22 @@ export default function DashboardPage() {
             </div>
 
             {/* Quick Test Alert Banner */}
-            <div className="p-6 rounded-3xl bg-gradient-to-r from-brand-900/40 via-brand-800/20 to-purple-900/30 border border-brand-500/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="p-6 rounded-2xl bg-[#111113] border border-surface-border flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="space-y-1 text-center sm:text-left">
-                <h3 className="font-display font-bold text-lg text-white flex items-center justify-center sm:justify-start gap-2">
-                  <Sparkles className="w-5 h-5 text-amber-400" />
-                  <span>Test Real-Time OBS Broadcast</span>
+                <h3 className="font-display font-bold text-base text-white flex items-center justify-center sm:justify-start gap-2">
+                  <span>Broadcast Test Alert</span>
                 </h3>
-                <p className="text-xs text-gray-300">
-                  Sends an instantaneous ₹500 tip alert with Hinglish TTS audio wave to all active OBS overlays.
+                <p className="text-xs text-gray-400">
+                  Sends an instantaneous ₹500 tip alert to all active OBS overlays.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => handleTriggerTest("overview")}
                 disabled={testSent === "overview"}
-                className="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs sm:text-sm tracking-wide shadow-purple-glow transition-all flex items-center gap-2 shrink-0 disabled:opacity-50"
+                className="px-5 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-black font-semibold text-xs sm:text-sm tracking-wide transition-all flex items-center gap-2 shrink-0 disabled:opacity-50"
               >
-                <Zap className="w-4 h-4 fill-amber-300 text-amber-300" />
-                <span>{testSent === "overview" ? "Alert Dispatched to OBS!" : "Trigger Test Alert Now"}</span>
+                <span>{testSent === "overview" ? "Dispatched" : "Trigger Test Alert"}</span>
               </button>
             </div>
 

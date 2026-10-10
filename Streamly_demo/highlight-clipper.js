@@ -154,7 +154,7 @@ class HighlightClipper {
     // Format output highlights
     return selectedPeaks.slice(0, maxClips).map((peak, idx) => {
       const startSec = Math.max(0, peak.time - 8);
-      const endSec = startSec + 30; // 30-second clips
+      const endSec = Math.max(startSec + 15, peak.time + 22); // [peak - 8s] to [peak + 22s]
       const clipId = `clip-${idx + 1}`;
       
       const titles = [
@@ -191,14 +191,14 @@ class HighlightClipper {
    * If isVertical is true, crops and scales to 1080x1920 (9:16 Shorts/Reels).
    */
   async cutClip(sourceVideo, startSec, endSec, outputFilename, isVertical = false) {
-    return new Promise((resolve) => {
+    return new Promise(async (resolve) => {
       let inputPath = sourceVideo;
       if (!inputPath || !fs.existsSync(inputPath)) {
         inputPath = this.defaultVideo;
       }
 
       const outputPath = path.join(this.clipsDir, outputFilename);
-      const duration = Math.max(5, endSec - startSec);
+      const reqDuration = Math.max(5, endSec - startSec);
 
       // Verify input exists, otherwise provide fallback
       if (!fs.existsSync(inputPath)) {
@@ -211,14 +211,35 @@ class HighlightClipper {
         });
       }
 
+      // Check real video duration via ffprobe so we don't seek past EOF on short demo videos
+      let clipStart = startSec;
+      let clipDuration = reqDuration;
+      try {
+        const probedSec = await new Promise(r => {
+          exec(`ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "${inputPath}"`, { timeout: 5000 }, (err, stdout) => {
+            if (!err && stdout && !isNaN(parseFloat(stdout))) {
+              r(parseFloat(stdout));
+            } else {
+              r(0);
+            }
+          });
+        });
+        if (probedSec > 0 && startSec >= probedSec) {
+          clipStart = probedSec > 4 ? Math.max(0, Math.floor(startSec % (probedSec - 2))) : 0;
+          clipDuration = Math.min(reqDuration, Math.max(2, Math.floor(probedSec - clipStart)));
+        } else if (probedSec > 0 && (clipStart + clipDuration) > probedSec) {
+          clipDuration = Math.max(2, Math.floor(probedSec - clipStart));
+        }
+      } catch (e) {}
+
       // Build FFmpeg command
       let cmd = '';
       if (isVertical) {
         // 9:16 vertical crop centered
-        cmd = `ffmpeg -y -ss ${startSec} -t ${duration} -i "${inputPath}" -vf "crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=1080:1920" -c:v libx264 -preset ultrafast -crf 23 -c:a aac -b:a 128k "${outputPath}"`;
+        cmd = `ffmpeg -y -ss ${clipStart} -t ${clipDuration} -i "${inputPath}" -vf "crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=1080:1920" -c:v libx264 -preset ultrafast -crf 23 -c:a aac -b:a 128k "${outputPath}"`;
       } else {
         // 16:9 standard horizontal cut
-        cmd = `ffmpeg -y -ss ${startSec} -t ${duration} -i "${inputPath}" -c:v libx264 -preset ultrafast -crf 23 -c:a aac -b:a 128k "${outputPath}"`;
+        cmd = `ffmpeg -y -ss ${clipStart} -t ${clipDuration} -i "${inputPath}" -c:v libx264 -preset ultrafast -crf 23 -c:a aac -b:a 128k "${outputPath}"`;
       }
 
       console.log(`[HighlightClipper] Executing: ${cmd}`);

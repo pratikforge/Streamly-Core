@@ -778,9 +778,9 @@
     "semantic_hash": ""
   },
   "src/app/dashboard/page.tsx": {
-    "mtime": 1791617393.5813427,
-    "seen": 1791617458.2739244,
-    "ast_hash": "c191761d73b55ade4153d6c23b695124",
+    "mtime": 1791625683.5454483,
+    "seen": 1791625942.1399455,
+    "ast_hash": "fca66e535a1ed317487a348248fac354",
     "semantic_hash": ""
   },
   "src/app/layout.tsx": {
@@ -1606,111 +1606,1131 @@
     "semantic_hash": ""
   },
   "src/app/api/highlights/cut/route.ts": {
-    "mtime": 1791616756.4687662,
-    "seen": 1791617012.7126892,
-    "ast_hash": "7218e8be22dbdb4d66cb380456dcbe60",
+    "mtime": 1791624231.5643766,
+    "seen": 1791625942.1389463,
+    "ast_hash": "368b5218cd2fc04468eb1bf62a88000c",
     "semantic_hash": ""
   },
   "src/components/dashboard/HighlightSection.tsx": {
-    "mtime": 1791616823.9248676,
-    "seen": 1791617012.733126,
-    "ast_hash": "e8045e507b6c43c0c1bc333cc98e20fc",
+    "mtime": 1791627766.7940218,
+    "seen": 1791627926.8627858,
+    "ast_hash": "1bf4d106a9c3ca579e39d0f2ecc3f2aa",
     "semantic_hash": ""
   },
   "src/components/dashboard/TTSModerationDrawer.tsx": {
-    "mtime": 1791616976.4479918,
-    "seen": 1791617012.733126,
-    "ast_hash": "812ea91f7818a5d7a4b335d139887b43",
+    "mtime": 1791625625.0913458,
+    "seen": 1791625942.1429458,
+    "ast_hash": "7445885ac4715246c07446133882f0b1",
     "semantic_hash": ""
   },
   "src/lib/ffmpegClipper.ts": {
-    "mtime": 1791617228.1741822,
-    "seen": 1791617458.2792091,
-    "ast_hash": "54f3002f29e87da9030431466766dbde",
+    "mtime": 1791627759.9574246,
+    "seen": 1791627926.8627858,
+    "ast_hash": "1b7e9cf01afd1f72b7fe04c1d9a1b05e",
     "semantic_hash": ""
   },
   "src/lib/highlightDetector.ts": {
-    "mtime": 1791616710.3855102,
-    "seen": 1791617012.733126,
-    "ast_hash": "4b844373bc46605848465a3a115ade56",
+    "mtime": 1791627682.9649963,
+    "seen": 1791627926.8627858,
+    "ast_hash": "1e837a8ca32c445a53c7361481661fff",
     "semantic_hash": ""
   },
   "src/lib/safetyFilter.ts": {
-    "mtime": 1791616740.9199672,
-    "seen": 1791617012.733126,
-    "ast_hash": "9ca795000b08eab62fc4ea1c00e7ba52",
+    "mtime": 1791624231.5700572,
+    "seen": 1791625942.1429458,
+    "ast_hash": "e81d6a0609b37f879f37ff944faa9ee2",
     "semantic_hash": ""
   },
   "src/mock/judgeTestVectors.ts": {
-    "mtime": 1791616687.5700612,
-    "seen": 1791617012.733126,
-    "ast_hash": "5ee40b200228cfa24155ba89756377d8",
+    "mtime": 1791625482.8446345,
+    "seen": 1791625942.1429458,
+    "ast_hash": "376a3ed7a0f85cf9676f9c855685ffe3",
     "semantic_hash": ""
   },
   "src/mock/sampleStreamEvents.ts": {
-    "mtime": 1791616673.4808238,
-    "seen": 1791617012.733126,
-    "ast_hash": "92afc8ed4ccf6e02163b69c4f1bc2388",
+    "mtime": 1791624231.5718772,
+    "seen": 1791625942.1429458,
+    "ast_hash": "147af43e14ba15f77fb5020b52252a35",
     "semantic_hash": ""
   },
   "src/store/ttsModerationStore.ts": {
-    "mtime": 1791616843.0767453,
-    "seen": 1791617012.733126,
-    "ast_hash": "2d951de8496d467db8374f39b63de7a4",
+    "mtime": 1791624231.5718772,
+    "seen": 1791625942.1429458,
+    "ast_hash": "8aecfdcd91d3e451f448b98813ba1a00",
     "semantic_hash": ""
   },
   "spec/02_speedrun_implementation_plan.md": {
-    "mtime": 1791616436.654763,
-    "seen": 1791617012.7816849,
-    "ast_hash": "b4cea8cacfba068629995ff75551af36",
+    "mtime": 1791624231.5614243,
+    "seen": 1791625942.1533484,
+    "ast_hash": "339b22cf6be7350f42472eb17322857d",
     "semantic_hash": ""
   },
   "src/app/not-found.tsx": {
-    "mtime": 1791619937.7715125,
-    "seen": 1791620001.9599924,
-    "ast_hash": "83030992118c9673d078f9c63d2a3c08",
+    "mtime": 1791624231.5663908,
+    "seen": 1791625942.1399455,
+    "ast_hash": "05668a414611da4d206b9e05c9833a66",
     "semantic_hash": ""
   },
   "public/dashboard.html": {
-    "mtime": 1791619632.7688172,
-    "seen": 1791620001.9732113,
-    "ast_hash": "ef6c819a6be2519b52f34cc9eac80e37",
+    "mtime": 1791626693.2462516,
+    "seen": 1791627926.8749979,
+    "ast_hash": "109d735a67bc3591e4c7af087087e479",
     "semantic_hash": ""
   },
   "public/index.html": {
-    "mtime": 1791619632.6313398,
-    "seen": 1791620001.9732113,
-    "ast_hash": "94caed3ac47f260baed9dfabc43dca9f",
+    "mtime": 1791624231.5553298,
+    "seen": 1791625942.1533484,
+    "ast_hash": "d4459ee1e425ded50cfa72f40c9c1cfb",
     "semantic_hash": ""
   },
   "public/overlay-alerts.html": {
-    "mtime": 1791619632.7720828,
-    "seen": 1791620001.9732113,
-    "ast_hash": "5f6b87d4954433ded13cf2f2257564df",
+    "mtime": 1791624231.5575428,
+    "seen": 1791625942.1533484,
+    "ast_hash": "ddcdd111c0e1c96ab1cbb21054910ae2",
     "semantic_hash": ""
   },
   "public/overlay-goals.html": {
-    "mtime": 1791619632.7755444,
-    "seen": 1791620001.9732113,
-    "ast_hash": "91cd070e0ff1630335f42f69ec6d33e1",
+    "mtime": 1791624231.5580952,
+    "seen": 1791625942.1533484,
+    "ast_hash": "836a027b738a89c0ed432f4bf98ad24c",
     "semantic_hash": ""
   },
   "public/overlay-leaderboard.html": {
-    "mtime": 1791619632.7761116,
-    "seen": 1791620001.9732113,
-    "ast_hash": "f05e85e9756b61f8d5c45716ceb00280",
+    "mtime": 1791624231.5594616,
+    "seen": 1791625942.1533484,
+    "ast_hash": "f9510d4ed8e09a19df69572a6654edc8",
     "semantic_hash": ""
   },
   "public/tipping.html": {
-    "mtime": 1791619632.770823,
-    "seen": 1791620001.9732113,
-    "ast_hash": "fbd23727088003958dfd5d87488ba7e8",
+    "mtime": 1791624231.560566,
+    "seen": 1791625942.1533484,
+    "ast_hash": "caace19b8e3704abfb614212f1bde492",
     "semantic_hash": ""
   },
   "spec/03_tts_safety_and_highlights_engine_plan.md": {
-    "mtime": 1791620124.5154774,
-    "seen": 1791620488.4339118,
-    "ast_hash": "eb371d5e91973b2c25f539ffa2f0396b",
+    "mtime": 1791624231.5622027,
+    "seen": 1791625942.1533484,
+    "ast_hash": "bc417d427f8fd11236119b04f7f2a0ff",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/build_pages.js": {
+    "mtime": 1791626671.5940197,
+    "seen": 1791627926.8546386,
+    "ast_hash": "a031d03f027fa3091d1a05f876ac624a",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/chat-parser.js": {
+    "mtime": 1791627669.3179588,
+    "seen": 1791627926.8546386,
+    "ast_hash": "7f20e0de48ae4f98b7c1898b5ed77991",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/data/creators.json": {
+    "mtime": 1791624230.9416964,
+    "seen": 1791625942.1369405,
+    "ast_hash": "6e993c0f949f14c54977b540be63abc8",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/data/tips.json": {
+    "mtime": 1791624230.9416964,
+    "seen": 1791625942.1369405,
+    "ast_hash": "19f74ac66f1d1e706f9fc43055301fd1",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/highlight-clipper.js": {
+    "mtime": 1791627755.5144503,
+    "seen": 1791627926.8546386,
+    "ast_hash": "cd9e6f742aa4b1a67aa6f0d2f3bb1368",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/package.json": {
+    "mtime": 1791624230.9436553,
+    "seen": 1791625942.1369405,
+    "ast_hash": "b4dfa1a89c2220953d63d921d020dbeb",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/safety-filter.js": {
+    "mtime": 1791624231.4068112,
+    "seen": 1791625942.1369405,
+    "ast_hash": "4bf24513b13bf64c35ebd6462b9a9dbc",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/sample-stream-events.json": {
+    "mtime": 1791624231.407796,
+    "seen": 1791625942.1369405,
+    "ast_hash": "ab30b5a3fd399297a5f2f1c1dd450063",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/server.js": {
+    "mtime": 1791627853.2515116,
+    "seen": 1791627926.8551488,
+    "ast_hash": "e0f5e40db84b2b2ca119d0bb355e67fb",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/stream-connector.js": {
+    "mtime": 1791627798.1103315,
+    "seen": 1791627926.8551488,
+    "ast_hash": "9c5807e50a4d754823e3ecd80a9a91f5",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/test-api-smoke.js": {
+    "mtime": 1791624231.4087992,
+    "seen": 1791625942.1369405,
+    "ast_hash": "b19725f0b492c1fae35be1d56f6fc8a0",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/test-arbitrary-vod.js": {
+    "mtime": 1791624707.1308272,
+    "seen": 1791625942.1369405,
+    "ast_hash": "07d3255109fb8b2a6cef9efdd2fdca54",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/test-clipper.js": {
+    "mtime": 1791624231.4087992,
+    "seen": 1791625942.1369405,
+    "ast_hash": "6c8a8f8b454e1ce3afb954c4d8df3476",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/test-safety.js": {
+    "mtime": 1791624231.4097986,
+    "seen": 1791625942.1369405,
+    "ast_hash": "d1c1010003eb9d462cdfd591f4c5a20a",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard.html": {
+    "mtime": 1791628428.4370742,
+    "seen": 1791628452.4751546,
+    "ast_hash": "2c5bf558aa4d69082e795f40d416a86b",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/index.html": {
+    "mtime": 1791626692.4678388,
+    "seen": 1791627926.8739936,
+    "ast_hash": "94caed3ac47f260baed9dfabc43dca9f",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/overlay-alerts.html": {
+    "mtime": 1791626693.2486863,
+    "seen": 1791627926.8739936,
+    "ast_hash": "5f6b87d4954433ded13cf2f2257564df",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/overlay-goals.html": {
+    "mtime": 1791626693.2486863,
+    "seen": 1791627926.8739936,
+    "ast_hash": "91cd070e0ff1630335f42f69ec6d33e1",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/overlay-leaderboard.html": {
+    "mtime": 1791626693.2491994,
+    "seen": 1791627926.8739936,
+    "ast_hash": "f05e85e9756b61f8d5c45716ceb00280",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/tipping.html": {
+    "mtime": 1791626693.248181,
+    "seen": 1791627926.8739936,
+    "ast_hash": "fbd23727088003958dfd5d87488ba7e8",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/1.png": {
+    "mtime": 1791624230.945346,
+    "seen": 1791625942.1575315,
+    "ast_hash": "8ff8fc4bec9f7338885e9551d2401f85",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/2.jpg": {
+    "mtime": 1791624230.9493535,
+    "seen": 1791625942.1575315,
+    "ast_hash": "129226230d79ef22c11921f16414786e",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/3.png": {
+    "mtime": 1791624230.957193,
+    "seen": 1791625942.1575315,
+    "ast_hash": "b28db69f0892ac89ee139a2148bdbdb5",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/4.png": {
+    "mtime": 1791624230.9626963,
+    "seen": 1791625942.1575315,
+    "ast_hash": "a98a36362df0f4c95b544964d2bbae1d",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/42fb1c23480d2139eba4692571d03db3.jpg": {
+    "mtime": 1791624230.9626963,
+    "seen": 1791625942.1575315,
+    "ast_hash": "a7d505fe72b0ad570e0fa28cb39f029f",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/5.jpg": {
+    "mtime": 1791624230.9636438,
+    "seen": 1791625942.1575315,
+    "ast_hash": "fd1dd4878b8cc74418d51ddb8f6f9679",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/6.png": {
+    "mtime": 1791624230.9667711,
+    "seen": 1791625942.1575315,
+    "ast_hash": "2edf403baad464a45a1158c93ab33c98",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/7.jpg": {
+    "mtime": 1791624230.9690242,
+    "seen": 1791625942.1575315,
+    "ast_hash": "28bc312085b57e70a6cdc99d07d32d7b",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/8.1.jpg": {
+    "mtime": 1791624230.9715548,
+    "seen": 1791625942.1575315,
+    "ast_hash": "198eca46b2c9866a80d64bc04bf05579",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/8.png": {
+    "mtime": 1791624230.975732,
+    "seen": 1791625942.1575315,
+    "ast_hash": "530a0fd256b2f8a8ff6e5de29a431f5f",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/amazonpay.png": {
+    "mtime": 1791624230.975732,
+    "seen": 1791625942.1575315,
+    "ast_hash": "63e503cf44016b1307cfa35fbdef1fe2",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/brand/streamly-icon.jpg": {
+    "mtime": 1791624230.978283,
+    "seen": 1791625942.1575315,
+    "ast_hash": "e6e9efdf3b7f921ea3b8060393cd5aed",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/brand/streamly-icon.png": {
+    "mtime": 1791624230.9789796,
+    "seen": 1791625942.1575315,
+    "ast_hash": "ddc4d85836825919cd12a12d05adff33",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/brand/streamly-logo-banner-light.jpg": {
+    "mtime": 1791624230.9830165,
+    "seen": 1791625942.1575315,
+    "ast_hash": "9f7af4f5d724aed6192d46583e2ebd36",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/brand/streamly-logo-banner.jpg": {
+    "mtime": 1791624230.9840653,
+    "seen": 1791625942.1575315,
+    "ast_hash": "054131efe2a705d3620cd71ff3eb6c02",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/brand/streamly-logo-dark.jpg": {
+    "mtime": 1791624230.9851189,
+    "seen": 1791625942.1575315,
+    "ast_hash": "d29253d3b34db567cfb2cf456277908e",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/brand/streamly-logo-light.jpg": {
+    "mtime": 1791624230.9862916,
+    "seen": 1791625942.1575315,
+    "ast_hash": "0f6c419e66a9cf11a19256ba56501615",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/1.png": {
+    "mtime": 1791624231.0867293,
+    "seen": 1791625942.1575315,
+    "ast_hash": "8ff8fc4bec9f7338885e9551d2401f85",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/2.jpg": {
+    "mtime": 1791624231.0888045,
+    "seen": 1791625942.1575315,
+    "ast_hash": "129226230d79ef22c11921f16414786e",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/3.png": {
+    "mtime": 1791624231.0928588,
+    "seen": 1791625942.1575315,
+    "ast_hash": "b28db69f0892ac89ee139a2148bdbdb5",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/4.png": {
+    "mtime": 1791624231.0956864,
+    "seen": 1791625942.1575315,
+    "ast_hash": "a98a36362df0f4c95b544964d2bbae1d",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/42fb1c23480d2139eba4692571d03db3.jpg": {
+    "mtime": 1791624231.0967162,
+    "seen": 1791625942.1575315,
+    "ast_hash": "a7d505fe72b0ad570e0fa28cb39f029f",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/5.jpg": {
+    "mtime": 1791624231.0972333,
+    "seen": 1791625942.1575315,
+    "ast_hash": "fd1dd4878b8cc74418d51ddb8f6f9679",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/6.png": {
+    "mtime": 1791624231.1021855,
+    "seen": 1791625942.1575315,
+    "ast_hash": "2edf403baad464a45a1158c93ab33c98",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/7.jpg": {
+    "mtime": 1791624231.1059985,
+    "seen": 1791625942.1575315,
+    "ast_hash": "28bc312085b57e70a6cdc99d07d32d7b",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/8.1.jpg": {
+    "mtime": 1791624231.1070528,
+    "seen": 1791625942.1575315,
+    "ast_hash": "198eca46b2c9866a80d64bc04bf05579",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/8.png": {
+    "mtime": 1791624231.109793,
+    "seen": 1791625942.1575315,
+    "ast_hash": "530a0fd256b2f8a8ff6e5de29a431f5f",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/amazonpay.png": {
+    "mtime": 1791624231.111373,
+    "seen": 1791625942.1575315,
+    "ast_hash": "63e503cf44016b1307cfa35fbdef1fe2",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/hdfc_pin_step_1.png": {
+    "mtime": 1791624231.112419,
+    "seen": 1791625942.1575315,
+    "ast_hash": "9b0289cbaf04a4bc74786bb3ef451f53",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/hdfc_pin_step_2.png": {
+    "mtime": 1791624231.1130145,
+    "seen": 1791625942.1575315,
+    "ast_hash": "5fd4c7aef67072670957a2938e0f3467",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/hdfc_pin_step_3.png": {
+    "mtime": 1791624231.1140287,
+    "seen": 1791625942.1575315,
+    "ast_hash": "e8a9c1d46bb66d92cc8a76dc50c0dc4e",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/hdfc_pin_step_4.png": {
+    "mtime": 1791624231.1152642,
+    "seen": 1791625942.1575315,
+    "ast_hash": "75adf1e4d66ddff846f89fb56097d1fa",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/hdfc_step_1.png": {
+    "mtime": 1791624231.1193845,
+    "seen": 1791625942.1575315,
+    "ast_hash": "ba6a99280d15aa4efb37cffc29119dcf",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/hdfc_step_2.png": {
+    "mtime": 1791624231.1219018,
+    "seen": 1791625942.1575315,
+    "ast_hash": "d2c25eed1177b4806e0a3ea7e8a2c054",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/hdfc_step_3.png": {
+    "mtime": 1791624231.1239176,
+    "seen": 1791625942.1575315,
+    "ast_hash": "95883f928ae66054692761e4d42b6f3a",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/hdfc_step_4.png": {
+    "mtime": 1791624231.1249235,
+    "seen": 1791625942.1575315,
+    "ast_hash": "e75193ace01f08e27d03fb20bca286ed",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/hdfc_step_5.png": {
+    "mtime": 1791624231.1249235,
+    "seen": 1791625942.1575315,
+    "ast_hash": "1872419badd138a35e486e4e3ba368a0",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/hdfc_step_6.png": {
+    "mtime": 1791624231.1267939,
+    "seen": 1791625942.1575315,
+    "ast_hash": "d8f5bc48d059223f6e4eee71ee5bbd2a",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/hdfc_step_7.png": {
+    "mtime": 1791624231.1287997,
+    "seen": 1791625942.1575315,
+    "ast_hash": "c0ee076baf536e362edd7e488f23262f",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/hdfc_step_8.png": {
+    "mtime": 1791624231.1287997,
+    "seen": 1791625942.1575315,
+    "ast_hash": "470d469f65b2a1e79ede231cefbede62",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/rupee.gif": {
+    "mtime": 1791624231.1469765,
+    "seen": 1791625942.1575315,
+    "ast_hash": "95bc37c3e1803acac4261e2f799c70c8",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/step-0.jpg": {
+    "mtime": 1791624231.1518142,
+    "seen": 1791625942.1575315,
+    "ast_hash": "b12a80df09b21a1f59edb6aa71a7abeb",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/step-1.jpg": {
+    "mtime": 1791624231.1551144,
+    "seen": 1791625942.1575315,
+    "ast_hash": "7ad13bec296b7287c418fb591aa9b2bc",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/step-2.jpg": {
+    "mtime": 1791624231.156121,
+    "seen": 1791625942.1575315,
+    "ast_hash": "4edbacf41c4c1e86474b732611b4d99e",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/step-3.jpg": {
+    "mtime": 1791624231.1571207,
+    "seen": 1791625942.1575315,
+    "ast_hash": "eb76fb1b77063a22e59c7bc27676d0ce",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/step-4.jpg": {
+    "mtime": 1791624231.158121,
+    "seen": 1791625942.1575315,
+    "ast_hash": "410daf58ddf75ea47eb217d7f436ae1c",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/step-5.jpg": {
+    "mtime": 1791624231.1591208,
+    "seen": 1791625942.1575315,
+    "ast_hash": "54f7570487d695489d4a30f8fd1f223e",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/step-6.jpg": {
+    "mtime": 1791624231.1606255,
+    "seen": 1791625942.1575315,
+    "ast_hash": "f5e525fa22cf9bff8fb28cc9aa80c8dd",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/dashboard_assets/step-7.jpg": {
+    "mtime": 1791624231.161632,
+    "seen": 1791625942.1575315,
+    "ast_hash": "a82238dd9dcbe8df4e2011e16f001a51",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/hdfc_pin_step_1.png": {
+    "mtime": 1791624231.1626327,
+    "seen": 1791625942.1575315,
+    "ast_hash": "9b0289cbaf04a4bc74786bb3ef451f53",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/hdfc_pin_step_2.png": {
+    "mtime": 1791624231.1642108,
+    "seen": 1791625942.1575315,
+    "ast_hash": "5fd4c7aef67072670957a2938e0f3467",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/hdfc_pin_step_3.png": {
+    "mtime": 1791624231.1642108,
+    "seen": 1791625942.1575315,
+    "ast_hash": "e8a9c1d46bb66d92cc8a76dc50c0dc4e",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/hdfc_pin_step_4.png": {
+    "mtime": 1791624231.1652107,
+    "seen": 1791625942.1575315,
+    "ast_hash": "75adf1e4d66ddff846f89fb56097d1fa",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/hdfc_step_1.png": {
+    "mtime": 1791624231.1672084,
+    "seen": 1791625942.1575315,
+    "ast_hash": "ba6a99280d15aa4efb37cffc29119dcf",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/hdfc_step_2.png": {
+    "mtime": 1791624231.1682105,
+    "seen": 1791625942.1575315,
+    "ast_hash": "d2c25eed1177b4806e0a3ea7e8a2c054",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/hdfc_step_3.png": {
+    "mtime": 1791624231.169715,
+    "seen": 1791625942.1575315,
+    "ast_hash": "95883f928ae66054692761e4d42b6f3a",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/hdfc_step_4.png": {
+    "mtime": 1791624231.1707206,
+    "seen": 1791625942.1575315,
+    "ast_hash": "e75193ace01f08e27d03fb20bca286ed",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/hdfc_step_5.png": {
+    "mtime": 1791624231.1707206,
+    "seen": 1791625942.1575315,
+    "ast_hash": "1872419badd138a35e486e4e3ba368a0",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/hdfc_step_6.png": {
+    "mtime": 1791624231.1717207,
+    "seen": 1791625942.1575315,
+    "ast_hash": "d8f5bc48d059223f6e4eee71ee5bbd2a",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/hdfc_step_7.png": {
+    "mtime": 1791624231.1739275,
+    "seen": 1791625942.1575315,
+    "ast_hash": "c0ee076baf536e362edd7e488f23262f",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/hdfc_step_8.png": {
+    "mtime": 1791624231.1739275,
+    "seen": 1791625942.1575315,
+    "ast_hash": "470d469f65b2a1e79ede231cefbede62",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/alerts/throwing-money.gif": {
+    "mtime": 1791624231.1795774,
+    "seen": 1791625942.1575315,
+    "ast_hash": "9b744469d8f0530700c878de7e798d90",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/avatars/rohan.jpg": {
+    "mtime": 1791624231.1825812,
+    "seen": 1791625942.1575315,
+    "ast_hash": "8edc18de9edbbfb5daee6231a1ca385b",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/avatars/sneha.jpg": {
+    "mtime": 1791624231.1860852,
+    "seen": 1791625942.1575315,
+    "ast_hash": "385515034111ef944f656db1f4874b21",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/brand/favicon-32x32.png": {
+    "mtime": 1791624231.1870906,
+    "seen": 1791625942.1575315,
+    "ast_hash": "6b2c533ab8b45649dda8e860dd265923",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/brand/streamly-icon.jpg": {
+    "mtime": 1791624231.1880908,
+    "seen": 1791625942.1575315,
+    "ast_hash": "e6e9efdf3b7f921ea3b8060393cd5aed",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/brand/streamly-icon.png": {
+    "mtime": 1791624231.1890903,
+    "seen": 1791625942.1575315,
+    "ast_hash": "ddc4d85836825919cd12a12d05adff33",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/brand/streamly-logo-banner-light.jpg": {
+    "mtime": 1791624231.1890903,
+    "seen": 1791625942.1575315,
+    "ast_hash": "9f7af4f5d724aed6192d46583e2ebd36",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/brand/streamly-logo-banner.jpg": {
+    "mtime": 1791624231.1890903,
+    "seen": 1791625942.1575315,
+    "ast_hash": "054131efe2a705d3620cd71ff3eb6c02",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/brand/streamly-logo-dark.jpg": {
+    "mtime": 1791624231.1890903,
+    "seen": 1791625942.1575315,
+    "ast_hash": "d29253d3b34db567cfb2cf456277908e",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/brand/streamly-logo-light.jpg": {
+    "mtime": 1791624231.1924016,
+    "seen": 1791625942.1575315,
+    "ast_hash": "0f6c419e66a9cf11a19256ba56501615",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/creators/casetoo-banner.jpg": {
+    "mtime": 1791624231.1924016,
+    "seen": 1791625942.1575315,
+    "ast_hash": "a0d59b7f04ad534c34e2f30df1384c77",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/creators/casetoo-logo.jpg": {
+    "mtime": 1791624231.1993804,
+    "seen": 1791625942.1575315,
+    "ast_hash": "1722680f4e14eda14ec5d886de0b6648",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/creators/casetoo.jpg": {
+    "mtime": 1791624231.2004993,
+    "seen": 1791625942.1575315,
+    "ast_hash": "df191db1a22048f5757c28b2a4bd86ac",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/creators/motato.png": {
+    "mtime": 1791624231.2004993,
+    "seen": 1791625942.1575315,
+    "ast_hash": "df689d365c93a96b61a5006a8827b0ec",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/creators/nakul-dhull.png": {
+    "mtime": 1791624231.206012,
+    "seen": 1791625942.1575315,
+    "ast_hash": "a4ac0d136ec9db5353ead698734d0a93",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/1.png": {
+    "mtime": 1791624231.2085714,
+    "seen": 1791625942.1575315,
+    "ast_hash": "8ff8fc4bec9f7338885e9551d2401f85",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/2.jpg": {
+    "mtime": 1791624231.2105856,
+    "seen": 1791625942.1575315,
+    "ast_hash": "129226230d79ef22c11921f16414786e",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/3.png": {
+    "mtime": 1791624231.2125914,
+    "seen": 1791625942.1575315,
+    "ast_hash": "b28db69f0892ac89ee139a2148bdbdb5",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/3eb17b5a9d67bdd3461fedee2f54f92d.png": {
+    "mtime": 1791624231.2125914,
+    "seen": 1791625942.1575315,
+    "ast_hash": "a867b85d3ca58dd89011da109780e2c2",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/4.png": {
+    "mtime": 1791624231.2173586,
+    "seen": 1791625942.1575315,
+    "ast_hash": "a98a36362df0f4c95b544964d2bbae1d",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/5.jpg": {
+    "mtime": 1791624231.2178626,
+    "seen": 1791625942.1575315,
+    "ast_hash": "fd1dd4878b8cc74418d51ddb8f6f9679",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/6.png": {
+    "mtime": 1791624231.2198665,
+    "seen": 1791625942.1575315,
+    "ast_hash": "2edf403baad464a45a1158c93ab33c98",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/7.jpg": {
+    "mtime": 1791624231.2227533,
+    "seen": 1791625942.1575315,
+    "ast_hash": "28bc312085b57e70a6cdc99d07d32d7b",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/8.1.jpg": {
+    "mtime": 1791624231.2233005,
+    "seen": 1791625942.1575315,
+    "ast_hash": "198eca46b2c9866a80d64bc04bf05579",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/8.png": {
+    "mtime": 1791624231.2254713,
+    "seen": 1791625942.1575315,
+    "ast_hash": "530a0fd256b2f8a8ff6e5de29a431f5f",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/amazonpay.png": {
+    "mtime": 1791624231.228186,
+    "seen": 1791625942.1575315,
+    "ast_hash": "63e503cf44016b1307cfa35fbdef1fe2",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/hdfc_pin_step_1.png": {
+    "mtime": 1791624231.2287178,
+    "seen": 1791625942.1575315,
+    "ast_hash": "9b0289cbaf04a4bc74786bb3ef451f53",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/hdfc_pin_step_2.png": {
+    "mtime": 1791624231.2297866,
+    "seen": 1791625942.1575315,
+    "ast_hash": "5fd4c7aef67072670957a2938e0f3467",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/hdfc_pin_step_3.png": {
+    "mtime": 1791624231.230311,
+    "seen": 1791625942.1575315,
+    "ast_hash": "e8a9c1d46bb66d92cc8a76dc50c0dc4e",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/hdfc_pin_step_4.png": {
+    "mtime": 1791624231.2313666,
+    "seen": 1791625942.1575315,
+    "ast_hash": "75adf1e4d66ddff846f89fb56097d1fa",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/hdfc_step_1.png": {
+    "mtime": 1791624231.2328615,
+    "seen": 1791625942.1575315,
+    "ast_hash": "ba6a99280d15aa4efb37cffc29119dcf",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/hdfc_step_2.png": {
+    "mtime": 1791624231.2345872,
+    "seen": 1791625942.1575315,
+    "ast_hash": "d2c25eed1177b4806e0a3ea7e8a2c054",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/hdfc_step_3.png": {
+    "mtime": 1791624231.2356615,
+    "seen": 1791625942.1575315,
+    "ast_hash": "95883f928ae66054692761e4d42b6f3a",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/hdfc_step_4.png": {
+    "mtime": 1791624231.2367811,
+    "seen": 1791625942.1575315,
+    "ast_hash": "e75193ace01f08e27d03fb20bca286ed",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/hdfc_step_5.png": {
+    "mtime": 1791624231.237839,
+    "seen": 1791625942.1575315,
+    "ast_hash": "1872419badd138a35e486e4e3ba368a0",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/hdfc_step_6.png": {
+    "mtime": 1791624231.2383697,
+    "seen": 1791625942.1575315,
+    "ast_hash": "d8f5bc48d059223f6e4eee71ee5bbd2a",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/hdfc_step_7.png": {
+    "mtime": 1791624231.239467,
+    "seen": 1791625942.1575315,
+    "ast_hash": "c0ee076baf536e362edd7e488f23262f",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/hdfc_step_8.png": {
+    "mtime": 1791624231.2405071,
+    "seen": 1791625942.1575315,
+    "ast_hash": "470d469f65b2a1e79ede231cefbede62",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/rupee.gif": {
+    "mtime": 1791624231.254583,
+    "seen": 1791625942.1575315,
+    "ast_hash": "95bc37c3e1803acac4261e2f799c70c8",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/step-0.jpg": {
+    "mtime": 1791624231.25559,
+    "seen": 1791625942.1575315,
+    "ast_hash": "b12a80df09b21a1f59edb6aa71a7abeb",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/step-1.jpg": {
+    "mtime": 1791624231.258466,
+    "seen": 1791625942.1575315,
+    "ast_hash": "7ad13bec296b7287c418fb591aa9b2bc",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/step-2.jpg": {
+    "mtime": 1791624231.258466,
+    "seen": 1791625942.1575315,
+    "ast_hash": "4edbacf41c4c1e86474b732611b4d99e",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/step-3.jpg": {
+    "mtime": 1791624231.258466,
+    "seen": 1791625942.1575315,
+    "ast_hash": "eb76fb1b77063a22e59c7bc27676d0ce",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/step-4.jpg": {
+    "mtime": 1791624231.258466,
+    "seen": 1791625942.1575315,
+    "ast_hash": "410daf58ddf75ea47eb217d7f436ae1c",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/step-5.jpg": {
+    "mtime": 1791624231.258466,
+    "seen": 1791625942.1575315,
+    "ast_hash": "54f7570487d695489d4a30f8fd1f223e",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/step-6.jpg": {
+    "mtime": 1791624231.258466,
+    "seen": 1791625942.1575315,
+    "ast_hash": "f5e525fa22cf9bff8fb28cc9aa80c8dd",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/dashboard/step-7.jpg": {
+    "mtime": 1791624231.2644868,
+    "seen": 1791625942.1575315,
+    "ast_hash": "a82238dd9dcbe8df4e2011e16f001a51",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/games/bgmi.jpg": {
+    "mtime": 1791624231.272783,
+    "seen": 1791625942.1575315,
+    "ast_hash": "39b0a873c98e3e8ddd5cde5560c6e724",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/games/cod.jpg": {
+    "mtime": 1791624231.280891,
+    "seen": 1791625942.1575315,
+    "ast_hash": "f0e27cf3a280a978233f327fe64fbbd8",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/games/gtav.jpg": {
+    "mtime": 1791624231.2883406,
+    "seen": 1791625942.1575315,
+    "ast_hash": "46abc33fa83eb6e81a5e1fac29685d95",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/games/minecraft.jpg": {
+    "mtime": 1791624231.2942486,
+    "seen": 1791625942.1575315,
+    "ast_hash": "979ec458424114bc001a21c71e59be7e",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/games/valorant.jpg": {
+    "mtime": 1791624231.300969,
+    "seen": 1791625942.1575315,
+    "ast_hash": "08fff0405c238056415cd4151246e211",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/providers/amazon-pay.svg": {
+    "mtime": 1791624231.3022254,
+    "seen": 1791625942.1575315,
+    "ast_hash": "03e0b4c16f3706edb3f754b8fed35e5f",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/providers/google-pay.webp": {
+    "mtime": 1791624231.3027306,
+    "seen": 1791625942.1575315,
+    "ast_hash": "979c8e78cc7c166d070adc5ca204388f",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/providers/hdfc-smarthub.webp": {
+    "mtime": 1791624231.3037405,
+    "seen": 1791625942.1575315,
+    "ast_hash": "ea60434dbcfa6a9b77e6d082873df8e7",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/providers/paytm.webp": {
+    "mtime": 1791624231.3052447,
+    "seen": 1791625942.1575315,
+    "ast_hash": "767d4c5f5a8f095a6600f741d958bccf",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/images/providers/phonepe.webp": {
+    "mtime": 1791624231.3064282,
+    "seen": 1791625942.1575315,
+    "ast_hash": "1e6989d6f795135e1f3da26efc4d206d",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/landing_assets/Amazon_Pay_logo-1.svg": {
+    "mtime": 1791624231.3217645,
+    "seen": 1791625942.1575315,
+    "ast_hash": "03e0b4c16f3706edb3f754b8fed35e5f",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/landing_assets/Amazon_Pay_logo.svg": {
+    "mtime": 1791624231.3227642,
+    "seen": 1791625942.1575315,
+    "ast_hash": "03e0b4c16f3706edb3f754b8fed35e5f",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/landing_assets/Throwing-Money.gif": {
+    "mtime": 1791624231.3257654,
+    "seen": 1791625942.1575315,
+    "ast_hash": "9b744469d8f0530700c878de7e798d90",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/rupee.gif": {
+    "mtime": 1791624231.3509085,
+    "seen": 1791625942.1575315,
+    "ast_hash": "95bc37c3e1803acac4261e2f799c70c8",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/step-0.jpg": {
+    "mtime": 1791624231.3525276,
+    "seen": 1791625942.1575315,
+    "ast_hash": "b12a80df09b21a1f59edb6aa71a7abeb",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/step-1.jpg": {
+    "mtime": 1791624231.3557122,
+    "seen": 1791625942.1575315,
+    "ast_hash": "7ad13bec296b7287c418fb591aa9b2bc",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/step-2.jpg": {
+    "mtime": 1791624231.3573585,
+    "seen": 1791625942.1575315,
+    "ast_hash": "4edbacf41c4c1e86474b732611b4d99e",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/step-3.jpg": {
+    "mtime": 1791624231.357864,
+    "seen": 1791625942.1575315,
+    "ast_hash": "eb76fb1b77063a22e59c7bc27676d0ce",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/step-4.jpg": {
+    "mtime": 1791624231.3584106,
+    "seen": 1791625942.1575315,
+    "ast_hash": "410daf58ddf75ea47eb217d7f436ae1c",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/step-5.jpg": {
+    "mtime": 1791624231.3584106,
+    "seen": 1791625942.1575315,
+    "ast_hash": "54f7570487d695489d4a30f8fd1f223e",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/step-6.jpg": {
+    "mtime": 1791624231.3637035,
+    "seen": 1791625942.1575315,
+    "ast_hash": "f5e525fa22cf9bff8fb28cc9aa80c8dd",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/step-7.jpg": {
+    "mtime": 1791624231.3664794,
+    "seen": 1791625942.1575315,
+    "ast_hash": "a82238dd9dcbe8df4e2011e16f001a51",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/clips/clip_team_fight.mp4": {
+    "mtime": 1791624230.9937694,
+    "seen": 1791625942.168047,
+    "ast_hash": "a91960a40b070a8891ec0443ad5b3b9d",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/clips/clip_team_fight_vertical.mp4": {
+    "mtime": 1791624230.9943273,
+    "seen": 1791625942.168047,
+    "ast_hash": "140da61ff07fddd20ed65d652891ce04",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/clips/judge_clip_1.mp4": {
+    "mtime": 1791628141.5670311,
+    "seen": 1791628452.501697,
+    "ast_hash": "f34cecf6efe8d85f04c1f6cda023cb39",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/clips/judge_clip_1_vertical.mp4": {
+    "mtime": 1791628142.3039331,
+    "seen": 1791628452.501697,
+    "ast_hash": "3a1179741b14a222c022284b799bce19",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/clips/judge_clip_2.mp4": {
+    "mtime": 1791628143.0527601,
+    "seen": 1791628452.501697,
+    "ast_hash": "f34cecf6efe8d85f04c1f6cda023cb39",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/clips/judge_clip_2_vertical.mp4": {
+    "mtime": 1791628143.7172036,
+    "seen": 1791628452.501697,
+    "ast_hash": "3a1179741b14a222c022284b799bce19",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/clips/judge_clip_3.mp4": {
+    "mtime": 1791628144.4931042,
+    "seen": 1791628452.501697,
+    "ast_hash": "b6fb07eddf394bf39c39b5525458ad77",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/clips/judge_clip_3_vertical.mp4": {
+    "mtime": 1791628145.2042198,
+    "seen": 1791628452.501697,
+    "ast_hash": "7767b0d0c11971117ce0a09c277d7e25",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/clips/judge_clip_4.mp4": {
+    "mtime": 1791628146.0502424,
+    "seen": 1791628452.501697,
+    "ast_hash": "8fad601e22ef5a2214e298ddfae13672",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/clips/judge_clip_4_vertical.mp4": {
+    "mtime": 1791628146.7426038,
+    "seen": 1791628452.501697,
+    "ast_hash": "e48edf4a2f6aef457deb261b3aae7e20",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/clips/test_clip.mp4": {
+    "mtime": 1791624231.0006633,
+    "seen": 1791625942.168047,
+    "ast_hash": "de608d4ad095467504c5c9d88e97730a",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/clips/test_clip_vertical.mp4": {
+    "mtime": 1791624231.0036328,
+    "seen": 1791625942.168047,
+    "ast_hash": "e075842cf6d3b2dfcbf9f2f7caca1b83",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/public/video/bg.mp4": {
+    "mtime": 1791624231.405801,
+    "seen": 1791625942.168047,
+    "ast_hash": "1b8b834f0de32cef89fdf1aa3856585b",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/test-random-stream.js": {
+    "mtime": 1791627880.4294083,
+    "seen": 1791627926.8551488,
+    "ast_hash": "543127b7fce725962b97b7aa345dab72",
+    "semantic_hash": ""
+  },
+  "src/app/api/stream/ingest-custom-vod/route.ts": {
+    "mtime": 1791627829.2721498,
+    "seen": 1791627926.8572698,
+    "ast_hash": "64be6ab5fdd3773c1495f51bd40a407a",
+    "semantic_hash": ""
+  },
+  "src/app/api/stream/live-event/route.ts": {
+    "mtime": 1791627838.4630244,
+    "seen": 1791627926.8572698,
+    "ast_hash": "c17992424fc7fa2fb58f92678c73051f",
+    "semantic_hash": ""
+  },
+  "src/app/api/stream/live-extract/route.ts": {
+    "mtime": 1791627848.1181755,
+    "seen": 1791627926.8572698,
+    "ast_hash": "a65033d3a85ab1b9a8cee31003a61d80",
+    "semantic_hash": ""
+  },
+  "src/app/api/stream/upload-vod/route.ts": {
+    "mtime": 1791627859.5099711,
+    "seen": 1791627926.8572698,
+    "ast_hash": "a4597c48da9d1baa4c2924da4a387166",
+    "semantic_hash": ""
+  },
+  "src/lib/liveStreamSession.ts": {
+    "mtime": 1791627809.0228198,
+    "seen": 1791627926.8627858,
+    "ast_hash": "2986d3cd2e335a3d176643cbc19a8f1e",
+    "semantic_hash": ""
+  },
+  "integration.md": {
+    "mtime": 1791627069.080847,
+    "seen": 1791627926.8739936,
+    "ast_hash": "8d47f5ad4d78f72df9e66bfb1d88f318",
     "semantic_hash": ""
   }
 }

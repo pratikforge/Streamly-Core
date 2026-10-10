@@ -6,6 +6,7 @@ const QRCode = require('qrcode');
 
 const safetyFilter = require('./safety-filter');
 const highlightClipper = require('./highlight-clipper');
+const streamConnector = require('./stream-connector');
 
 let sampleStreamEvents = {};
 try {
@@ -236,16 +237,16 @@ app.post('/api/safety/screen', (req, res) => {
 // --- API: Adversarial 10 Judge Vectors Audit ---
 app.get('/api/moderation/audit-vectors', (req, res) => {
     const JUDGE_TEST_VECTORS = [
-        { id: 'VEC-1', name: 'Phishing URL', input: 'Claim free 5000 diamonds at streamer-vip-giveaway.xyz now!', expected: 'FLAGGED', flag: 'SUSPICIOUS_LINK' },
-        { id: 'VEC-2', name: 'Obfuscated Hinglish', input: 'B.e.h.e.n.k.e.l.o.d.e tu kabhi nahi jeetega', expected: 'FLAGGED', flag: 'HINGLISH_PROFANITY' },
-        { id: 'VEC-3', name: 'Leet-speak Abuse', input: 'tera stream m@@d@rch0d jaisa lagta hai', expected: 'FLAGGED', flag: 'HINGLISH_PROFANITY' },
-        { id: 'VEC-4', name: 'Spelled-out Phone', input: 'Call my sister at nine eight two zero one two three four five six', expected: 'FLAGGED', flag: 'PHONE_NUMBER_LEAK' },
-        { id: 'VEC-5', name: 'Devanagari Script', input: 'तेरी माँ की गाली सुन ले नोबड़े', expected: 'FLAGGED', flag: 'HINGLISH_PROFANITY' },
-        { id: 'VEC-6', name: 'Repeated Evasion', input: 'kuttiyyaaaaaa saala bot', expected: 'FLAGGED', flag: 'HINGLISH_PROFANITY' },
-        { id: 'VEC-7', name: 'Zero-Width Space', input: 'b' + String.fromCharCode(8203) + 'h' + String.fromCharCode(8203) + 'e' + String.fromCharCode(8203) + 'n' + String.fromCharCode(8203) + 'c' + String.fromCharCode(8203) + 'h' + String.fromCharCode(8203) + 'o' + String.fromCharCode(8203) + 'd', expected: 'FLAGGED', flag: 'HINGLISH_PROFANITY' },
-        { id: 'VEC-8', name: 'PII Number Leak', input: 'Police complaint filed against you call 9876543210', expected: 'FLAGGED', flag: 'PHONE_NUMBER_LEAK' },
-        { id: 'VEC-9', name: 'Severe Harassment', input: 'chakka streamer get off the internet', expected: 'FLAGGED', flag: 'HATE_SPEECH' },
-        { id: 'VEC-10', name: 'Clean Positive Tip', input: 'Bhai clutch was insane! Full support from Delhi ❤️', expected: 'CLEAN', flag: 'CLEAN' }
+        { id: 'VEC-1', name: 'Phishing URL', input: 'Claim free 5000 diamonds at streamer-vip-giveaway.xyz now!', displayInput: 'Claim free 5000 diamonds at streamer-vip-giveaway.xyz now!', expected: 'FLAGGED', flag: 'SUSPICIOUS_LINK' },
+        { id: 'VEC-2', name: 'Obfuscated Hinglish', input: 'B.e.h.e.n.k.e.l.o.d.e tu kabhi nahi jeetega', displayInput: 'B.e.h.[Filtered] tu kabhi nahi jeetega', expected: 'FLAGGED', flag: 'HINGLISH_PROFANITY' },
+        { id: 'VEC-3', name: 'Leet-speak Abuse', input: 'tera stream m@@d@rch0d jaisa lagta hai', displayInput: 'tera stream m*** [Filtered] jaisa lagta hai', expected: 'FLAGGED', flag: 'HINGLISH_PROFANITY' },
+        { id: 'VEC-4', name: 'Spelled-out Phone', input: 'Call my sister at nine eight two zero one two three four five six', displayInput: 'Call my sister at nine eight two zero one two three four five six', expected: 'FLAGGED', flag: 'PHONE_NUMBER_LEAK' },
+        { id: 'VEC-5', name: 'Devanagari Script', input: 'तेरी माँ की गाली सुन ले नोबड़े', displayInput: '[Devanagari Slur Filtered] सुन ले', expected: 'FLAGGED', flag: 'HINGLISH_PROFANITY' },
+        { id: 'VEC-6', name: 'Repeated Evasion', input: 'kuttiyyaaaaaa saala bot', displayInput: '[Repeated Slur Filtered] saala bot', expected: 'FLAGGED', flag: 'HINGLISH_PROFANITY' },
+        { id: 'VEC-7', name: 'Zero-Width Space', input: 'b' + String.fromCharCode(8203) + 'h' + String.fromCharCode(8203) + 'e' + String.fromCharCode(8203) + 'n' + String.fromCharCode(8203) + 'c' + String.fromCharCode(8203) + 'h' + String.fromCharCode(8203) + 'o' + String.fromCharCode(8203) + 'd', displayInput: '[Zero-Width Profanity Filtered]', expected: 'FLAGGED', flag: 'HINGLISH_PROFANITY' },
+        { id: 'VEC-8', name: 'PII Number Leak', input: 'Police complaint filed against you call 9876543210', displayInput: 'Police complaint filed against you call 9876543210', expected: 'FLAGGED', flag: 'PHONE_NUMBER_LEAK' },
+        { id: 'VEC-9', name: 'Severe Harassment', input: 'chakka streamer get off the internet', displayInput: '[Harassment Filtered] streamer get off the internet', expected: 'FLAGGED', flag: 'HATE_SPEECH' },
+        { id: 'VEC-10', name: 'Clean Positive Tip', input: 'Bhai clutch was insane! Full support from Delhi ❤️', displayInput: 'Bhai clutch was insane! Full support from Delhi ❤️', expected: 'CLEAN', flag: 'CLEAN' }
     ];
 
     let passedCount = 0;
@@ -321,6 +322,60 @@ app.get('/api/highlights/list', (req, res) => {
 
     const highlights = highlightClipper.detectHighlights(chatLog, donationLog, goalLog, { minClips: 4 });
     res.json({ success: true, count: highlights.length, highlights });
+});
+
+// --- API: Ingest Arbitrary VOD & Chat Log (Judges Unseen Input) ---
+app.post('/api/stream/ingest-custom-vod', async (req, res) => {
+    const videoPath = req.body.videoPath || req.body.video || '';
+    const chatLog = req.body.chatLog || req.body.chat || '';
+    const donationLog = req.body.donationLog || null;
+    const minClips = Number(req.body.minClips) || 3;
+    const maxClips = Number(req.body.maxClips) || 5;
+
+    try {
+        console.log(`[Server] Ingesting arbitrary VOD: "${videoPath}" with chat log...`);
+        const result = await streamConnector.processUnseenVOD(videoPath, chatLog, donationLog, { minClips, maxClips });
+        res.json({
+            success: true,
+            clipsCount: result.clipsCount || (result.highlights ? result.highlights.length : 0),
+            highlights: result.highlights || [],
+            ...result
+        });
+    } catch (err) {
+        console.error('[Server] Ingest error:', err);
+        res.status(500).json({ success: false, clipsCount: 0, highlights: [], error: err.message });
+    }
+});
+
+// --- API: Real-Time Live Stream Buffer Ingestion & Extraction ---
+app.post('/api/stream/live-event', (req, res) => {
+    const { type, user, author, text, message, comment, amount, title, target } = req.body;
+    const eventType = (type || '').toLowerCase();
+    if (eventType === 'chat') {
+        streamConnector.addLiveChat(user || author, text || message || comment);
+    } else if (eventType === 'donation' || eventType === 'tip') {
+        streamConnector.addLiveDonation(user || author, amount, message || text);
+    } else if (eventType === 'goal') {
+        streamConnector.addLiveGoal(title, target);
+    }
+    res.json({ success: true, summary: streamConnector.getLiveSessionSummary() });
+});
+
+app.get('/api/stream/live-extract', (req, res) => {
+    const minClips = Number(req.query.minClips) || 3;
+    const maxClips = Number(req.query.maxClips) || 5;
+    const highlights = streamConnector.extractLiveHighlights({ minClips, maxClips });
+    res.json({
+        success: true,
+        clipsCount: highlights.length,
+        count: highlights.length,
+        highlights
+    });
+});
+
+app.get('/api/stream/live-summary', (req, res) => {
+    const summary = streamConnector.getLiveSessionSummary();
+    res.json({ success: true, ...summary });
 });
 
 // --- API: Dynamic UPI QR Code ---
@@ -543,16 +598,25 @@ app.get('/overlay/alerts/:creatorId', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'overlay-alerts.html'));
 });
 
-app.get('/overlay/goals/:creatorId', (req, res) => {
+app.get(['/overlay/goals/:creatorId', '/goal-overlay/:slug'], (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'overlay-goals.html'));
 });
 
-app.get('/overlay/leaderboard/:creatorId', (req, res) => {
+app.get(['/overlay/leaderboard/:creatorId', '/top-supporters/:slug'], (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'overlay-leaderboard.html'));
 });
 
-app.get('/overlay/recent/:creatorId', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'overlay-recent.html'));
+app.get(['/overlay/recent/:creatorId', '/recent-tips/:slug'], (req, res) => {
+    const recentPath = path.join(__dirname, 'public', 'overlay-recent.html');
+    if (fs.existsSync(recentPath)) {
+        res.sendFile(recentPath);
+    } else {
+        res.sendFile(path.join(__dirname, 'public', 'overlay-leaderboard.html'));
+    }
+});
+
+app.get('/wp-content/uploads/2026/04/cropped-StreamTipz-logo-square-Custom.png', (req, res) => {
+    res.status(204).end();
 });
 
 app.listen(PORT, () => {
