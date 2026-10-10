@@ -27,11 +27,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="scroll-smooth">
       <head>
         <link rel="icon" href="/brand/streamly-icon.png" />
       </head>
-      <body className="bg-[#0B0A12] text-white min-h-screen selection:bg-brand-600 selection:text-white">
+      <body className="bg-[#FAFAF9] text-slate-900 min-h-screen selection:bg-orange-500 selection:text-white font-sans antialiased">
         {children}
       </body>
     </html>

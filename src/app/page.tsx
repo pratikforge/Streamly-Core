@@ -1,25 +1,58 @@
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { SavingsCalculator } from "@/components/SavingsCalculator";
-import { PaymentRoutes } from "@/components/PaymentRoutes";
-import { WidgetsShowcase } from "@/components/WidgetsShowcase";
-import { FeaturedCreators } from "@/components/FeaturedCreators";
-import { Pricing } from "@/components/Pricing";
-import { Faq } from "@/components/Faq";
-import { Footer } from "@/components/Footer";
+"use client";
+
+import React, { useState } from "react";
+import { Navbar } from "@/components/home/Navbar";
+import { Hero } from "@/components/home/Hero";
+import { FeaturePillars } from "@/components/home/FeaturePillars";
+import { DashboardShowcase } from "@/components/home/DashboardShowcase";
+import { InteractiveShowcase } from "@/components/home/InteractiveShowcase";
+import { IntegrationsBar } from "@/components/home/IntegrationsBar";
+import { CreatorTrust } from "@/components/home/CreatorTrust";
+import { PricingSection } from "@/components/home/PricingSection";
+import { CtaBanner } from "@/components/home/CtaBanner";
+import { Footer } from "@/components/home/Footer";
+import { WatchDemoModal } from "@/components/home/WatchDemoModal";
 
 export default function Home() {
+  const [demoModalOpen, setDemoModalOpen] = useState(false);
+
   return (
-    <main className="min-h-screen flex flex-col bg-[#0B0A12] text-white">
+    <main className="min-h-screen flex flex-col bg-[#FAFAF9] text-slate-900 selection:bg-orange-500 selection:text-white">
+      {/* Top Navigation */}
       <Navbar />
-      <Hero />
-      <SavingsCalculator />
-      <PaymentRoutes />
-      <WidgetsShowcase />
-      <FeaturedCreators />
-      <Pricing />
-      <Faq />
+
+      {/* Hero Section */}
+      <Hero onWatchDemo={() => setDemoModalOpen(true)} />
+
+      {/* 4 Feature Pillars (Donations, Alerts, Widgets, Analytics) */}
+      <FeaturePillars />
+
+      {/* Everything a Creator Needs (Powerful Tools & Isometric Dashboard) */}
+      <DashboardShowcase />
+
+      {/* Make Your Stream More Interactive (Carousel / Live Previews) */}
+      <InteractiveShowcase />
+
+      {/* Works with Your Favourite Tools (Integrations Bar) */}
+      <IntegrationsBar />
+
+      {/* Built for Creators. Trusted by Thousands. (Checklist & Streamer Mosaic) */}
+      <CreatorTrust />
+
+      {/* Simple, Transparent Pricing (Monthly / Yearly Tiers) */}
+      <PricingSection />
+
+      {/* Join Streamly Today (Dark Metallic CTA Banner) */}
+      <CtaBanner />
+
+      {/* Footer */}
       <Footer />
+
+      {/* Interactive Watch Demo Walkthrough Modal */}
+      <WatchDemoModal
+        isOpen={demoModalOpen}
+        onClose={() => setDemoModalOpen(false)}
+      />
     </main>
   );
 }

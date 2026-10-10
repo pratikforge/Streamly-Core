@@ -11,16 +11,17 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          50: "#F5F3FF",
-          100: "#EDE9FE",
-          200: "#DDD6FE",
-          300: "#C4B5FD",
-          400: "#A78BFA",
-          500: "#8B5CF6",
-          600: "#6D3DF5", // Canonical primary purple
-          700: "#4B24B8", // Canonical deep purple
-          800: "#371A88",
-          900: "#241158",
+          50: "#FFF7ED",
+          100: "#FFEDD5",
+          200: "#FED7AA",
+          300: "#FDBA74",
+          400: "#FB923C",
+          500: "#FF6B00",
+          600: "#FF5B14", // Canonical primary orange
+          700: "#EA4A05",
+          800: "#C23B04",
+          900: "#7C2D12",
+          purple: "#6D3DF5",
         },
         surface: {
           dark: "#0F0D17",
@@ -28,6 +29,9 @@ const config: Config = {
           card: "#161424",
           cardHover: "#1E1B31",
           border: "#28253D",
+          light: "#FAFAF9",
+          lightCard: "#FFFFFF",
+          lightBorder: "#F1F5F9",
         },
       },
       fontFamily: {
@@ -40,10 +44,15 @@ const config: Config = {
         md: "10px",
         lg: "16px",
         xl: "24px",
+        "2xl": "32px",
+        "3xl": "40px",
       },
       boxShadow: {
+        "orange-glow": "0 8px 30px rgba(255, 91, 20, 0.25)",
+        "orange-glow-lg": "0 16px 50px rgba(255, 91, 20, 0.35)",
+        "card-soft": "0 10px 30px -5px rgba(0, 0, 0, 0.04), 0 4px 12px -2px rgba(0, 0, 0, 0.02)",
+        "card-elevated": "0 20px 40px -10px rgba(0, 0, 0, 0.08), 0 8px 20px -4px rgba(0, 0, 0, 0.03)",
         "purple-glow": "0 8px 30px rgba(109, 61, 245, 0.3)",
-        "purple-glow-lg": "0 12px 40px rgba(109, 61, 245, 0.45)",
       },
       keyframes: {
         "pulse-subtle": {
@@ -52,12 +61,27 @@ const config: Config = {
         },
         float: {
           "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-6px)" },
+          "50%": { transform: "translateY(-8px)" },
+        },
+        "float-slow": {
+          "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
+          "50%": { transform: "translateY(-12px) rotate(2deg)" },
+        },
+        "float-reverse": {
+          "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
+          "50%": { transform: "translateY(10px) rotate(-2deg)" },
+        },
+        shimmer: {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
         },
       },
       animation: {
         "pulse-subtle": "pulse-subtle 3s ease-in-out infinite",
         float: "float 4s ease-in-out infinite",
+        "float-slow": "float-slow 6s ease-in-out infinite",
+        "float-reverse": "float-reverse 5s ease-in-out infinite",
+        shimmer: "shimmer 2.5s infinite linear",
       },
     },
   },

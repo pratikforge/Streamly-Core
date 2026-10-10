@@ -247,17 +247,12 @@ export async function cutVideoClip(options: ClipOptions) {
 
   if (vertical) {
     // Exact 9:16 vertical shorts crop and 1080x1920 scale filter
-    args.push("-vf", "crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=1080:1920");
-  }
-
-  args.push("-c:v", "libx264");
-
-  if (hasAudio) {
-    args.push("-c:a", "aac");
-  }
-
-  if (!vertical) {
-    args.push("-avoid_negative_ts", "make_zero");
+    args.push("-vf", "crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=720:1280", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23");
+    if (hasAudio) {
+      args.push("-c:a", "aac");
+    }
+  } else {
+    args.push("-c", "copy", "-avoid_negative_ts", "make_zero");
   }
 
   args.push(outputPath);

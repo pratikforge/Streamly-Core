@@ -25,6 +25,8 @@ import {
   Download,
   Film,
 } from "lucide-react";
+import { motion } from "framer-motion";
+import { Sidebar, SidebarBody, SidebarLink } from "@/components/ui/sidebar";
 import { useStreamlyStore } from "@/store";
 import { formatINR } from "@/lib/utils";
 import { HighlightSection } from "@/components/dashboard/HighlightSection";
@@ -36,6 +38,7 @@ export default function DashboardPage() {
   const { currentCreator, triggerDemoAlert } = useStreamlyStore();
   
   const [activeTab, setActiveTab] = useState<"OVERVIEW" | "HIGHLIGHTS" | "TTS_SAFETY" | "WIDGETS" | "SETTINGS" | "GOALS">("OVERVIEW");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [testSent, setTestSent] = useState<string | null>(null);
 
@@ -149,29 +152,103 @@ export default function DashboardPage() {
     { id: "TXN_784917", name: "Anonymous", amount: 150, time: "1 hour ago", msg: "Full support bro", status: "SETTLED" },
   ];
 
+  const sidebarTabs = [
+    { id: "OVERVIEW", label: "Studio Overview", icon: Radio },
+    { id: "HIGHLIGHTS", label: "AI Highlights & Clipper", icon: Film },
+    { id: "TTS_SAFETY", label: "TTS Donation Safety", icon: ShieldAlert },
+    { id: "WIDGETS", label: "OBS Widget Hub", icon: Layers },
+    { id: "GOALS", label: "Donation Goals", icon: Target },
+    { id: "SETTINGS", label: "Alert & TTS Settings", icon: Sliders },
+  ];
+
   return (
-    <div className="min-h-screen bg-[#07060B] text-white flex flex-col">
+    <div className="min-h-screen bg-[#07060B] text-white flex flex-col md:flex-row overflow-x-hidden">
       
-      {/* Topbar */}
-      <header className="border-b border-surface-border bg-[#0B0A12]/90 backdrop-blur-xl px-4 sm:px-8 py-4 flex items-center justify-between sticky top-0 z-40">
-        <div className="flex items-center gap-4">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="relative w-8 h-8 rounded-lg overflow-hidden">
-              <Image
-                src="/brand/streamly-icon.png"
-                alt="Streamly"
-                fill
-                className="object-cover"
-              />
+      {/* Page Left Slide Bar (Collapsible Sidebar) */}
+      <Sidebar open={sidebarOpen} setOpen={setSidebarOpen}>
+        <SidebarBody className="justify-between gap-6 bg-[#0B0A12] dark:bg-[#0B0A12] border-r border-surface-border">
+          <div className="flex flex-col flex-1 overflow-y-auto overflow-x-hidden">
+            {/* Top Brand Logo */}
+            <Link href="/" className="flex items-center gap-3 py-2 px-1 mb-4 group">
+              <div className="relative w-8 h-8 rounded-lg overflow-hidden flex-shrink-0 shadow-xs">
+                <Image
+                  src="/brand/streamly-icon.png"
+                  alt="Streamly"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <motion.span
+                animate={{
+                  display: sidebarOpen ? "inline-block" : "none",
+                  opacity: sidebarOpen ? 1 : 0,
+                }}
+                className="font-display font-extrabold text-base tracking-wider text-white whitespace-pre"
+              >
+                STREAMLY
+              </motion.span>
+            </Link>
+
+            {/* Navigation Options in Left Slide Bar */}
+            <div className="flex flex-col gap-1.5 mt-2">
+              {sidebarTabs.map((tab) => {
+                const Icon = tab.icon;
+                const active = activeTab === tab.id;
+                return (
+                  <SidebarLink
+                    key={tab.id}
+                    link={{
+                      label: tab.label,
+                      href: "#",
+                      icon: (
+                        <Icon
+                          className={`w-5 h-5 flex-shrink-0 transition-colors ${
+                            active
+                              ? "text-[#FF5B14]"
+                              : "text-slate-400 group-hover/sidebar:text-white"
+                          }`}
+                        />
+                      ),
+                    }}
+                    active={active}
+                    onClick={() => setActiveTab(tab.id as any)}
+                  />
+                );
+              })}
             </div>
-            <span className="font-display font-extrabold text-lg tracking-wider text-white">
-              STREAMLY STUDIO
-            </span>
-          </Link>
-          <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium text-slate-400 border border-surface-border">
-            <span>0% Platform Commission</span>
           </div>
-        </div>
+
+          {/* Bottom Streamer Account */}
+          <div className="border-t border-surface-border pt-4">
+            <SidebarLink
+              link={{
+                label: `@${creatorSlug}`,
+                href: `/creator/${creatorSlug}`,
+                icon: (
+                  <div className="relative w-7 h-7 rounded-full overflow-hidden border border-[#FF5B14] flex-shrink-0">
+                    <Image
+                      src="/images/creators/casetoo.jpg"
+                      alt="Avatar"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                ),
+              }}
+            />
+          </div>
+        </SidebarBody>
+      </Sidebar>
+
+      {/* Main Content Workspace */}
+      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
+        {/* Topbar */}
+        <header className="border-b border-surface-border bg-[#0B0A12]/90 backdrop-blur-xl px-4 sm:px-8 py-4 flex items-center justify-between sticky top-0 z-40">
+          <div className="flex items-center gap-4">
+            <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-600/20 text-brand-300 border border-brand-500/30">
+              <span>PRO CREATOR</span> • 0% Platform Cut
+            </div>
+          </div>
 
         <div className="flex items-center gap-3">
           {/* Global 1-Click Judge Demo Preset Button */}
@@ -610,6 +687,7 @@ export default function DashboardPage() {
 
       </main>
 
+      </div>
     </div>
   );
 }
