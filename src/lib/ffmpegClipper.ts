@@ -2,6 +2,12 @@ import fs from "fs";
 import path from "path";
 import { execFile } from "child_process";
 import { promisify } from "util";
+import {
+  LayoutMode,
+  generateLayoutFilterGraph,
+  calculateCropArea,
+  clampEven,
+} from "./videoLayoutEngine";
 
 const execFileAsync = promisify(execFile);
 
@@ -11,6 +17,9 @@ export interface ClipOptions {
   duration: number;
   clipId: string;
   vertical?: boolean;
+  layoutMode?: LayoutMode;
+  centroidX?: number;
+  subtitleAssPath?: string;
 }
 
 export interface ClipResult {
@@ -18,6 +27,7 @@ export interface ClipResult {
   status: "SUCCESS" | "FALLBACK" | "CACHED";
   duration: number;
   isVertical: boolean;
+  layoutMode?: LayoutMode;
   outputPath?: string;
   message?: string;
 }
@@ -140,8 +150,17 @@ export async function detectAudioVolumePeaks(videoPath: string) {
  * via FFmpeg filter: crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=1080:1920.
  * If FFmpeg fails or input file is missing, seamlessly falls back to /video/bg.mp4.
  */
-export async function cutVideoClip(options: ClipOptions) {
-  const { vodPath, startTime, duration, clipId, vertical = false } = options;
+export async function cutVideoClip(options: ClipOptions): Promise<ClipResult> {
+  const {
+    vodPath,
+    startTime,
+    duration,
+    clipId,
+    vertical = false,
+    layoutMode = "fill",
+    centroidX = 0.5,
+    subtitleAssPath,
+  } = options;
 
   const clipsDir = path.join(process.cwd(), "public", "clips");
   if (!fs.existsSync(clipsDir)) {
@@ -246,13 +265,41 @@ export async function cutVideoClip(options: ClipOptions) {
   ];
 
   if (vertical) {
-    // Exact 9:16 vertical shorts crop and 1080x1920 scale filter
-    args.push("-vf", "crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=720:1280", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23");
-    if (hasAudio) {
-      args.push("-c:a", "aac");
+    if (layoutMode === "fill") {
+      const crop = calculateCropArea({
+        inputWidth: 1920,
+        inputHeight: 1080,
+        centroidX,
+        mode: "fill",
+      });
+      let vf = `fps=30:round=near,crop=${crop.width}:${crop.height}:${crop.x}:${crop.y},scale=1080:1920:flags=bicubic`;
+      if (subtitleAssPath && fs.existsSync(subtitleAssPath)) {
+        const sanitizedAss = subtitleAssPath.replace(/\\/g, "/").replace(/:/g, "\\:");
+        vf += `,ass='${sanitizedAss}'`;
+      }
+      args.push("-vf", vf);
+    } else {
+      const filterGraph = generateLayoutFilterGraph({
+        mode: layoutMode,
+        inputWidth: 1920,
+        inputHeight: 1080,
+        vfrNormalize: true,
+      });
+      args.push("-filter_complex", filterGraph, "-map", "[outv]");
+      if (hasAudio) {
+        args.push("-map", "0:a?");
+      }
     }
-  } else {
-    args.push("-c", "copy", "-avoid_negative_ts", "make_zero");
+  }
+
+  args.push("-c:v", "libx264");
+
+  if (hasAudio) {
+    args.push("-c:a", "aac", "-af", "aresample=async=1000");
+  }
+
+  if (!vertical) {
+    args.push("-avoid_negative_ts", "make_zero");
   }
 
   args.push(outputPath);
