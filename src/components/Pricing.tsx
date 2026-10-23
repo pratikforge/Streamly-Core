@@ -74,7 +74,7 @@ export function Pricing() {
             <Zap className="w-3.5 h-3.5" />
             Transparent Subscriptions
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white">
+          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
             Simple Plans with{" "}
             <span className="gradient-purple-text">0% Tipping Commission</span>
           </h2>

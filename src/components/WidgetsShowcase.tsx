@@ -22,7 +22,7 @@ export function WidgetsShowcase() {
             <Radio className="w-3.5 h-3.5 text-brand-400" />
             OBS Studio & Streamlabs
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white">
+          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
             OBS Browser Widgets Built for{" "}
             <span className="gradient-purple-text">Indian Livestreams</span>
           </h2>

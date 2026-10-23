@@ -121,7 +121,7 @@ export default function OBSAlertOverlay() {
           </div>
 
           {/* Formatted Glowing Amount */}
-          <div className="text-5xl font-display font-black text-amber-400 drop-shadow-[0_4px_16px_rgba(251,191,36,0.5)] my-2">
+          <div className="text-3xl font-display font-black text-amber-500 drop-shadow-sm my-2">
             {formatINR(activeAlert.amount)}
           </div>
 

@@ -24,7 +24,7 @@ export function CtaBanner() {
               Ready to Take Your Stream to the Next Level?
             </div>
 
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight leading-tight">
               Join Streamly Today.
             </h2>
 
@@ -46,7 +46,7 @@ export function CtaBanner() {
               {/* Creator Avatars */}
               <div className="flex items-center gap-2.5 text-left">
                 <div className="flex items-center -space-x-2">
-                  <div className="relative w-8 h-8 rounded-full border-2 border-slate-900 overflow-hidden shadow-xs">
+                  <div className="relative w-8 h-8 rounded-full border-2 border-zinc-900 overflow-hidden shadow-xs">
                     <Image
                       src="/images/avatars/sneha.jpg"
                       alt="Creator"
@@ -54,7 +54,7 @@ export function CtaBanner() {
                       className="object-cover"
                     />
                   </div>
-                  <div className="relative w-8 h-8 rounded-full border-2 border-slate-900 overflow-hidden shadow-xs">
+                  <div className="relative w-8 h-8 rounded-full border-2 border-zinc-900 overflow-hidden shadow-xs">
                     <Image
                       src="/images/avatars/rohan.jpg"
                       alt="Creator"
@@ -62,7 +62,7 @@ export function CtaBanner() {
                       className="object-cover"
                     />
                   </div>
-                  <div className="relative w-8 h-8 rounded-full border-2 border-slate-900 overflow-hidden shadow-xs">
+                  <div className="relative w-8 h-8 rounded-full border-2 border-zinc-900 overflow-hidden shadow-xs">
                     <Image
                       src="/images/creators/casetoo.jpg"
                       alt="Creator"

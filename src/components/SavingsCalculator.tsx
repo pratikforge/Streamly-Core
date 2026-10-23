@@ -30,7 +30,7 @@ export function SavingsCalculator() {
             <TrendingUp className="w-3.5 h-3.5" />
             ROI & Payout Economics
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white">
+          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
             See How Much Money You Are{" "}
             <span className="gradient-purple-text">Leaving on the Table</span>
           </h2>
@@ -81,7 +81,7 @@ export function SavingsCalculator() {
               <span className="text-xs uppercase font-bold tracking-widest text-brand-300">
                 Extra Cash in Your Pocket Each Year
               </span>
-              <div className="text-4xl sm:text-5xl font-display font-black text-emerald-400 drop-shadow-md">
+              <div className="text-2xl sm:text-3xl font-display font-black text-emerald-400 drop-shadow-xs">
                 +{formatINR(yearlyExtraKept)}
               </div>
               <p className="text-xs text-brand-200/80">

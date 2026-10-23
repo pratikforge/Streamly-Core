@@ -43,7 +43,7 @@ export function PaymentRoutes() {
             <Landmark className="w-3.5 h-3.5" />
             100% Direct Bank Settlement
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white">
+          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
             Supports Every UPI App in India —{" "}
             <span className="gradient-purple-text">Zero Middleman Wallet</span>
           </h2>

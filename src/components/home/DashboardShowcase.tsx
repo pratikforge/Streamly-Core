@@ -42,7 +42,7 @@ export function DashboardShowcase() {
             </div>
 
             {/* Headline */}
-            <h2 className="font-display font-extrabold text-4xl sm:text-5xl text-slate-900 tracking-tight leading-[1.1]">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight leading-[1.1]">
               Powerful Tools <br />
               for Every Streamer
             </h2>
@@ -56,7 +56,7 @@ export function DashboardShowcase() {
             <div className="pt-2">
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-slate-900 hover:bg-black text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all transform active:scale-95 group"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-zinc-900 hover:bg-black text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all transform active:scale-95 group"
               >
                 <span>Explore All Features</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -120,7 +120,7 @@ export function DashboardShowcase() {
                           onClick={() => setActiveSidebarItem(item.name)}
                           className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold transition-colors text-left ${
                             isActive
-                              ? "bg-slate-900 text-white"
+                              ? "bg-zinc-900 text-white"
                               : "text-slate-600 hover:bg-slate-100"
                           }`}
                         >
