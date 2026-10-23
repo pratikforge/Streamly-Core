@@ -21,7 +21,7 @@ export function CreatorTrust() {
           {/* Left Column: Headline & Checklist */}
           <div className="lg:col-span-6 space-y-8 text-center lg:text-left">
             <div>
-              <h2 className="font-display font-extrabold text-4xl sm:text-5xl text-slate-900 tracking-tight leading-[1.15]">
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight leading-[1.15]">
                 Built for <span className="gradient-orange-text">Creators.</span> <br />
                 Trusted by Thousands.
               </h2>

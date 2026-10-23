@@ -39,7 +39,7 @@ export function Faq() {
             <HelpCircle className="w-3.5 h-3.5" />
             Got Questions?
           </div>
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white">
+          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
             Frequently Asked Questions
           </h2>
           <p className="text-base text-text-secondary">

@@ -88,7 +88,7 @@ export function LiveChat() {
           Live Chat
         </h3>
         <div className="flex items-center gap-1.5 text-xs text-gray-400 font-medium">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="hidden" />
           <span>2.4K watching</span>
         </div>
       </div>

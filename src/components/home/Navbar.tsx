@@ -112,7 +112,7 @@ export function Navbar() {
             {/* Primary 'Get Started' Button */}
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-black text-white text-xs font-semibold tracking-wide shadow-sm hover:shadow transition-all transform active:scale-95"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-900 hover:bg-black text-white text-xs font-semibold tracking-wide shadow-xs hover:shadow-sm transition-all transform active:scale-95"
             >
               <span>Get Started</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -123,7 +123,7 @@ export function Navbar() {
           <div className="flex sm:hidden items-center gap-2">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-semibold"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zinc-900 text-white text-xs font-semibold"
             >
               <span>Get Started</span>
               <ArrowRight className="w-3 h-3" />

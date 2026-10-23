@@ -107,7 +107,7 @@ export function Footer() {
               />
               <button
                 type="submit"
-                className="absolute right-1 w-8 h-8 rounded-full bg-slate-900 hover:bg-black text-white flex items-center justify-center shadow-xs transition-transform active:scale-95"
+                className="absolute right-1 w-8 h-8 rounded-full bg-zinc-900 hover:bg-black text-white flex items-center justify-center shadow-xs transition-transform active:scale-95"
                 aria-label="Subscribe"
               >
                 {subscribed ? (

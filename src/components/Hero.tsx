@@ -24,13 +24,13 @@ export function Hero() {
                 <span>👑</span> The Original • India's #1 UPI Stream Tipping Platform
               </div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                <span className="hidden" />
                 Direct Bank Transfer • Zero Hold
               </div>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white leading-[1.1]">
+            <h1 className="text-2xl sm:text-3xl font-display font-extrabold tracking-tight text-white leading-[1.1]">
               Receive Live Stream Tips{" "}
               <span className="gradient-purple-text">
                 Directly in Your Bank Account
@@ -104,7 +104,7 @@ export function Hero() {
               {/* Box Header */}
               <div className="flex items-center justify-between pb-4 border-b border-surface-border">
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-red-500 animate-pulse" />
+                  <div className="hidden" />
                   <span className="text-xs font-bold uppercase tracking-wider text-white">
                     Live OBS Alert Simulation
                   </span>
@@ -141,7 +141,7 @@ export function Hero() {
                     </div>
 
                     {/* Formatted Amount with Glowing Purple Pill */}
-                    <div className="text-3xl sm:text-4xl font-display font-black text-amber-400 drop-shadow-md tracking-tight">
+                    <div className="text-2xl sm:text-3xl font-display font-black text-amber-400 drop-shadow-sm tracking-tight">
                       {formatINR(currentAlert.amount)}
                     </div>
 

@@ -49,7 +49,7 @@ export function FeaturedCreators() {
             <Users className="w-3.5 h-3.5" />
             Loved by India's Top Streamers
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white">
+          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
             Trusted by Creators With Millions of{" "}
             <span className="gradient-purple-text">Live Viewers</span>
           </h2>

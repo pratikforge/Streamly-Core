@@ -56,7 +56,7 @@ export function WhatIDoCard() {
           href="https://youtube.com/@casetoo"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#CC0000] hover:bg-[#E60000] text-white text-xs font-bold transition-all shadow-[0_2px_10px_rgba(204,0,0,0.3)] hover:scale-105 shrink-0"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#CC0000] hover:bg-[#E60000] text-white text-xs font-bold transition-all shadow-xs hover:scale-105 shrink-0"
         >
           <Play className="w-2.5 h-2.5 fill-white text-white" />
           <span>Watch Live</span>

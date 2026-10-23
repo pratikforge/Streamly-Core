@@ -160,7 +160,7 @@ export function QRPaymentModal({
           )}
 
           <div className="mt-2 text-[11px] font-bold text-gray-800 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="hidden" />
             <span>Scan with GPay, PhonePe, Paytm, or BHIM</span>
           </div>
         </div>

@@ -41,7 +41,7 @@ export function InteractiveShowcase() {
         {/* Section Header with Carousel Arrows */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900 tracking-tight">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
               Make Your Stream <br className="hidden sm:inline" />
               More <span className="gradient-orange-text">Interactive</span>
             </h2>
@@ -76,7 +76,7 @@ export function InteractiveShowcase() {
             {/* Visual Box: Dark Alert Overlay */}
             <div
               onClick={triggerTestAlert}
-              className="w-full h-44 rounded-2xl bg-[#12111A] border border-slate-800 p-4 flex flex-col items-center justify-center relative overflow-hidden cursor-pointer group/alert mb-6"
+              className="w-full h-44 rounded-2xl bg-[#12111A] border border-zinc-800 p-4 flex flex-col items-center justify-center relative overflow-hidden cursor-pointer group/alert mb-6"
               title="Click to preview alert animation"
             >
               {/* Alert Glow Caustic */}
@@ -184,7 +184,7 @@ export function InteractiveShowcase() {
           {/* Card 3: Stream Widgets */}
           <div className="bg-white rounded-3xl p-6 border border-slate-150/80 hover:border-orange-200 transition-all duration-300 shadow-card-soft hover:shadow-card-elevated flex flex-col justify-between group">
             {/* Visual Box: Dark Live Chat Mockup */}
-            <div className="w-full h-44 rounded-2xl bg-[#100F18] border border-slate-800 p-3.5 flex flex-col justify-end space-y-2 relative overflow-hidden mb-6">
+            <div className="w-full h-44 rounded-2xl bg-[#100F18] border border-zinc-800 p-3.5 flex flex-col justify-end space-y-2 relative overflow-hidden mb-6">
               <div className="absolute top-3 left-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
                 OBS Chat Overlay
@@ -224,7 +224,7 @@ export function InteractiveShowcase() {
           {/* Card 4: Clip & Highlight */}
           <div className="bg-white rounded-3xl p-6 border border-slate-150/80 hover:border-orange-200 transition-all duration-300 shadow-card-soft hover:shadow-card-elevated flex flex-col justify-between group">
             {/* Visual Box: Video Timeline Scrubber */}
-            <div className="w-full h-44 rounded-2xl bg-[#0F1117] border border-slate-800 p-4 flex flex-col justify-between relative overflow-hidden mb-6">
+            <div className="w-full h-44 rounded-2xl bg-[#0F1117] border border-zinc-800 p-4 flex flex-col justify-between relative overflow-hidden mb-6">
               
               <div className="flex items-center justify-between">
                 <div className="text-[10px] text-slate-400 font-mono">00:42:15 / 02:10:00</div>
@@ -235,7 +235,7 @@ export function InteractiveShowcase() {
 
               {/* Timeline Track with Highlight Waveform */}
               <div className="space-y-1.5">
-                <div className="h-6 w-full bg-slate-800/80 rounded-lg relative overflow-hidden flex items-center px-1">
+                <div className="h-6 w-full bg-zinc-800/80 rounded-lg relative overflow-hidden flex items-center px-1">
                   {/* Waveform Bars */}
                   <div className="flex items-end gap-1 h-4 w-full">
                     {[3, 6, 8, 4, 9, 12, 16, 14, 18, 12, 8, 5, 14, 16, 9, 7, 11, 15, 6].map(

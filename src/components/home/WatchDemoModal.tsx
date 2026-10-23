@@ -24,15 +24,15 @@ export function WatchDemoModal({ isOpen, onClose }: WatchDemoModalProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/70 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-zinc-950/70 backdrop-blur-md transition-opacity"
         onClick={onClose}
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-4xl bg-[#0F0E17] border border-slate-800 rounded-3xl shadow-2xl overflow-hidden text-white z-10 flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-4xl bg-[#0F0E17] border border-zinc-800 rounded-3xl shadow-2xl overflow-hidden text-white z-10 flex flex-col max-h-[90vh]">
         
         {/* Modal Top Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#161424]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-[#161424]">
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-lg bg-[#FF5B14] flex items-center justify-center text-white font-bold text-xs">
               ⚡
@@ -61,7 +61,7 @@ export function WatchDemoModal({ isOpen, onClose }: WatchDemoModalProps) {
         <div className="p-6 overflow-y-auto space-y-6">
           
           {/* Mock OBS Stream Screen */}
-          <div className="relative w-full aspect-video rounded-2xl bg-black border border-slate-800 overflow-hidden flex items-center justify-center">
+          <div className="relative w-full aspect-video rounded-2xl bg-black border border-zinc-800 overflow-hidden flex items-center justify-center">
             
             {/* Background Stream Visual */}
             <div className="absolute inset-0 bg-gradient-to-tr from-purple-900/40 via-slate-900/60 to-orange-950/40" />
@@ -161,7 +161,7 @@ export function WatchDemoModal({ isOpen, onClose }: WatchDemoModalProps) {
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-4 border-t border-slate-800 bg-[#161424] flex items-center justify-between">
+        <div className="px-6 py-4 border-t border-zinc-800 bg-[#161424] flex items-center justify-between">
           <span className="text-xs text-slate-400">
             Ready to test live with your stream?
           </span>

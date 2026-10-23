@@ -24,19 +24,16 @@ export function Hero({ onWatchDemo }: HeroProps) {
             
             {/* Eyebrow Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100/70 border border-orange-200/80 text-orange-700 text-xs font-semibold tracking-wide shadow-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF5B14] animate-pulse" />
               <span>All-in-one Creator Platform</span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="font-display font-extrabold text-5xl sm:text-6xl md:text-7xl tracking-tight text-slate-900 leading-[1.05]">
-              Stream. <br />
-              Support. <br />
-              <span className="gradient-orange-text">Grow.</span>
+            <h1 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-slate-900 leading-tight">
+              Stream. Support. <span className="text-[#FF5B14]">Grow.</span>
             </h1>
 
             {/* Subheading */}
-            <p className="text-base sm:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+            <p className="text-base text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
               Everything you need to engage your audience, receive support, and build your creator career — in one powerful platform.
             </p>
 
@@ -44,7 +41,7 @@ export function Hero({ onWatchDemo }: HeroProps) {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-slate-900 hover:bg-black text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all transform active:scale-95 group"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-zinc-900 hover:bg-black text-white text-sm font-semibold shadow-xs hover:shadow-sm transition-all transform active:scale-95 group"
               >
                 <span>Get Started</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -122,7 +119,7 @@ export function Hero({ onWatchDemo }: HeroProps) {
               
               {/* Outer Glowing Glass Triangle / Prism Facet 1 */}
               <div 
-                className="absolute inset-0 rounded-[48px] bg-gradient-to-br from-white/70 via-orange-100/30 to-orange-500/15 backdrop-blur-xl border border-white/80 shadow-[0_30px_70px_rgba(255,91,20,0.18)] transform rotate-[-8deg] hover:rotate-[-5deg] transition-transform duration-700"
+                className="absolute inset-0 rounded-[48px] bg-gradient-to-br from-white/70 via-orange-100/30 to-orange-500/15 backdrop-blur-xl border border-white/80 shadow-sm transform rotate-[-8deg] hover:rotate-[-5deg] transition-transform duration-700"
                 style={{
                   clipPath: "polygon(50% 0%, 100% 70%, 15% 100%)",
                 }}
@@ -226,7 +223,7 @@ export function Hero({ onWatchDemo }: HeroProps) {
                         className="object-cover"
                       />
                     </div>
-                    <div className="w-7 h-7 rounded-full border-2 border-white bg-slate-900 text-white flex items-center justify-center text-[10px] font-bold shadow-xs">
+                    <div className="w-7 h-7 rounded-full border-2 border-white bg-zinc-900 text-white flex items-center justify-center text-[10px] font-bold shadow-xs">
                       +
                     </div>
                   </div>

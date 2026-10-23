@@ -82,10 +82,9 @@ export function PricingSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF5B14] mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#FF5B14]" />
               <span>Simple, Transparent Pricing</span>
             </div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900 tracking-tight">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
               Start for Free. <br />
               Upgrade as You Grow.
             </h2>
@@ -98,7 +97,7 @@ export function PricingSection() {
               onClick={() => setBillingCycle("monthly")}
               className={`px-5 py-2 rounded-full text-xs font-bold transition-all ${
                 billingCycle === "monthly"
-                  ? "bg-slate-900 text-white shadow-xs"
+                  ? "bg-zinc-900 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -109,7 +108,7 @@ export function PricingSection() {
               onClick={() => setBillingCycle("yearly")}
               className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold transition-all ${
                 billingCycle === "yearly"
-                  ? "bg-slate-900 text-white shadow-xs"
+                  ? "bg-zinc-900 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -178,7 +177,7 @@ export function PricingSection() {
                 href="/dashboard"
                 className={`w-full py-3.5 px-6 rounded-full text-xs font-bold tracking-wide flex items-center justify-center gap-2 transition-all transform active:scale-95 ${
                   plan.darkButton
-                    ? "bg-slate-900 hover:bg-black text-white shadow-md hover:shadow-lg"
+                    ? "bg-zinc-900 hover:bg-black text-white shadow-xs hover:shadow-sm"
                     : "bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 shadow-xs"
                 }`}
               >
