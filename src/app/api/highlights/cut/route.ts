@@ -8,7 +8,6 @@ export async function GET() {
   return NextResponse.json({
     status: "OK",
     ffmpegAvailable,
-    defaultVod: "/video/bg.mp4",
   });
 }
 
@@ -20,12 +19,18 @@ export async function POST(req: NextRequest) {
   if (!rateLimitResult.allowed) {
     return NextResponse.json(
       {
+        type: "https://streamly.live/errors/rate-limit-exceeded",
+        title: "Rate Limit Exceeded",
+        status: 429,
         error: "Rate limit exceeded. Too many highlight cut requests.",
+        detail: "Too many highlight cut requests. Please throttle your exports.",
+        code: "ERR_RATE_LIMIT_EXCEEDED",
         retryAfter: rateLimitResult.retryAfterSeconds,
       },
       {
         status: 429,
         headers: {
+          "Content-Type": "application/problem+json",
           "Retry-After": String(rateLimitResult.retryAfterSeconds || 2),
         },
       }
@@ -37,7 +42,20 @@ export async function POST(req: NextRequest) {
     try {
       body = await req.json();
     } catch {
-      return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+      return NextResponse.json(
+        {
+          type: "https://streamly.live/errors/invalid-json-body",
+          title: "Invalid Request Payload",
+          status: 400,
+          error: "Invalid JSON body",
+          detail: "The request body could not be parsed as valid JSON.",
+          code: "ERR_INVALID_JSON_BODY",
+        },
+        {
+          status: 400,
+          headers: { "Content-Type": "application/problem+json" },
+        }
+      );
     }
 
     const { vodPath, startTime = 0, duration = 30, clipId, vertical = false, layoutMode, centroidX } = body;
@@ -47,8 +65,18 @@ export async function POST(req: NextRequest) {
       const pathValidation = validateAndResolveInputPath(vodPath);
       if (!pathValidation.valid) {
         return NextResponse.json(
-          { error: pathValidation.error || "Invalid Path: Security traversal detected" },
-          { status: 400 }
+          {
+            type: "https://streamly.live/errors/invalid-path",
+            title: "Security Violation: Invalid Path",
+            status: 400,
+            error: pathValidation.error || "Invalid Path: Security traversal detected",
+            detail: pathValidation.error || "Invalid Path: Security traversal detected",
+            code: "ERR_INVALID_PATH",
+          },
+          {
+            status: 400,
+            headers: { "Content-Type": "application/problem+json" },
+          }
         );
       }
     }
@@ -71,13 +99,17 @@ export async function POST(req: NextRequest) {
     if (err instanceof QueueSaturatedError) {
       return NextResponse.json(
         {
-          error: err.message,
+          type: "https://streamly.live/errors/worker-pool-saturated",
+          title: "Worker Pool Saturated",
           status: 503,
+          error: err.message,
+          detail: err.message,
           code: err.code,
         },
         {
           status: 503,
           headers: {
+            "Content-Type": "application/problem+json",
             "Retry-After": String(err.retryAfter || 5),
           },
         }
@@ -86,19 +118,38 @@ export async function POST(req: NextRequest) {
 
     // Handle invalid path error thrown by cutVideoClip
     if (err?.message?.startsWith("Invalid Path")) {
-      return NextResponse.json({ error: err.message }, { status: 400 });
+      return NextResponse.json(
+        {
+          type: "https://streamly.live/errors/invalid-path",
+          title: "Invalid Video Path",
+          status: 400,
+          error: err.message,
+          detail: err.message,
+          code: "ERR_INVALID_PATH",
+        },
+        {
+          status: 400,
+          headers: { "Content-Type": "application/problem+json" },
+        }
+      );
     }
 
     console.error("[api/highlights/cut] Unhandled exception:", err?.message || err);
+    // Explicit RFC 7807 Error Response - Zero fake /video/bg.mp4 fallback returns
     return NextResponse.json(
       {
-        clipUrl: "/video/bg.mp4",
-        status: "FALLBACK",
-        duration: 30,
-        isVertical: false,
-        message: "Fail-safe fallback activated",
+        type: "https://streamly.live/errors/ffmpeg-execution-failed",
+        title: "Video Slicing Execution Failed",
+        status: 500,
+        error: err?.message || "FFmpeg encountered an unhandled error during video encoding.",
+        detail: err?.message || "FFmpeg encountered an unhandled error during video encoding.",
+        code: "ERR_FFMPEG_EXECUTION_FAILED",
+        remediation: "Verify that the input video file exists, contains valid video tracks, and that FFmpeg has write permissions to storage/vods/.",
       },
-      { status: 200 }
+      {
+        status: 500,
+        headers: { "Content-Type": "application/problem+json" },
+      }
     );
   }
 }

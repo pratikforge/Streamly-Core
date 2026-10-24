@@ -1,21 +1,14 @@
-import { GoogleGenAI } from "@google/genai";
 import { NextRequest, NextResponse } from "next/server";
+import { GoogleGenAI } from "@google/genai";
 import { score3ActVirality } from "@/lib/viralityJudge";
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const GEMINI_API_KEY =
+  process.env.GEMINI_API_KEY ||
+  process.env.GOOGLE_API_KEY ||
+  "";
 
-const SYSTEM_PROMPT = `You are an expert video analyst specializing in identifying viral clips and hype moments in livestream and video content. 
-
-Analyze the provided video and identify the 3-5 most exciting, high-energy, or viral-worthy moments.
-For each moment, provide:
-1. startTime (seconds from start)
-2. endTime (seconds from start, clip length 30-60s)
-3. hypeScore (0-100)
-4. title (max 6 words)
-5. reason (concise explanation of hook and payoff)
-6. triggerSignals (e.g. ["AUDIO_SPIKE", "CROWD_REACTION", "CLUTCH_MOMENT"])
-7. peakMsgsPerSec (1-50)
-8. donationsInWindow (0-10)
+const SYSTEM_PROMPT = `You are Streamly AI, an expert livestream highlights and viral moments detection engine.
+Your task is to analyze livestream video content, chat velocity, audio dynamics, and event logs to identify the most engaging, high-energy, clutch, or emotional highlight moments.
 
 Respond ONLY with valid JSON in this exact format:
 {
@@ -33,96 +26,54 @@ Respond ONLY with valid JSON in this exact format:
   ]
 }`;
 
-function getOfflineFallbackHighlights(videoId: string) {
-  const fallbackRaw = [
-    {
-      title: "1v4 Ace Clutch Under Pressure",
-      startTime: 145,
-      endTime: 182,
-      hypeScore: 94,
-      reason: "Incredible 1v4 round turnaround with synchronized viewer chat explosion and audio spike.",
-      triggerSignals: ["CLUTCH_MOMENT", "AUDIO_SPIKE", "CROWD_REACTION"],
-      peakMsgsPerSec: 42,
-      donationsInWindow: 6,
-    },
-    {
-      title: "Unexpected NPC Glitch Reaction",
-      startTime: 310,
-      endTime: 348,
-      hypeScore: 89,
-      reason: "Bizarre ragdoll physics collision triggering laughing fit and high chat velocity.",
-      triggerSignals: ["FUNNY_MOMENT", "CHAT_VELOCITY", "AUDIO_SPIKE"],
-      peakMsgsPerSec: 36,
-      donationsInWindow: 4,
-    },
-    {
-      title: "Instant 50K Milestone Celebration",
-      startTime: 512,
-      endTime: 554,
-      hypeScore: 91,
-      reason: "Streamer reaches donation goal triggering celebratory soundbite and multi-donor rally.",
-      triggerSignals: ["CELEBRATION", "DONATION_RALLY", "GOAL_ACHIEVED"],
-      peakMsgsPerSec: 48,
-      donationsInWindow: 9,
-    },
-  ];
-
-  return fallbackRaw.map((h, idx) => {
-    const duration = h.endTime - h.startTime;
-    const formatTime = (s: number) => {
-      const mins = Math.floor(s / 60);
-      const secs = Math.floor(s % 60);
-      return `${mins < 10 ? "0" : ""}${mins}:${secs < 10 ? "0" : ""}${secs}`;
-    };
-
-    const scorecard = score3ActVirality({
-      startTime: h.startTime,
-      endTime: h.endTime,
-      duration,
-      text: `${h.title}. ${h.reason}`,
-      rawScore: h.hypeScore,
-    }, [
-      { timestamp: h.startTime + 2, volumeDb: -10 },
-      { timestamp: h.endTime - 2, volumeDb: -7 },
-    ]);
-
-    return {
-      id: `yt-ai-${videoId}-${idx}`,
-      title: h.title,
-      startTime: h.startTime,
-      endTime: h.endTime,
-      timestampRange: `${formatTime(h.startTime)} - ${formatTime(h.endTime)}`,
-      duration,
-      hypeReason: h.reason,
-      triggerSignals: h.triggerSignals,
-      hypeScore: scorecard.compositeScore,
-      scorecard,
-      videoUrl: `https://www.youtube.com/watch?v=${videoId}`,
-      metrics: {
-        peakMsgsPerSec: h.peakMsgsPerSec,
-        donationsInWindow: h.donationsInWindow,
-        donationSum: h.donationsInWindow * 50,
-        hasGoal: idx === 2,
-      },
-    };
-  });
-}
-
 export async function POST(request: NextRequest) {
-  let videoId = "demo";
+  let videoId = "";
   try {
-    const body = await request.json();
+    let body: any;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json(
+        {
+          type: "https://streamly.live/errors/invalid-json-body",
+          title: "Invalid Request Payload",
+          status: 400,
+          detail: "Request body could not be parsed as JSON.",
+          code: "ERR_INVALID_JSON_BODY",
+        },
+        { status: 400, headers: { "Content-Type": "application/problem+json" } }
+      );
+    }
+
     const youtubeUrl = body.youtubeUrl || "";
-    videoId = body.videoId || "demo";
+    videoId = body.videoId || "";
+
+    if (!youtubeUrl && !videoId) {
+      return NextResponse.json(
+        {
+          type: "https://streamly.live/errors/missing-parameter",
+          title: "Missing Video Reference",
+          status: 400,
+          detail: "Either youtubeUrl or videoId must be provided for AI highlight analysis.",
+          code: "ERR_MISSING_VIDEO_REFERENCE",
+        },
+        { status: 400, headers: { "Content-Type": "application/problem+json" } }
+      );
+    }
 
     if (!GEMINI_API_KEY) {
-      // Deterministic offline fallback engine for 100% demo uptime
-      const highlights = getOfflineFallbackHighlights(videoId);
-      return NextResponse.json({
-        highlights,
-        model: "offline-rule-engine-fallback",
-        uptimeStatus: "FALLBACK_FIXTURE_ACTIVE",
-      });
+      // RFC 7807 Error Response - Zero fake / mock fallback clips
+      return NextResponse.json(
+        {
+          type: "https://streamly.live/errors/ai-service-unconfigured",
+          title: "AI Analysis Service Not Configured",
+          status: 503,
+          detail: "The GEMINI_API_KEY environment variable is not configured. Please supply a valid Google Gemini API key to enable multimodal AI highlight extraction.",
+          code: "ERR_AI_SERVICE_UNCONFIGURED",
+          remediation: "Add GEMINI_API_KEY to your environment variables or connect an API key in Settings.",
+        },
+        { status: 503, headers: { "Content-Type": "application/problem+json" } }
+      );
     }
 
     const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
@@ -135,7 +86,7 @@ export async function POST(request: NextRequest) {
         },
         {
           type: "video" as const,
-          uri: youtubeUrl,
+          uri: youtubeUrl || `https://www.youtube.com/watch?v=${videoId}`,
         },
       ],
     });
@@ -180,12 +131,17 @@ export async function POST(request: NextRequest) {
     }
 
     if (!parsed || !Array.isArray(parsed.highlights)) {
-      const fallbackHighlights = getOfflineFallbackHighlights(videoId);
-      return NextResponse.json({
-        highlights: fallbackHighlights,
-        model: "offline-rule-engine-fallback",
-        uptimeStatus: "PARSER_FALLBACK_ACTIVE",
-      });
+      return NextResponse.json(
+        {
+          type: "https://streamly.live/errors/ai-parser-failure",
+          title: "AI Analysis Output Unparseable",
+          status: 502,
+          detail: "The AI model returned output that could not be parsed into structured highlight moments.",
+          code: "ERR_AI_PARSER_FAILURE",
+          rawOutputSample: rawText ? rawText.slice(0, 200) : "empty",
+        },
+        { status: 502, headers: { "Content-Type": "application/problem+json" } }
+      );
     }
 
     const highlights = parsed.highlights.map(
@@ -209,7 +165,7 @@ export async function POST(request: NextRequest) {
         });
 
         return {
-          id: `yt-ai-${videoId}-${idx}`,
+          id: `yt-ai-${videoId || "video"}-${idx}`,
           title: h.title || `Hype Moment #${idx + 1}`,
           startTime,
           endTime,
@@ -219,11 +175,11 @@ export async function POST(request: NextRequest) {
           triggerSignals: h.triggerSignals || ["AI_DETECTED"],
           hypeScore: scorecard.compositeScore,
           scorecard,
-          videoUrl: `https://www.youtube.com/watch?v=${videoId}`,
+          videoUrl: youtubeUrl || `https://www.youtube.com/watch?v=${videoId}`,
           metrics: {
-            peakMsgsPerSec: h.peakMsgsPerSec || 15,
-            donationsInWindow: h.donationsInWindow || 2,
-            donationSum: (h.donationsInWindow || 2) * 50,
+            peakMsgsPerSec: h.peakMsgsPerSec || 0,
+            donationsInWindow: h.donationsInWindow || 0,
+            donationSum: (h.donationsInWindow || 0) * 50,
             hasGoal: false,
           },
         };
@@ -232,12 +188,17 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ highlights, model: "gemini-3.8-flash" });
   } catch (err: unknown) {
-    console.warn("[highlights/analyze] Encountered error, using fallback fixtures:", err);
-    const fallbackHighlights = getOfflineFallbackHighlights(videoId);
-    return NextResponse.json({
-      highlights: fallbackHighlights,
-      model: "offline-rule-engine-fallback",
-      uptimeStatus: "ERROR_FALLBACK_ACTIVE",
-    });
+    const errorMsg = err instanceof Error ? err.message : String(err);
+    console.error("[highlights/analyze] Encountered unhandled error:", errorMsg);
+    return NextResponse.json(
+      {
+        type: "https://streamly.live/errors/ai-inference-failed",
+        title: "AI Highlight Inference Failed",
+        status: 500,
+        detail: errorMsg,
+        code: "ERR_AI_INFERENCE_FAILED",
+      },
+      { status: 500, headers: { "Content-Type": "application/problem+json" } }
+    );
   }
 }

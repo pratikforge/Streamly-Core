@@ -203,8 +203,8 @@ export async function POST(req: NextRequest) {
     // 200, 304, or 403 (YouTube anti-bot block on HEAD) implies host reachability
     reachable = headRes.status >= 200 && headRes.status < 500;
   } catch {
-    // If HEAD fails due to network/provider policy, fallback to domain validation
-    reachable = true;
+    // If HEAD fails or times out, report unreachable status authentically
+    reachable = false;
   }
 
   return NextResponse.json({
