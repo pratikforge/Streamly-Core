@@ -25,7 +25,7 @@ export interface ClipOptions {
 
 export interface ClipResult {
   clipUrl: string;
-  status: "SUCCESS" | "FALLBACK" | "CACHED";
+  status: "SUCCESS" | "CACHED";
   duration: number;
   isVertical: boolean;
   layoutMode?: LayoutMode;
@@ -49,8 +49,7 @@ export function validateAndResolveInputPath(inputPath?: string): {
   error?: string;
 } {
   if (!inputPath) {
-    const defaultPath = path.resolve(process.cwd(), "public", "video", "bg.mp4");
-    return { valid: true, resolvedPath: defaultPath };
+    return { valid: false, error: "Invalid Path: Input video path is required" };
   }
 
   // 1. Explicit traversal pattern check
@@ -97,19 +96,13 @@ export async function checkFfmpegAvailable(): Promise<boolean> {
 
 /**
  * Detects audio volume peaks across a VOD to highlight loud reactions.
- * Seamlessly falls back to deterministic peaks if FFmpeg or audio tracks are absent.
+ * Zero fake fallback peaks: returns empty array if video is absent or contains no audio.
  */
-export async function detectAudioVolumePeaks(videoPath: string) {
-  const fallbackPeaks: AudioPeak[] = [
-    { timestamp: 155, volumeDb: -12.4, label: "Audio Spike: Clutch Scream" },
-    { timestamp: 260, volumeDb: -9.8, label: "Audio Spike: Milestone Celebration" },
-    { timestamp: 365, volumeDb: -8.1, label: "Audio Spike: 1v4 Ace Explosion" },
-  ];
-
+export async function detectAudioVolumePeaks(videoPath: string): Promise<AudioPeak[]> {
   try {
     const validation = validateAndResolveInputPath(videoPath);
     if (!validation.valid || !validation.resolvedPath || !fs.existsSync(validation.resolvedPath)) {
-      return fallbackPeaks;
+      return [];
     }
     const resolvedPath = validation.resolvedPath;
 
@@ -127,7 +120,7 @@ export async function detectAudioVolumePeaks(videoPath: string) {
     ]);
 
     if (!audioProbe || !audioProbe.trim()) {
-      return fallbackPeaks;
+      return [];
     }
 
     // Probe duration
@@ -161,32 +154,30 @@ export async function detectAudioVolumePeaks(videoPath: string) {
     );
 
     const peaks: AudioPeak[] = [];
-    const regex = /silence_end:\s*([0-9.]+)/g;
-    let match;
-    while ((match = regex.exec(stderr)) !== null) {
-      const t = parseFloat(match[1]);
-      if (!isNaN(t) && t <= duration) {
+    const endMatches = Array.from(stderr.matchAll(/silence_end:\s*([\d.]+)/g));
+
+    for (const match of endMatches) {
+      const timestamp = Math.round(parseFloat(match[1]));
+      if (timestamp > 0 && timestamp < duration) {
         peaks.push({
-          timestamp: Math.round(t * 10) / 10,
-          volumeDb: -14.0,
-          label: `Loud Audio Surge at ${Math.round(t)}s`,
+          timestamp,
+          volumeDb: -10.0,
+          label: `Audio Peak (${timestamp}s)`,
         });
       }
     }
 
-    if (peaks.length > 0) {
-      return peaks.slice(0, 5);
-    }
-
-    return fallbackPeaks;
+    return peaks;
   } catch (err) {
-    console.warn("[ffmpegClipper] detectAudioVolumePeaks fallback triggered:", err);
-    return fallbackPeaks;
+    console.warn("[ffmpegClipper] Audio peak detection warning:", err);
+    return [];
   }
 }
 
 /**
- * Cuts a video clip using FFmpeg with horizontal 16:9 cut or 9:16 vertical shorts cut.
+ * Production Video Slicing Engine
+ * Executes hardware-aware FFmpeg clipping with strict path validation,
+ * concurrency bounds, thread clamping (-threads 2), and zero fake fallbacks.
  * Routed through the concurrency-clamped WorkerPool with AbortSignal cancellation.
  */
 export async function cutVideoClip(options: ClipOptions): Promise<ClipResult> {
@@ -209,7 +200,12 @@ export async function cutVideoClip(options: ClipOptions): Promise<ClipResult> {
   }
   const inputPath = pathValidation.resolvedPath;
 
-  // 2. Clamp duration to [1, 60] seconds and startTime >= 0
+  // 2. Fail-safe check: does input video exist?
+  if (!fs.existsSync(inputPath)) {
+    throw new Error(`Input video file not found at: ${inputPath}`);
+  }
+
+  // 3. Clamp duration to [1, 60] seconds and startTime >= 0
   const clampedDuration = Math.min(60, Math.max(1, Number(duration) || 30));
   const clampedStartTime = Math.max(0, Number(startTime) || 0);
 
@@ -236,18 +232,6 @@ export async function cutVideoClip(options: ClipOptions): Promise<ClipResult> {
         message: "Loaded existing processed highlight clip",
       };
     }
-  }
-
-  // Fail-safe check: does input video exist?
-  if (!fs.existsSync(inputPath)) {
-    console.warn(`[ffmpegClipper] Input video not found at: ${inputPath}. Returning fallback.`);
-    return {
-      clipUrl: "/video/bg.mp4",
-      status: "FALLBACK",
-      duration: clampedDuration,
-      isVertical: vertical,
-      message: "Base input VOD not found, using fallback preview",
-    };
   }
 
   // Probe media duration and audio track
@@ -373,12 +357,6 @@ export async function cutVideoClip(options: ClipOptions): Promise<ClipResult> {
       throw err; // Re-throw 503 for route handler
     }
     console.error("[ffmpegClipper] FFmpeg execution error:", err?.message || err);
-    return {
-      clipUrl: "/video/bg.mp4",
-      status: "FALLBACK",
-      duration: effectiveDuration,
-      isVertical: vertical,
-      message: `FFmpeg fallback applied: ${err?.message || "Execution failed"}`,
-    };
+    throw new Error(`FFmpeg execution failed: ${err?.message || "Internal encoding error"}`);
   }
 }

@@ -3,21 +3,6 @@
 import { Suspense, useState, useMemo, useRef, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Share2,
-  Check,
-  Smartphone,
-  Monitor,
-  Play,
-  Pause,
-  Copy,
-  Layers,
-  Type,
-  TrendingUp,
-  Volume2,
-  VolumeX,
-} from "lucide-react";
 import { LayoutMode } from "@/lib/videoLayoutEngine";
 import {
   SubtitlePresetId,
@@ -61,11 +46,6 @@ const SAMPLE_SUBTITLE_TOKENS: SubtitleToken[] = [
   { text: "for", startMs: 5700, endMs: 6000, confidence: 0.95 },
   { text: "modern", startMs: 6000, endMs: 6600, confidence: 0.96 },
   { text: "creators!", startMs: 6600, endMs: 7400, confidence: 0.99 },
-  { text: "Zero", startMs: 8000, endMs: 8500, confidence: 0.98 },
-  { text: "commission,", startMs: 8500, endMs: 9300, confidence: 0.96 },
-  { text: "pure", startMs: 9400, endMs: 9800, confidence: 0.97 },
-  { text: "creator", startMs: 9800, endMs: 10400, confidence: 0.98 },
-  { text: "freedom.", startMs: 10400, endMs: 11200, confidence: 0.99 },
 ];
 
 function ClipStudioContent() {
@@ -73,9 +53,9 @@ function ClipStudioContent() {
 
   const initialClip = useMemo<ClipData>(() => {
     const id = searchParams.get("id") || "clip-1";
-    const title = searchParams.get("title") || "1v4 Ace Clutch Victory";
+    const title = searchParams.get("title") || "Highlight Moment";
     const videoId = searchParams.get("videoId") || undefined;
-    const videoSrc = searchParams.get("videoSrc") || "/video/bg.mp4";
+    const videoSrc = searchParams.get("videoSrc") || "";
     const startTime = parseFloat(searchParams.get("start") || "0");
     const endTime = parseFloat(searchParams.get("end") || "30");
     const duration = parseFloat(searchParams.get("duration") || "30");
@@ -84,9 +64,9 @@ function ClipStudioContent() {
       `${formatSeconds(startTime)} - ${formatSeconds(endTime)}`;
     const hypeReason =
       searchParams.get("reason") ||
-      "Incredible 1v4 round turnaround with synchronized viewer chat explosion and audio spike.";
-    const hypeScore = parseInt(searchParams.get("score") || "94", 10);
-    const rawSignals = searchParams.get("signals") || "AUDIO_SPIKE,CLUTCH_MOMENT";
+      "Engagement peak identified during stream window.";
+    const hypeScore = parseInt(searchParams.get("score") || "80", 10);
+    const rawSignals = searchParams.get("signals") || "CHAT_SPIKE";
     const triggerSignals = rawSignals.split(",").filter(Boolean);
 
     return {
@@ -136,11 +116,11 @@ function ClipStudioContent() {
 
   // Initial seek on mount to clip start time
   useEffect(() => {
-    if (videoRef.current) {
+    if (videoRef.current && clip.videoSrc) {
       videoRef.current.currentTime = clip.startTime || 0;
       videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
     }
-  }, [clip.startTime]);
+  }, [clip.startTime, clip.videoSrc]);
 
   const handleTimeUpdate = () => {
     if (videoRef.current) {
@@ -153,7 +133,7 @@ function ClipStudioContent() {
   };
 
   const togglePlay = () => {
-    if (!videoRef.current) return;
+    if (!videoRef.current || !clip.videoSrc) return;
     if (isPlaying) {
       videoRef.current.pause();
       setIsPlaying(false);
@@ -163,19 +143,22 @@ function ClipStudioContent() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-zinc-50 dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 flex flex-col">
       {/* Top Studio Bar */}
-      <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-6 py-3.5 flex items-center justify-between shadow-xs">
+      <header className="sticky top-0 z-30 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 px-6 py-3.5 flex items-center justify-between shadow-xs">
         <div className="flex items-center gap-4">
           <Link
             href="/dashboard"
-            className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors"
+            className="flex items-center gap-1.5 text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m12 19-7-7 7-7" />
+              <path d="M19 12H5" />
+            </svg>
             <span>Dashboard</span>
           </Link>
-          <div className="h-4 w-px bg-slate-200" />
-          <h1 className="text-sm font-bold text-slate-900 tracking-tight truncate max-w-xs md:max-w-md">
+          <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-800" />
+          <h1 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 tracking-tight truncate max-w-xs md:max-w-md">
             {clip.title}
           </h1>
         </div>
@@ -185,17 +168,22 @@ function ClipStudioContent() {
             type="button"
             onClick={() => {
               navigator.clipboard.writeText(
-                `${clip.title}\n${viralityScorecard.autoHookText}\n#streamly #gaming`
+                `${clip.title}\n${viralityScorecard.autoHookText}\n#streamly`
               );
               setCopied(true);
               setTimeout(() => setCopied(false), 2000);
             }}
-            className="h-8 px-3 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5 transition-colors shadow-xs"
+            className="h-8 px-3 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-700 flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-600" />
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-500" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
             )}
             <span>{copied ? "Copied" : "Copy Metadata"}</span>
           </button>
@@ -203,69 +191,64 @@ function ClipStudioContent() {
           <button
             type="button"
             onClick={() => setIsPublishModalOpen(true)}
-            className="h-8 px-3.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs"
+            className="h-8 px-3.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-white text-white dark:text-zinc-900 text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
           >
-            <Share2 className="w-3.5 h-3.5" />
-            <span>Publish Clip</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span>Direct Publish</span>
           </button>
         </div>
       </header>
 
-      {/* Main Studio Workstation Layout */}
-      <div className="flex-1 max-w-7xl mx-auto w-full p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left Column: Interactive Video Preview (7 cols) */}
-        <div className="lg:col-span-7 flex flex-col items-center justify-center bg-white border border-slate-200 rounded-xl p-4 md:p-6 shadow-xs">
-          {/* Aspect Ratio Switcher */}
-          <div className="flex items-center gap-2 mb-4">
-            <button
-              type="button"
-              onClick={() => setAspectRatio("9:16")}
-              className={`h-7 px-3 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
-                aspectRatio === "9:16"
-                  ? "bg-indigo-50 border border-indigo-200 text-indigo-700 font-semibold"
-                  : "bg-slate-100 text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              <Smartphone className="w-3.5 h-3.5" />
-              <span>9:16 Vertical</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setAspectRatio("16:9")}
-              className={`h-7 px-3 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
-                aspectRatio === "16:9"
-                  ? "bg-indigo-50 border border-indigo-200 text-indigo-700 font-semibold"
-                  : "bg-slate-100 text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              <Monitor className="w-3.5 h-3.5" />
-              <span>16:9 Horizontal</span>
-            </button>
-          </div>
-
-          {/* Interactive Player Canvas */}
+      {/* Main Studio Split Layout */}
+      <div className="flex-1 max-w-7xl mx-auto w-full p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left Column: Interactive Video Preview (Device View) */}
+        <div className="lg:col-span-7 flex flex-col items-center justify-center space-y-4">
+          {/* Device Frame */}
           <div
-            className={`relative overflow-hidden bg-zinc-950 rounded-xl border border-slate-200 shadow-md transition-all duration-200 ${
+            className={`relative rounded-2xl overflow-hidden bg-black shadow-xl border border-zinc-800 transition-all ${
               aspectRatio === "9:16"
                 ? "w-[280px] sm:w-[320px] md:w-[340px] aspect-[9/16]"
                 : "w-full max-w-[580px] aspect-video"
             }`}
           >
-            <video
-              ref={videoRef}
-              src={clip.videoSrc || "/video/bg.mp4"}
-              onTimeUpdate={handleTimeUpdate}
-              playsInline
-              loop
-              autoPlay
-              muted={isMuted}
-              className={`w-full h-full ${
-                layoutMode === "fit" ? "object-contain bg-zinc-900" : "object-cover"
-              }`}
-            />
+            {clip.videoSrc ? (
+              <video
+                ref={videoRef}
+                src={clip.videoSrc}
+                onTimeUpdate={handleTimeUpdate}
+                playsInline
+                loop
+                autoPlay
+                muted={isMuted}
+                className={`w-full h-full ${
+                  layoutMode === "fit" ? "object-contain bg-zinc-900" : "object-cover"
+                }`}
+              />
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-zinc-400 space-y-2">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="3" rx="2" />
+                  <path d="M7 3v18" />
+                  <path d="M3 7.5h4" />
+                  <path d="M3 12h18" />
+                  <path d="M3 16.5h4" />
+                  <path d="M17 3v18" />
+                  <path d="M17 7.5h4" />
+                  <path d="M17 16.5h4" />
+                </svg>
+                <div className="text-xs font-semibold text-white">No Video Source Attached</div>
+                <div className="text-[11px] text-zinc-500">Provide a video URL or upload a clip in Clipper.</div>
+              </div>
+            )}
 
             {/* Kinetic Subtitles Overlay */}
-            {captionsEnabled && (
+            {captionsEnabled && clip.videoSrc && (
               <div className="absolute inset-x-0 bottom-16 z-10">
                 <KineticSubtitlePreview
                   tokens={SAMPLE_SUBTITLE_TOKENS}
@@ -275,208 +258,214 @@ function ClipStudioContent() {
               </div>
             )}
 
-            {/* Sound Toggle */}
-            <button
-              type="button"
-              onClick={() => setIsMuted(!isMuted)}
-              className="absolute top-3 right-3 p-1.5 rounded-lg bg-black/60 hover:bg-black/80 text-white text-xs flex items-center gap-1 backdrop-blur-xs transition-colors"
-            >
-              {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-            </button>
-
-            {/* Player Controls Bar */}
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 flex items-center gap-3 text-white">
+            {/* In-Frame Play/Pause Overlay */}
+            {clip.videoSrc && !isPlaying && (
               <button
                 type="button"
                 onClick={togglePlay}
-                className="hover:opacity-80 transition-opacity cursor-pointer"
+                className="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/40 transition-colors group cursor-pointer"
               >
-                {isPlaying ? (
-                  <Pause className="w-4 h-4 fill-white" />
+                <div className="w-16 h-16 rounded-full bg-white/90 text-zinc-900 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" className="ml-1 text-zinc-900" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                  </svg>
+                </div>
+              </button>
+            )}
+
+            {/* Audio Mute Button */}
+            {clip.videoSrc && (
+              <button
+                type="button"
+                onClick={() => setIsMuted(!isMuted)}
+                className="absolute bottom-4 right-4 p-2 rounded-lg bg-black/60 hover:bg-black/80 text-white text-xs flex items-center gap-1.5 backdrop-blur-xs transition-colors cursor-pointer"
+              >
+                {isMuted ? (
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <line x1="22" x2="16" y1="9" y2="15" />
+                    <line x1="16" x2="22" y1="9" y2="15" />
+                  </svg>
                 ) : (
-                  <Play className="w-4 h-4 fill-white" />
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
                 )}
               </button>
+            )}
+          </div>
 
-              <input
-                type="range"
-                min={clip.startTime}
-                max={clip.endTime}
-                step="0.1"
-                value={currentTime}
-                onChange={(e) => {
-                  const val = parseFloat(e.target.value);
-                  setCurrentTime(val);
-                  if (videoRef.current) {
-                    videoRef.current.currentTime = val;
-                  }
-                }}
-                className="flex-1 h-1.5 bg-white/30 rounded-lg appearance-none cursor-pointer accent-indigo-500"
-              />
-
-              <div className="text-[11px] font-mono text-slate-300 tabular-nums">
-                {formatSeconds(currentTime)} / {formatSeconds(clip.endTime)}
+          {/* Quick Scrub Controls */}
+          {clip.videoSrc && (
+            <div className="flex items-center gap-3 w-full max-w-sm px-4 py-2 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-xs">
+              <button
+                type="button"
+                onClick={togglePlay}
+                className="p-1 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+              >
+                {isPlaying ? (
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="4" width="4" height="16" />
+                    <rect x="14" y="4" width="4" height="16" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                  </svg>
+                )}
+              </button>
+              <div className="flex-1 font-mono text-xs text-zinc-600 dark:text-zinc-400 text-center">
+                {formatSeconds(currentTime)} / {formatSeconds(clip.duration)}
               </div>
             </div>
-          </div>
+          )}
         </div>
 
-        {/* Right Column: Controls, Virality Scorecard & Presets (5 cols) */}
+        {/* Right Column: Customization Controls & Virality Insights */}
         <div className="lg:col-span-5 space-y-4">
           {/* Virality Scorecard */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-indigo-600" />
-                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                  Virality Scorecard
-                </h2>
-              </div>
-              <div className="flex items-center gap-1 text-sm font-extrabold text-indigo-600">
-                <span>{viralityScorecard.compositeScore}</span>
-                <span className="text-xs text-slate-400 font-normal">/100</span>
-              </div>
+          <div className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-700 dark:text-zinc-300" aria-hidden="true">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  <polyline points="17 6 23 6 23 12" />
+                </svg>
+                <span>3-Act Virality Analysis</span>
+              </h2>
+              <span className="text-xs font-bold font-mono px-2 py-0.5 rounded bg-indigo-50 dark:bg-zinc-800 text-indigo-700 dark:text-zinc-200 border border-indigo-200 dark:border-zinc-700">
+                Score: {viralityScorecard.compositeScore}/100
+              </span>
             </div>
 
-            {/* Auto-Hook Header */}
-            <div className="mt-3.5 bg-slate-50 border border-slate-200/80 rounded-lg p-3">
-              <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">
-                Detected Hook Line
+            <div className="p-3 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-800 text-xs space-y-1">
+              <div className="font-semibold text-zinc-900 dark:text-zinc-100">
+                Suggested Hook Headline:
               </div>
-              <div className="text-sm font-semibold text-slate-900 leading-snug">
+              <div className="text-zinc-600 dark:text-zinc-400 italic">
                 &ldquo;{viralityScorecard.autoHookText}&rdquo;
               </div>
             </div>
-
-            {/* 3-Act Breakdown Metrics */}
-            <div className="mt-4 space-y-2.5 text-xs">
-              <div>
-                <div className="flex justify-between mb-1">
-                  <span className="text-slate-600 font-medium">
-                    Act 1: Opening Hook (40%)
-                  </span>
-                  <span className="font-semibold text-slate-900">
-                    {viralityScorecard.hookScore}%
-                  </span>
-                </div>
-                <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-indigo-600 rounded-full"
-                    style={{ width: `${viralityScorecard.hookScore}%` }}
-                  />
-                </div>
-              </div>
-
-              <div>
-                <div className="flex justify-between mb-1">
-                  <span className="text-slate-600 font-medium">
-                    Act 2: Speech Pacing (30%)
-                  </span>
-                  <span className="font-semibold text-slate-900">
-                    {viralityScorecard.pacingScore}%
-                  </span>
-                </div>
-                <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-indigo-500 rounded-full"
-                    style={{ width: `${viralityScorecard.pacingScore}%` }}
-                  />
-                </div>
-              </div>
-
-              <div>
-                <div className="flex justify-between mb-1">
-                  <span className="text-slate-600 font-medium">
-                    Act 3: Climax Payoff (30%)
-                  </span>
-                  <span className="font-semibold text-slate-900">
-                    {viralityScorecard.payoffScore}%
-                  </span>
-                </div>
-                <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-emerald-600 rounded-full"
-                    style={{ width: `${viralityScorecard.payoffScore}%` }}
-                  />
-                </div>
-              </div>
-            </div>
           </div>
 
-          {/* Dynamic Layout Engine Mode Switcher */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
-            <div className="flex items-center gap-2 mb-3">
-              <Layers className="w-4 h-4 text-indigo-600" />
-              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                Reframing Layout
-              </h2>
-            </div>
+          {/* Aspect & Re-framing Settings */}
+          <div className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-4">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 17 12 22 22 17" />
+                <polyline points="2 12 12 17 22 12" />
+              </svg>
+              <span>Aspect Ratio &amp; Re-framing</span>
+            </h2>
 
+            {/* Aspect Selector */}
             <div className="grid grid-cols-2 gap-2 text-xs">
-              {[
-                { id: "fill", label: "Fill (Face Centroid)" },
-                { id: "split", label: "Split (Host & Content)" },
-                { id: "fit", label: "Fit (Blurred Backdrop)" },
-                { id: "pip", label: "Picture in Picture" },
-              ].map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setLayoutMode(opt.id as LayoutMode)}
-                  className={`h-9 px-3 rounded-lg border text-left font-medium transition-colors cursor-pointer ${
-                    layoutMode === opt.id
-                      ? "bg-indigo-50 border-indigo-300 text-indigo-700 font-semibold"
-                      : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
+              <button
+                type="button"
+                onClick={() => setAspectRatio("9:16")}
+                className={`p-2.5 rounded-lg border flex items-center justify-center gap-2 font-medium transition-colors cursor-pointer ${
+                  aspectRatio === "9:16"
+                    ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 border-transparent shadow-xs"
+                    : "bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-700/50"
+                }`}
+              >
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                  <path d="M12 18h.01" />
+                </svg>
+                <span>9:16 Vertical</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setAspectRatio("16:9")}
+                className={`p-2.5 rounded-lg border flex items-center justify-center gap-2 font-medium transition-colors cursor-pointer ${
+                  aspectRatio === "16:9"
+                    ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 border-transparent shadow-xs"
+                    : "bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-700/50"
+                }`}
+              >
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="20" height="14" x="2" y="5" rx="2" />
+                  <line x1="2" x2="22" y1="10" y2="10" />
+                </svg>
+                <span>16:9 Landscape</span>
+              </button>
             </div>
+
+            {/* Layout Mode Selector (Only in 9:16) */}
+            {aspectRatio === "9:16" && (
+              <div className="space-y-1.5 pt-2 border-t border-zinc-100 dark:border-zinc-800 text-xs">
+                <label className="text-zinc-700 dark:text-zinc-300 font-medium">Layout Reframing Mode</label>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { id: "fill", label: "Center Crop (Fill)" },
+                    { id: "fit", label: "Letterbox (Fit)" },
+                    { id: "split", label: "Split Stack (Cam+Game)" },
+                    { id: "blur-sides", label: "Blur Background" },
+                  ].map((mode) => (
+                    <button
+                      key={mode.id}
+                      type="button"
+                      onClick={() => setLayoutMode(mode.id as LayoutMode)}
+                      className={`p-2 rounded-lg border text-center transition-colors cursor-pointer ${
+                        layoutMode === mode.id
+                          ? "bg-indigo-50 dark:bg-zinc-800 border-indigo-300 dark:border-zinc-600 text-indigo-700 dark:text-zinc-200 font-semibold"
+                          : "bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-700/50"
+                      }`}
+                    >
+                      {mode.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Kinetic Subtitles Style Preset */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <Type className="w-4 h-4 text-indigo-600" />
-                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                  Kinetic Subtitles
-                </h2>
-              </div>
+          {/* Subtitle Presets */}
+          <div className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="4 7 4 4 20 4 20 7" />
+                  <line x1="9" x2="15" y1="20" y2="20" />
+                  <line x1="12" x2="12" y1="4" y2="20" />
+                </svg>
+                <span>Kinetic Word-by-Word Subtitles</span>
+              </h2>
               <button
                 type="button"
                 onClick={() => setCaptionsEnabled(!captionsEnabled)}
-                className={`text-xs font-semibold px-2 py-0.5 rounded border cursor-pointer ${
+                className={`text-xs font-semibold px-2 py-0.5 rounded cursor-pointer ${
                   captionsEnabled
-                    ? "bg-emerald-50 border-emerald-200 text-emerald-700"
-                    : "bg-slate-100 border-slate-200 text-slate-500"
+                    ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
+                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400"
                 }`}
               >
-                {captionsEnabled ? "Active" : "Disabled"}
+                {captionsEnabled ? "Captions ON" : "Captions OFF"}
               </button>
             </div>
 
             <div className="grid grid-cols-2 gap-2 text-xs">
               {[
-                { id: "kinetic-bold-punch", label: "Bold Punch" },
-                { id: "kinetic-word-glow", label: "Word Glow" },
-                { id: "kinetic-box-highlight", label: "Box Highlight" },
-                { id: "kinetic-editorial-clean", label: "Editorial Clean" },
+                { id: "kinetic-bold-punch", name: "Bold Punch (Yellow Glow)" },
+                { id: "streamly-clean-sub", name: "Clean Minimalist (White)" },
+                { id: "karaoke-bounce", name: "Karaoke Word Jump" },
+                { id: "neon-cyan-surge", name: "Neon Surge" },
               ].map((preset) => (
                 <button
                   key={preset.id}
                   type="button"
-                  onClick={() =>
-                    setSubtitlePreset(preset.id as SubtitlePresetId)
-                  }
-                  className={`h-9 px-3 rounded-lg border text-left font-medium transition-colors cursor-pointer ${
+                  onClick={() => setSubtitlePreset(preset.id as SubtitlePresetId)}
+                  className={`p-2.5 rounded-lg border text-left transition-colors cursor-pointer ${
                     subtitlePreset === preset.id
-                      ? "bg-indigo-50 border-indigo-300 text-indigo-700 font-semibold"
-                      : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                      ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 border-transparent shadow-xs font-semibold"
+                      : "bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-700/50"
                   }`}
                 >
-                  {preset.label}
+                  {preset.name}
                 </button>
               ))}
             </div>
@@ -493,7 +482,7 @@ function ClipStudioContent() {
             id: clip.id,
             title: clip.title,
             duration: clip.duration,
-            videoSrc: clip.videoSrc || "/video/bg.mp4",
+            videoSrc: clip.videoSrc || "",
             hypeScore: clip.hypeScore,
             timestampRange: clip.timestampRange,
             autoHookText: viralityScorecard.autoHookText,
@@ -508,7 +497,7 @@ export default function ClipStudioPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50 flex items-center justify-center text-xs text-slate-500">
+        <div className="min-h-screen bg-zinc-50 dark:bg-[#09090b] flex items-center justify-center text-xs text-zinc-500">
           Loading Clip Studio...
         </div>
       }
