@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
-import { Volume2, Sparkles } from "lucide-react";
+import { VolumeIcon, SparklesIcon } from "@/components/ui/icons";
 import { formatINR } from "@/lib/utils";
 import { AlertEvent } from "@/schemas/overlay";
 
@@ -95,11 +95,9 @@ export default function OBSAlertOverlay() {
 
   return (
     <div className="w-screen h-screen bg-transparent flex items-center justify-center p-8 select-none overflow-hidden">
-      
       {/* 100% Transparent OBS Canvas with Pop-in Alert */}
       {visible && activeAlert && (
-        <div className="flex flex-col items-center text-center animate-alert-pop max-w-xl p-8 rounded-3xl bg-[#090810]/95 border-2 border-brand-500 shadow-[0_0_60px_rgba(109,61,245,0.7)] backdrop-blur-md">
-          
+        <div className="flex flex-col items-center text-center animate-alert-pop max-w-xl p-8 rounded-3xl bg-zinc-950/95 border-2 border-indigo-500 shadow-2xl backdrop-blur-md">
           {/* Animated GIF */}
           <div className="relative w-36 h-36 mb-2">
             <Image
@@ -114,33 +112,31 @@ export default function OBSAlertOverlay() {
           {/* Tipper & Header */}
           <div className="text-2xl font-display font-extrabold text-white tracking-wide flex items-center gap-2">
             <span>{activeAlert.tipperName}</span>
-            <span className="text-xs px-2.5 py-1 rounded-full bg-brand-600 text-white font-bold flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+            <span className="text-xs px-2.5 py-1 rounded-full bg-indigo-600 text-white font-bold flex items-center gap-1">
+              <SparklesIcon className="w-3.5 h-3.5 text-amber-300" />
               NEW TIP!
             </span>
           </div>
 
           {/* Formatted Glowing Amount */}
-          <div className="text-3xl font-display font-black text-amber-500 drop-shadow-sm my-2">
+          <div className="text-3xl font-display font-black text-amber-400 drop-shadow-sm my-2">
             {formatINR(activeAlert.amount)}
           </div>
 
           {/* Message */}
           {activeAlert.message && (
-            <p className="text-base text-gray-100 italic bg-white/10 px-6 py-3 rounded-2xl max-w-md border border-white/15 my-2">
-              "{activeAlert.message}"
+            <p className="text-base text-zinc-100 italic bg-white/10 px-6 py-3 rounded-2xl max-w-md border border-white/15 my-2">
+              &ldquo;{activeAlert.message}&rdquo;
             </p>
           )}
 
           {/* Hinglish TTS Audio Wave Indicator */}
-          <div className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-1.5 rounded-full bg-brand-600/30 text-brand-300 border border-brand-500/40 mt-1">
-            <Volume2 className="w-4 h-4 text-brand-400 animate-pulse" />
+          <div className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-1.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700 mt-1">
+            <VolumeIcon className="w-4 h-4 text-zinc-400" />
             <span>Hinglish TTS Voice Speaking Live...</span>
           </div>
-
         </div>
       )}
-
     </div>
   );
 }
