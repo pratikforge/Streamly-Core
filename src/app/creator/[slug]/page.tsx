@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import dynamic from "next/dynamic";
-import { Check, ShieldCheck, Zap } from "lucide-react";
+import { CheckIcon, ShieldCheckIcon, ZapIcon } from "@/components/ui/icons";
 import { formatINR } from "@/lib/utils";
 
 // Creator Components
@@ -43,109 +43,16 @@ export default function CreatorPage() {
   const [paymentSuccess, setPaymentSuccess] = useState<boolean>(false);
   const [transactionData, setTransactionData] = useState<any>(null);
 
-  // Live Goal State
+  // Live Goal State (Zero-Fake Invariant: Starts at 0)
   const [goal, setGoal] = useState({
-    title: "New 4K Dual PC Streaming Setup 🚀",
+    title: "Stream Goal",
     targetAmount: 150000,
-    currentAmount: 112450,
+    currentAmount: 0,
   });
 
-  // Top / Recent Supporters
-  const [recentSupporters, setRecentSupporters] = useState<any[]>([
-    {
-      id: "s1",
-      rank: 1,
-      name: "RohanOP",
-      message: "Keep going legend! 🔥",
-      amount: 199,
-      timeAgo: "2 min ago",
-      avatar: "/images/avatars/rohan.jpg",
-    },
-    {
-      id: "s2",
-      rank: 2,
-      name: "Sneha",
-      message: "Amazing content! 💜",
-      amount: 99,
-      timeAgo: "8 min ago",
-      avatar: "/images/avatars/sneha.jpg",
-    },
-    {
-      id: "s3",
-      rank: 3,
-      name: "Aryan",
-      message: "Best streamer!",
-      amount: 499,
-      timeAgo: "15 min ago",
-      avatar: "/images/creators/motato.png",
-    },
-    {
-      id: "s4",
-      rank: 4,
-      name: "Kunal",
-      message: "4K setup soon! 🚀",
-      amount: 49,
-      timeAgo: "23 min ago",
-      avatar: "/images/creators/nakul-dhull.png",
-    },
-    {
-      id: "s5",
-      rank: 5,
-      name: "Priya",
-      message: "Love your streams 💜",
-      amount: 99,
-      timeAgo: "32 min ago",
-      avatar: "/images/avatars/sneha.jpg",
-    },
-  ]);
-
-  const [topSupporters, setTopSupporters] = useState<any[]>([
-    {
-      id: "t1",
-      rank: 1,
-      name: "Aryan",
-      message: "Best streamer! 🔥",
-      amount: 25000,
-      timeAgo: "Top Donor",
-      avatar: "/images/creators/motato.png",
-    },
-    {
-      id: "t2",
-      rank: 2,
-      name: "Vikram Rajput",
-      message: "Dual PC setup donation! 👑",
-      amount: 18500,
-      timeAgo: "VIP King",
-      avatar: "/images/avatars/rohan.jpg",
-    },
-    {
-      id: "t3",
-      rank: 3,
-      name: "RohanOP",
-      message: "Always backing Casetoo!",
-      amount: 12000,
-      timeAgo: "Diamond Tier",
-      avatar: "/images/avatars/rohan.jpg",
-    },
-    {
-      id: "t4",
-      rank: 4,
-      name: "Priya",
-      message: "Keep smashing records! 💜",
-      amount: 7500,
-      timeAgo: "Elite Supporter",
-      avatar: "/images/avatars/sneha.jpg",
-    },
-    {
-      id: "t5",
-      rank: 5,
-      name: "Kunal",
-      message: "Bro never stops grinding 🚀",
-      amount: 5000,
-      timeAgo: "Super Supporter",
-      avatar: "/images/creators/nakul-dhull.png",
-    },
-  ]);
+  // Top / Recent Supporters (Zero-Fake Invariant: Empty until genuine tips received)
+  const [recentSupporters, setRecentSupporters] = useState<any[]>([]);
+  const [topSupporters, setTopSupporters] = useState<any[]>([]);
 
   // Performance measurement: Track mount latency from navigation click
   useEffect(() => {
@@ -173,9 +80,9 @@ export default function CreatorPage() {
         goalsResult.value.data
       ) {
         setGoal({
-          title: goalsResult.value.data.title || "New 4K Dual PC Streaming Setup 🚀",
+          title: goalsResult.value.data.title || "Stream Goal",
           targetAmount: goalsResult.value.data.targetAmount || 150000,
-          currentAmount: goalsResult.value.data.currentAmount || 112450,
+          currentAmount: goalsResult.value.data.currentAmount || 0,
         });
       }
 
@@ -272,10 +179,10 @@ export default function CreatorPage() {
       id: `new_${Date.now()}`,
       rank: 1,
       name: isAnonymous ? "Anonymous Fan" : donorName || "Awesome Fan",
-      message: message || "Keep going legend! 🔥",
+      message: message || "Stream support tip",
       amount: amountToPay,
       timeAgo: "Just now",
-      avatar: "/images/avatars/rohan.jpg",
+      avatar: "/brand/streamly-icon.png",
     };
     setRecentSupporters((prev) => [newSupporter, ...prev.slice(0, 4)]);
 
@@ -320,18 +227,18 @@ export default function CreatorPage() {
           {/* RIGHT COLUMN: Tip Form / Success & Live Chat */}
           <div className="lg:col-span-5 space-y-5 sticky top-20">
             {paymentSuccess ? (
-              <div className="w-full rounded-2xl bg-[#12101D] border border-[#27233D] p-6 text-center space-y-4 shadow-xl animate-fade-in">
-                <div className="w-16 h-16 rounded-full bg-[#10E7B2]/20 border-2 border-[#10E7B2] text-[#10E7B2] flex items-center justify-center mx-auto shadow-[0_0_20px_rgba(16,231,178,0.3)]">
-                  <Check className="w-8 h-8 stroke-[3]" />
+              <div className="w-full rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 text-center space-y-4 shadow-xl animate-fade-in">
+                <div className="w-16 h-16 rounded-full bg-emerald-500/10 border-2 border-emerald-500 text-emerald-500 flex items-center justify-center mx-auto shadow-xs">
+                  <CheckIcon className="w-8 h-8 text-emerald-500" />
                 </div>
-                <h3 className="text-xl font-display font-extrabold text-white">
+                <h3 className="text-xl font-display font-extrabold text-zinc-900 dark:text-zinc-100">
                   Tip Transferred Directly!
                 </h3>
-                <p className="text-xs text-gray-300 max-w-xs mx-auto leading-relaxed">
-                  {formatINR(amountToPay)} transferred instantly to {creatorDisplayName}'s bank account. Alert and Hinglish TTS triggered live on stream!
+                <p className="text-xs text-zinc-600 dark:text-zinc-300 max-w-xs mx-auto leading-relaxed">
+                  {formatINR(amountToPay)} transferred instantly to {creatorDisplayName}&apos;s bank account. Alert triggered live on stream!
                 </p>
                 {transactionData?.transactionId && (
-                  <div className="p-2.5 rounded-xl bg-[#181528] border border-[#27233D] text-[11px] font-mono text-gray-400">
+                  <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-[11px] font-mono text-zinc-600 dark:text-zinc-400">
                     Ref ID: {transactionData.transactionId}
                   </div>
                 )}
@@ -341,7 +248,7 @@ export default function CreatorPage() {
                     setPaymentSuccess(false);
                     setMessage("");
                   }}
-                  className="w-full py-3.5 rounded-xl bg-[#6D3DF5] hover:bg-[#7C3AED] text-white text-xs sm:text-sm font-bold transition-all shadow-[0_0_20px_rgba(109,61,245,0.4)] cursor-pointer"
+                  className="w-full py-3.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-white text-white dark:text-zinc-900 text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer"
                 >
                   Send Another Tip
                 </button>
@@ -369,8 +276,7 @@ export default function CreatorPage() {
 
         </div>
 
-        {/* MOBILE LAYOUT (Strict Single Column Ordered as Specified in Requirements) */}
-        {/* Order: Creator Hero -> Stats -> Funding Goal -> Tip Card -> Trust Indicators -> Supporters -> Live Chat */}
+        {/* MOBILE LAYOUT */}
         <div className="flex flex-col space-y-5 lg:hidden">
           {/* 1. Creator Hero */}
           <CreatorHero creatorName={creatorDisplayName} />
@@ -387,18 +293,18 @@ export default function CreatorPage() {
 
           {/* 4. Tip Card (or Success state) placed prominently near top on mobile */}
           {paymentSuccess ? (
-            <div className="w-full rounded-2xl bg-[#12101D] border border-[#27233D] p-6 text-center space-y-4 shadow-xl animate-fade-in">
-              <div className="w-16 h-16 rounded-full bg-[#10E7B2]/20 border-2 border-[#10E7B2] text-[#10E7B2] flex items-center justify-center mx-auto shadow-[0_0_20px_rgba(16,231,178,0.3)]">
-                <Check className="w-8 h-8 stroke-[3]" />
+            <div className="w-full rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 text-center space-y-4 shadow-xl animate-fade-in">
+              <div className="w-16 h-16 rounded-full bg-emerald-500/10 border-2 border-emerald-500 text-emerald-500 flex items-center justify-center mx-auto shadow-xs">
+                <CheckIcon className="w-8 h-8 text-emerald-500" />
               </div>
-              <h3 className="text-xl font-display font-extrabold text-white">
+              <h3 className="text-xl font-display font-extrabold text-zinc-900 dark:text-zinc-100">
                 Tip Transferred Directly!
               </h3>
-              <p className="text-xs text-gray-300 max-w-xs mx-auto leading-relaxed">
-                {formatINR(amountToPay)} transferred instantly to {creatorDisplayName}'s bank account. Alert and Hinglish TTS triggered live on stream!
+              <p className="text-xs text-zinc-600 dark:text-zinc-300 max-w-xs mx-auto leading-relaxed">
+                {formatINR(amountToPay)} transferred instantly to {creatorDisplayName}&apos;s bank account. Alert triggered live on stream!
               </p>
               {transactionData?.transactionId && (
-                <div className="p-2.5 rounded-xl bg-[#181528] border border-[#27233D] text-[11px] font-mono text-gray-400">
+                <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-[11px] font-mono text-zinc-600 dark:text-zinc-400">
                   Ref ID: {transactionData.transactionId}
                 </div>
               )}
@@ -408,7 +314,7 @@ export default function CreatorPage() {
                   setPaymentSuccess(false);
                   setMessage("");
                 }}
-                className="w-full py-3.5 rounded-xl bg-[#6D3DF5] hover:bg-[#7C3AED] text-white text-xs sm:text-sm font-bold transition-all shadow-[0_0_20px_rgba(109,61,245,0.4)]"
+                className="w-full py-3.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-white text-white dark:text-zinc-900 text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer"
               >
                 Send Another Tip
               </button>

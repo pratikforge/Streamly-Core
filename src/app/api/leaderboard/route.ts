@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-interface Supporter {
+export interface Supporter {
   rank: number;
   name: string;
   totalAmount: number;
@@ -9,32 +9,17 @@ interface Supporter {
   avatar: string;
 }
 
-const mockLeaderboards: Record<string, Supporter[]> = {
-  casetoo: [
-    { rank: 1, name: "Vikram Rajput", totalAmount: 25000, tipsCount: 14, badge: "👑 VIP King", avatar: "/brand/streamly-icon.png" },
-    { rank: 2, name: "Aarav Sharma", totalAmount: 18500, tipsCount: 9, badge: "🥈 Diamond", avatar: "/brand/streamly-icon.png" },
-    { rank: 3, name: "Kunal Gaming", totalAmount: 12000, tipsCount: 6, badge: "🥉 Gold", avatar: "/brand/streamly-icon.png" },
-    { rank: 4, name: "Priya V.", totalAmount: 7500, tipsCount: 4, badge: "⭐ Silver", avatar: "/brand/streamly-icon.png" },
-    { rank: 5, name: "GamerBro99", totalAmount: 5000, tipsCount: 3, badge: "⭐ Supporter", avatar: "/brand/streamly-icon.png" },
-  ],
-  dynamogaming: [
-    { rank: 1, name: "Hydra Fan #1", totalAmount: 50000, tipsCount: 20, badge: "👑 VIP King", avatar: "/brand/streamly-icon.png" },
-    { rank: 2, name: "Sneha Patel", totalAmount: 32000, tipsCount: 12, badge: "🥈 Diamond", avatar: "/brand/streamly-icon.png" },
-    { rank: 3, name: "Amit B.", totalAmount: 21500, tipsCount: 8, badge: "🥉 Gold", avatar: "/brand/streamly-icon.png" },
-  ],
-  demo: [
-    { rank: 1, name: "Aarav Sharma", totalAmount: 15000, tipsCount: 8, badge: "👑 VIP King", avatar: "/brand/streamly-icon.png" },
-    { rank: 2, name: "Kunal Gaming", totalAmount: 9500, tipsCount: 5, badge: "🥈 Diamond", avatar: "/brand/streamly-icon.png" },
-    { rank: 3, name: "Priya V.", totalAmount: 6000, tipsCount: 4, badge: "🥉 Gold", avatar: "/brand/streamly-icon.png" },
-  ],
-};
+// In-memory dynamic leaderboard store (populated only by genuine live transactions)
+const liveLeaderboards: Record<string, Supporter[]> = {};
 
 export async function GET(req: NextRequest) {
   const searchParams = req.nextUrl.searchParams;
-  const creatorId = searchParams.get("creatorId") || "demo";
-  const period = searchParams.get("period") || "monthly"; // 'all_time' | 'monthly' | 'weekly'
+  const creatorId = searchParams.get("creatorId") || "";
+  const period = searchParams.get("period") || "monthly";
 
-  const supporters = mockLeaderboards[creatorId.toLowerCase()] || mockLeaderboards.demo;
+  // Zero-Fake Invariant: No hardcoded mock supporters, fake rupees (e.g. 7500), or synthetic VIP ranks.
+  // Returns authentic empty state until real UPI tipping transactions are recorded.
+  const supporters = (creatorId && liveLeaderboards[creatorId.toLowerCase()]) || [];
 
   return NextResponse.json({
     success: true,

@@ -1,52 +1,36 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Goal, GoalSchema, UpdateGoalSchema } from "@/schemas/goal";
+import { Goal, UpdateGoalSchema } from "@/schemas/goal";
 
-// In-memory Goal store for creators
+// Dynamic In-memory Goal store for creators (Clean Zero-Fake Invariant: currentAmount starts at 0)
 const goalsDb: Record<string, Goal> = {
   casetoo: {
     id: "goal-casetoo-1",
     creatorId: "casetoo",
-    title: "New 4K Dual PC Streaming Setup 🚀",
+    title: "New 4K Dual PC Streaming Setup",
     targetAmount: 150000,
-    currentAmount: 112450,
+    currentAmount: 0,
     active: true,
   },
   dynamogaming: {
     id: "goal-dynamo-1",
     creatorId: "dynamogaming",
-    title: "Charity Stream: Community Education Fund 🎗️",
+    title: "Community Stream Milestone",
     targetAmount: 500000,
-    currentAmount: 385000,
-    active: true,
-  },
-  mortal: {
-    id: "goal-mortal-1",
-    creatorId: "mortal",
-    title: "LAN Tournament Bootcamp Fund 🏆",
-    targetAmount: 250000,
-    currentAmount: 198000,
-    active: true,
-  },
-  demo: {
-    id: "goal-demo-1",
-    creatorId: "demo",
-    title: "Stream Goal: New Pro Mic & Audio Mixer 🎙️",
-    targetAmount: 50000,
-    currentAmount: 37500,
+    currentAmount: 0,
     active: true,
   },
 };
 
 export async function GET(req: NextRequest) {
   const searchParams = req.nextUrl.searchParams;
-  const creatorId = searchParams.get("creatorId") || "demo";
+  const creatorId = searchParams.get("creatorId") || "casetoo";
 
   const goal = goalsDb[creatorId.toLowerCase()] || {
     id: `goal-${creatorId}-1`,
     creatorId,
-    title: "Live Stream Goal 🎯",
-    targetAmount: 50000,
-    currentAmount: 22000,
+    title: "Live Stream Goal",
+    targetAmount: 100000,
+    currentAmount: 0,
     active: true,
   };
 
@@ -74,7 +58,7 @@ export async function POST(req: NextRequest) {
       id: `goal-${creatorId}-${Date.now()}`,
       creatorId,
       title: "Stream Goal",
-      targetAmount: 50000,
+      targetAmount: 100000,
       currentAmount: 0,
       active: true,
     };
