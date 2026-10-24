@@ -1,7 +1,6 @@
 "use client";
 
-import React from "react";
-import { Link2 } from "lucide-react";
+import { LinkIcon } from "@/components/ui/icons";
 
 export function MySocialsCard() {
   const socials = [
@@ -29,7 +28,7 @@ export function MySocialsCard() {
     },
     {
       name: "Discord",
-      action: "Join Community",
+      action: "Community",
       url: "https://discord.gg/casetoo",
       iconSvg: (
         <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
@@ -47,7 +46,7 @@ export function MySocialsCard() {
           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
         </svg>
       ),
-      bgGradient: "bg-black border border-white/20",
+      bgGradient: "bg-black",
     },
     {
       name: "Twitch",
@@ -63,25 +62,20 @@ export function MySocialsCard() {
   ];
 
   return (
-    <div className="w-full rounded-2xl bg-[#12101D] border border-[#27233D] p-5 sm:p-6 space-y-4 shadow-xl">
-      
+    <div className="w-full rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 space-y-4 shadow-xs">
       {/* Header */}
       <div className="flex items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <Link2 className="w-4 h-4 text-[#A78BFA]" />
-            <h2 className="font-display font-extrabold text-lg sm:text-xl text-white tracking-tight">
+            <LinkIcon className="w-4 h-4 text-indigo-600 dark:text-zinc-300" />
+            <h2 className="font-display font-extrabold text-lg sm:text-xl text-zinc-900 dark:text-zinc-100 tracking-tight">
               My Socials
             </h2>
           </div>
-          <p className="text-xs text-gray-400 mt-0.5">
-            Connect with me on other platforms!
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+            Connect across streaming and social platforms.
           </p>
         </div>
-
-        <span className="text-xs font-semibold text-[#A78BFA] shrink-0">
-          Follow Everywhere
-        </span>
       </div>
 
       {/* Social Buttons Row */}
@@ -92,25 +86,26 @@ export function MySocialsCard() {
             href={s.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-xl bg-[#161326] border border-[#27233D] hover:border-[#6D3DF5]/50 p-3 flex flex-col items-center justify-center gap-2 transition-all hover:bg-[#1A162D] group cursor-pointer"
+            className="rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 hover:border-zinc-400 p-3 flex flex-col items-center justify-center gap-2 transition-all group cursor-pointer shadow-xs"
           >
             <div
-              className={`w-9 h-9 rounded-xl ${s.bgGradient} flex items-center justify-center transition-transform group-hover:scale-110 shadow-sm`}
+              className={`w-9 h-9 rounded-xl ${s.bgGradient} flex items-center justify-center transition-transform group-hover:scale-105 shadow-xs`}
             >
               {s.iconSvg}
             </div>
             <div className="text-center">
-              <div className="font-display font-bold text-xs text-white leading-tight">
+              <div className="font-display font-bold text-xs text-zinc-900 dark:text-zinc-100 leading-tight">
                 {s.name}
               </div>
-              <div className="text-[10px] text-gray-400 group-hover:text-purple-300 transition-colors">
+              <div className="text-[10px] text-zinc-500 dark:text-zinc-400">
                 {s.action}
               </div>
             </div>
           </a>
         ))}
       </div>
-
     </div>
   );
 }
+
+export default MySocialsCard;

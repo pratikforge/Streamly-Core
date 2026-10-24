@@ -1,9 +1,8 @@
 "use client";
 
-import React from "react";
-import { Heart, Users, Play, Calendar, Gamepad2, Sparkles } from "lucide-react";
+import { HeartIcon, UsersIcon, PlayIcon, CalendarIcon, GamepadIcon } from "@/components/ui/icons";
 
-interface CreatorStatsProps {
+export interface CreatorStatsProps {
   followers?: string;
   watching?: string;
   totalViews?: string;
@@ -18,44 +17,44 @@ export function CreatorStats({
 }: CreatorStatsProps) {
   const baseStats = [
     {
-      icon: Heart,
+      icon: HeartIcon,
       value: followers,
       label: "Followers",
-      iconClass: "text-[#A78BFA] fill-[#A78BFA]/30",
+      iconClass: "text-rose-500",
     },
     {
-      icon: Users,
+      icon: UsersIcon,
       value: watching,
       label: "Watching",
-      iconClass: "text-[#A78BFA]",
+      iconClass: "text-indigo-600 dark:text-zinc-300",
     },
     {
-      icon: Play,
+      icon: PlayIcon,
       value: totalViews,
       label: "Total Views",
-      iconClass: "text-[#A78BFA] fill-[#A78BFA]/40 ml-0.5",
+      iconClass: "text-indigo-600 dark:text-zinc-300",
     },
   ];
 
   const extendedStats = [
     ...baseStats,
     {
-      icon: Calendar,
+      icon: CalendarIcon,
       value: "2021",
       label: "Started Streaming",
-      iconClass: "text-[#A78BFA]",
+      iconClass: "text-zinc-500",
     },
     {
-      icon: Gamepad2,
+      icon: GamepadIcon,
       value: "PC & Console",
-      label: "Main Platform",
-      iconClass: "text-[#A78BFA]",
+      label: "Platform",
+      iconClass: "text-zinc-500",
     },
     {
-      icon: Users,
+      icon: UsersIcon,
       value: "Active",
-      label: "Amazing Community",
-      iconClass: "text-[#A78BFA]",
+      label: "Community",
+      iconClass: "text-zinc-500",
     },
   ];
 
@@ -74,18 +73,18 @@ export function CreatorStats({
         return (
           <div
             key={i}
-            className={`rounded-2xl bg-[#12101D] border border-[#27233D] p-3 sm:p-3.5 transition-colors hover:border-[#6D3DF5]/40 ${
+            className={`rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-3 sm:p-3.5 transition-colors shadow-xs ${
               extended ? "flex items-center gap-3" : "flex flex-col justify-center"
             }`}
           >
-            <div className="w-8 h-8 rounded-xl bg-[#1B172E] flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center shrink-0 mb-1.5">
               <Icon className={`w-4 h-4 ${stat.iconClass}`} />
             </div>
             <div className="min-w-0">
-              <div className="font-display font-extrabold text-xs sm:text-sm lg:text-sm text-white tracking-tight truncate">
+              <div className="font-display font-extrabold text-xs sm:text-sm lg:text-sm text-zinc-900 dark:text-zinc-100 tracking-tight truncate">
                 {stat.value}
               </div>
-              <div className="text-[10px] text-gray-400 font-medium truncate">
+              <div className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium truncate">
                 {stat.label}
               </div>
             </div>
@@ -95,3 +94,5 @@ export function CreatorStats({
     </div>
   );
 }
+
+export default CreatorStats;

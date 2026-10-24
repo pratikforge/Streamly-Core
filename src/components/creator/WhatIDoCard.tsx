@@ -1,54 +1,44 @@
 "use client";
 
-import React from "react";
-import { Gamepad2, Radio, Video, Users, Star, Play } from "lucide-react";
+import { GamepadIcon, RadioIcon, VideoIcon, UsersIcon, StarIcon, PlayIcon } from "@/components/ui/icons";
 
 export function WhatIDoCard() {
   const features = [
     {
-      icon: Radio,
+      icon: RadioIcon,
       title: "Live Streaming",
       description: "Daily live streams with high-energy gameplay and fun interactions.",
-      iconColor: "text-[#A78BFA]",
-      iconBg: "bg-[#241A4A]",
     },
     {
-      icon: Video,
-      title: "YouTube Content",
+      icon: VideoIcon,
+      title: "Video Content",
       description: "Highlights, montages, gameplay videos and special content.",
-      iconColor: "text-[#A78BFA]",
-      iconBg: "bg-[#241A4A]",
     },
     {
-      icon: Users,
+      icon: UsersIcon,
       title: "Community",
-      description: "Custom rooms, events and an amazing supportive community.",
-      iconColor: "text-[#A78BFA]",
-      iconBg: "bg-[#241A4A]",
+      description: "Custom rooms, events and an active supportive community.",
     },
     {
-      icon: Star,
+      icon: StarIcon,
       title: "Variety Games",
-      description: "From competitive to casual, always exploring new and exciting games.",
-      iconColor: "text-amber-400 fill-amber-400",
-      iconBg: "bg-[#2D241E]",
+      description: "From competitive to casual, exploring new titles with viewers.",
     },
   ];
 
   return (
-    <div className="w-full rounded-2xl bg-[#12101D] border border-[#27233D] p-5 sm:p-6 space-y-4 shadow-xl">
-      
+    <div className="w-full rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 space-y-4 shadow-xs">
       {/* Header with Title and Watch Live CTA Button */}
       <div className="flex items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <Gamepad2 className="w-4 h-4 text-[#A78BFA]" />
-            <h2 className="font-display font-extrabold text-lg sm:text-xl text-white tracking-tight">
+            <GamepadIcon className="w-4 h-4 text-indigo-600 dark:text-zinc-300" />
+            <h2 className="font-display font-extrabold text-lg sm:text-xl text-zinc-900 dark:text-zinc-100 tracking-tight">
               What I Do
             </h2>
           </div>
-          <p className="text-xs text-gray-400 mt-0.5">
-            More about my content and what I stream.
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+            Streaming content and community activities.
           </p>
         </div>
 
@@ -56,9 +46,9 @@ export function WhatIDoCard() {
           href="https://youtube.com/@casetoo"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#CC0000] hover:bg-[#E60000] text-white text-xs font-bold transition-all shadow-xs hover:scale-105 shrink-0"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 text-xs font-bold transition-all shadow-xs shrink-0"
         >
-          <Play className="w-2.5 h-2.5 fill-white text-white" />
+          <PlayIcon className="w-2.5 h-2.5" />
           <span>Watch Live</span>
         </a>
       </div>
@@ -70,26 +60,25 @@ export function WhatIDoCard() {
           return (
             <div
               key={i}
-              className="rounded-xl bg-[#161326] border border-[#27233D] p-3.5 space-y-2 hover:border-[#6D3DF5]/40 transition-colors"
+              className="rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 p-3.5 space-y-2 shadow-xs"
             >
               <div className="flex items-center gap-2.5">
-                <div
-                  className={`w-7 h-7 rounded-lg ${f.iconBg} flex items-center justify-center shrink-0`}
-                >
-                  <Icon className={`w-3.5 h-3.5 ${f.iconColor}`} />
+                <div className="w-7 h-7 rounded-md bg-zinc-100 dark:bg-zinc-700 flex items-center justify-center shrink-0">
+                  <Icon className="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-300" />
                 </div>
-                <h3 className="font-display font-bold text-xs sm:text-sm text-white">
+                <h3 className="font-display font-bold text-xs sm:text-sm text-zinc-900 dark:text-zinc-100">
                   {f.title}
                 </h3>
               </div>
-              <p className="text-[11px] text-gray-400 leading-relaxed font-normal">
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed font-normal">
                 {f.description}
               </p>
             </div>
           );
         })}
       </div>
-
     </div>
   );
 }
+
+export default WhatIDoCard;
