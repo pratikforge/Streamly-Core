@@ -4,24 +4,24 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  Radio,
-  Film,
-  Smartphone,
-  ShieldAlert,
-  Layers,
-  Target,
-  Bell,
-  Sliders,
-  ExternalLink,
-  Copy,
-  Check,
-  TrendingUp,
-  Users,
-  DollarSign,
-  ShieldCheck,
-  Inbox,
-  Download,
-} from "lucide-react";
+  RadioIcon,
+  FilmIcon,
+  SmartphoneIcon,
+  ShieldAlertIcon,
+  LayersIcon,
+  TargetIcon,
+  BellIcon,
+  SlidersIcon,
+  ExternalLinkIcon,
+  CopyIcon,
+  CheckIcon,
+  TrendingUpIcon,
+  UsersIcon,
+  DollarSignIcon,
+  ShieldCheckIcon,
+  InboxIcon,
+  DownloadIcon,
+} from "@/components/ui/icons";
 import { Sidebar, SidebarBody, SidebarLink } from "@/components/ui/sidebar";
 import { StreamlyBrandLogo } from "@/components/brand/StreamlyBrandLogo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -50,7 +50,7 @@ export default function DashboardPage() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   // Live Tips Ledger State (Clean empty initialization)
-  const [tips, setTips] = useState<
+  const [tips] = useState<
     Array<{
       id: string;
       name: string;
@@ -137,14 +137,14 @@ export default function DashboardPage() {
 
   // Singular 8-tab single-responsibility sidebar definition
   const sidebarTabs: { id: TabId; label: string; icon: React.ElementType }[] = [
-    { id: "OVERVIEW", label: "Overview", icon: Radio },
-    { id: "HIGHLIGHTS", label: "Highlights", icon: Film },
-    { id: "CLIPPER", label: "Clipper", icon: Smartphone },
-    { id: "SAFETY", label: "Safety", icon: ShieldAlert },
-    { id: "WIDGETS", label: "Widgets", icon: Layers },
-    { id: "GOALS", label: "Goals", icon: Target },
-    { id: "ALERTS", label: "Alerts", icon: Bell },
-    { id: "SETTINGS", label: "Settings", icon: Sliders },
+    { id: "OVERVIEW", label: "Overview", icon: RadioIcon },
+    { id: "HIGHLIGHTS", label: "Highlights", icon: FilmIcon },
+    { id: "CLIPPER", label: "Clipper", icon: SmartphoneIcon },
+    { id: "SAFETY", label: "Safety", icon: ShieldAlertIcon },
+    { id: "WIDGETS", label: "Widgets", icon: LayersIcon },
+    { id: "GOALS", label: "Goals", icon: TargetIcon },
+    { id: "ALERTS", label: "Alerts", icon: BellIcon },
+    { id: "SETTINGS", label: "Settings", icon: SlidersIcon },
   ];
 
   const activeTabLabel =
@@ -252,7 +252,7 @@ export default function DashboardPage() {
               className="h-8 px-3 rounded-lg text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 flex items-center gap-1.5 transition-colors shadow-xs"
             >
               <span>Public Tip Page</span>
-              <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
+              <ExternalLinkIcon className="w-3.5 h-3.5 text-zinc-400" />
             </Link>
 
             <div className="flex items-center gap-2 pl-2 border-l border-zinc-200 dark:border-zinc-800">
@@ -283,25 +283,25 @@ export default function DashboardPage() {
                     title: "Direct Earnings",
                     value: formatINR(totalDirectEarnings),
                     badge: "Live Settlement",
-                    icon: TrendingUp,
+                    icon: TrendingUpIcon,
                   },
                   {
                     title: "Commission Saved",
                     value: formatINR(platformCutSaved),
                     badge: "0% Platform Fee",
-                    icon: ShieldCheck,
+                    icon: ShieldCheckIcon,
                   },
                   {
                     title: "Total Transactions",
                     value: tips.length.toString(),
                     badge: "Direct UPI",
-                    icon: DollarSign,
+                    icon: DollarSignIcon,
                   },
                   {
                     title: "Unique Supporters",
                     value: uniqueSupporters.toString(),
                     badge: "Direct Community",
-                    icon: Users,
+                    icon: UsersIcon,
                   },
                 ].map((kpi, idx) => {
                   const Icon = kpi.icon;
@@ -360,7 +360,7 @@ export default function DashboardPage() {
                       type="button"
                       className="h-8 px-3 rounded-lg bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5 shadow-xs"
                     >
-                      <Download className="w-3.5 h-3.5 text-zinc-500" />
+                      <DownloadIcon className="w-3.5 h-3.5 text-zinc-500" />
                       <span>Export CSV</span>
                     </button>
                   )}
@@ -369,7 +369,7 @@ export default function DashboardPage() {
                 {tips.length === 0 ? (
                   /* Clean Functional Empty State */
                   <div className="py-12 text-center space-y-2">
-                    <Inbox className="w-8 h-8 mx-auto text-zinc-400 dark:text-zinc-600" />
+                    <InboxIcon className="w-8 h-8 mx-auto text-zinc-400 dark:text-zinc-600" />
                     <div className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
                       No Live Tips Yet
                     </div>
@@ -491,9 +491,9 @@ export default function DashboardPage() {
                           title="Copy overlay URL"
                         >
                           {copiedKey === widget.id ? (
-                            <Check className="w-3.5 h-3.5 text-emerald-600" />
+                            <CheckIcon className="w-3.5 h-3.5 text-emerald-600" />
                           ) : (
-                            <Copy className="w-3.5 h-3.5" />
+                            <CopyIcon className="w-3.5 h-3.5" />
                           )}
                         </button>
                       </div>
@@ -512,7 +512,7 @@ export default function DashboardPage() {
                           className="h-9 px-3 rounded-lg bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 flex items-center justify-center shadow-xs"
                           title="Open preview in new tab"
                         >
-                          <ExternalLink className="w-3.5 h-3.5 text-zinc-500" />
+                          <ExternalLinkIcon className="w-3.5 h-3.5 text-zinc-500" />
                         </Link>
                       </div>
                     </div>
@@ -527,7 +527,7 @@ export default function DashboardPage() {
             <div className="max-w-xl mx-auto rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 sm:p-8 space-y-6 shadow-xs animate-fade-in">
               <div>
                 <h2 className="text-lg font-display font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                  <Target className="w-5 h-5 text-indigo-600 dark:text-zinc-300" />
+                  <TargetIcon className="w-5 h-5 text-indigo-600 dark:text-zinc-300" />
                   <span>Live Stream Donation Goal</span>
                 </h2>
                 <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
@@ -623,7 +623,7 @@ export default function DashboardPage() {
             <div className="max-w-xl mx-auto rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 sm:p-8 space-y-6 shadow-xs animate-fade-in">
               <div>
                 <h2 className="text-lg font-display font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                  <Sliders className="w-5 h-5 text-indigo-600 dark:text-zinc-300" />
+                  <SlidersIcon className="w-5 h-5 text-indigo-600 dark:text-zinc-300" />
                   <span>Creator Studio Profile & Settlement</span>
                 </h2>
                 <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
