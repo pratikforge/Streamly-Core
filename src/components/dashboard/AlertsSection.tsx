@@ -3,15 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  Volume2,
-  VolumeX,
-  Bell,
-  Copy,
-  Check,
-  ExternalLink,
-  Play,
-  Sliders,
-} from "lucide-react";
+  VolumeIcon,
+  BellIcon,
+  CopyIcon,
+  CheckIcon,
+  ExternalLinkIcon,
+  PlayIcon,
+  SlidersIcon,
+} from "@/components/ui/icons";
 import { useStreamlyStore } from "@/store";
 import { formatINR } from "@/lib/utils";
 
@@ -34,17 +33,11 @@ export function AlertsSection({
   const [isBroadcasting, setIsBroadcasting] = useState<boolean>(false);
   const [savedSettings, setSavedSettings] = useState<boolean>(false);
 
-  // Live in-page preview state
+  // Live in-page preview test state
   const [previewActive, setPreviewActive] = useState<boolean>(false);
-  const [previewData] = useState<{
-    tipperName: string;
-    amount: number;
-    message: string;
-  }>({
-    tipperName: "Aarav Sharma",
-    amount: 500,
-    message: "Clutch gameplay tonight! OP stream bro! 🔥",
-  });
+  const [testTipperName, setTestTipperName] = useState<string>("Community Supporter");
+  const [testAmount, setTestAmount] = useState<number>(100);
+  const [testMessage, setTestMessage] = useState<string>("Testing OBS audio and overlay integration");
 
   const baseUrl =
     typeof window !== "undefined"
@@ -69,22 +62,22 @@ export function AlertsSection({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           creatorId: creatorSlug,
-          tipperName: previewData.tipperName,
-          amount: previewData.amount,
-          message: previewData.message,
+          tipperName: testTipperName,
+          amount: testAmount,
+          message: testMessage,
         }),
       });
 
       // Also trigger client store for local preview
       triggerDemoAlert({
-        tipperName: previewData.tipperName,
-        amount: previewData.amount,
-        message: previewData.message,
+        tipperName: testTipperName,
+        amount: testAmount,
+        message: testMessage,
       });
 
       if (onNotify) onNotify("Broadcast test alert dispatched to OBS");
     } catch {
-      // Fallback
+      // Handled gracefully
     } finally {
       setIsBroadcasting(false);
       setTimeout(() => setPreviewActive(false), alertDuration * 1000);
@@ -114,7 +107,7 @@ export function AlertsSection({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-zinc-800">
         <div>
           <h2 className="text-lg font-display font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <Bell className="w-5 h-5 text-indigo-600 dark:text-zinc-300" />
+            <BellIcon className="w-5 h-5 text-indigo-600 dark:text-zinc-300" />
             <span>OBS Alert Box & Chime Manager</span>
           </h2>
           <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
@@ -129,7 +122,7 @@ export function AlertsSection({
             disabled={isBroadcasting}
             className="h-8 px-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
           >
-            <Play className="w-3.5 h-3.5" />
+            <PlayIcon className="w-3.5 h-3.5" />
             <span>{isBroadcasting ? "Broadcasting..." : "Trigger Test Alert"}</span>
           </button>
         </div>
@@ -161,7 +154,7 @@ export function AlertsSection({
                   className="p-1.5 rounded-md bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 shadow-xs cursor-pointer"
                   title="Copy overlay URL"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? <CheckIcon className="w-3.5 h-3.5 text-emerald-600" /> : <CopyIcon className="w-3.5 h-3.5" />}
                 </button>
                 <Link
                   href={overlayUrl}
@@ -169,7 +162,7 @@ export function AlertsSection({
                   className="p-1.5 rounded-md bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 shadow-xs"
                   title="Open live preview in new tab"
                 >
-                  <ExternalLink className="w-3.5 h-3.5 text-zinc-500" />
+                  <ExternalLinkIcon className="w-3.5 h-3.5 text-zinc-500" />
                 </Link>
               </div>
             </div>
@@ -178,7 +171,7 @@ export function AlertsSection({
           {/* Alert Controls Card */}
           <div className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-4">
             <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-indigo-600 dark:text-zinc-300" />
+              <SlidersIcon className="w-4 h-4 text-indigo-600 dark:text-zinc-300" />
               <span>Thresholds & Chime Settings</span>
             </h3>
 
@@ -205,7 +198,7 @@ export function AlertsSection({
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                 <span className="flex items-center gap-1.5">
-                  <Volume2 className="w-3.5 h-3.5 text-zinc-500" />
+                  <VolumeIcon className="w-3.5 h-3.5 text-zinc-500" />
                   <span>Audio Chime Volume</span>
                 </span>
                 <div className="flex items-center gap-2">
@@ -274,18 +267,48 @@ export function AlertsSection({
           </div>
         </div>
 
-        {/* Right: Live OBS Canvas Simulation */}
+        {/* Right: Live OBS Canvas Preview */}
         <div className="lg:col-span-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-              Live OBS Overlay Simulation
+              Live OBS Overlay Preview
             </h3>
             <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
               {previewActive ? "Alert Active" : "Standby"}
             </span>
           </div>
 
-          {/* Simulated OBS Screen Canvas */}
+          {/* Test Alert Customization Inputs */}
+          <div className="space-y-2 p-3 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700 text-xs">
+            <div className="font-semibold text-zinc-700 dark:text-zinc-300">
+              Broadcast Test Parameters:
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <input
+                type="text"
+                value={testTipperName}
+                onChange={(e) => setTestTipperName(e.target.value)}
+                placeholder="Supporter name"
+                className="px-2 py-1 rounded bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-xs"
+              />
+              <input
+                type="number"
+                value={testAmount}
+                onChange={(e) => setTestAmount(Number(e.target.value))}
+                placeholder="Amount (INR)"
+                className="px-2 py-1 rounded bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-xs"
+              />
+            </div>
+            <input
+              type="text"
+              value={testMessage}
+              onChange={(e) => setTestMessage(e.target.value)}
+              placeholder="Test broadcast message"
+              className="w-full px-2 py-1 rounded bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-xs"
+            />
+          </div>
+
+          {/* OBS Screen Canvas */}
           <div className="relative aspect-[4/3] w-full rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-center p-4 overflow-hidden">
             {/* Subtle OBS grid background */}
             <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" />
@@ -296,21 +319,21 @@ export function AlertsSection({
                   New Direct UPI Tip!
                 </div>
                 <div className="text-2xl font-display font-extrabold text-white">
-                  {formatINR(previewData.amount)}
+                  {formatINR(testAmount)}
                 </div>
                 <div className="text-xs font-semibold text-zinc-200">
-                  {previewData.tipperName}
+                  {testTipperName}
                 </div>
                 <div className="text-xs text-zinc-400 bg-zinc-800/80 p-2 rounded-lg border border-zinc-700">
-                  &ldquo;{previewData.message}&rdquo;
+                  &ldquo;{testMessage}&rdquo;
                 </div>
               </div>
             ) : (
               <div className="text-center space-y-2 text-zinc-500 text-xs">
-                <Bell className="w-8 h-8 mx-auto text-zinc-600 opacity-60" />
+                <BellIcon className="w-8 h-8 mx-auto text-zinc-600 opacity-60" />
                 <div>Transparent OBS Canvas</div>
                 <div className="text-[11px] text-zinc-600">
-                  Click &ldquo;Trigger Test Alert&rdquo; to test pop-up animation
+                  Click &ldquo;Trigger Test Alert&rdquo; to test pop-up broadcast
                 </div>
               </div>
             )}
