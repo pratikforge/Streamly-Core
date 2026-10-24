@@ -1612,9 +1612,9 @@
     "semantic_hash": ""
   },
   "src/components/dashboard/HighlightSection.tsx": {
-    "mtime": 1791624231.567376,
-    "seen": 1791625942.1429458,
-    "ast_hash": "f7690ae5fd85329327b6af42cd237027",
+    "mtime": 1791627766.7940218,
+    "seen": 1791627926.8627858,
+    "ast_hash": "1bf4d106a9c3ca579e39d0f2ecc3f2aa",
     "semantic_hash": ""
   },
   "src/components/dashboard/TTSModerationDrawer.tsx": {
@@ -1624,15 +1624,15 @@
     "semantic_hash": ""
   },
   "src/lib/ffmpegClipper.ts": {
-    "mtime": 1791624231.5690413,
-    "seen": 1791625942.1429458,
-    "ast_hash": "a1f6e2eb80b9e44f620a3e6ded5d04f8",
+    "mtime": 1791627759.9574246,
+    "seen": 1791627926.8627858,
+    "ast_hash": "1b7e9cf01afd1f72b7fe04c1d9a1b05e",
     "semantic_hash": ""
   },
   "src/lib/highlightDetector.ts": {
-    "mtime": 1791624231.5690413,
-    "seen": 1791625942.1429458,
-    "ast_hash": "269b7c5632ee90e909316c1f36c145ea",
+    "mtime": 1791627682.9649963,
+    "seen": 1791627926.8627858,
+    "ast_hash": "1e837a8ca32c445a53c7361481661fff",
     "semantic_hash": ""
   },
   "src/lib/safetyFilter.ts": {
@@ -1672,9 +1672,9 @@
     "semantic_hash": ""
   },
   "public/dashboard.html": {
-    "mtime": 1791625701.9940293,
-    "seen": 1791625942.1533484,
-    "ast_hash": "c34bb7ecc2ad5d89e1485218d431f771",
+    "mtime": 1791626693.2462516,
+    "seen": 1791627926.8749979,
+    "ast_hash": "109d735a67bc3591e4c7af087087e479",
     "semantic_hash": ""
   },
   "public/index.html": {
@@ -1714,15 +1714,15 @@
     "semantic_hash": ""
   },
   "Streamly_demo/build_pages.js": {
-    "mtime": 1791625311.1192307,
-    "seen": 1791625942.1369405,
-    "ast_hash": "14564a068f080d91a9528348cd2a9bb8",
+    "mtime": 1791626671.5940197,
+    "seen": 1791627926.8546386,
+    "ast_hash": "a031d03f027fa3091d1a05f876ac624a",
     "semantic_hash": ""
   },
   "Streamly_demo/chat-parser.js": {
-    "mtime": 1791624673.0216446,
-    "seen": 1791625942.1369405,
-    "ast_hash": "68e4f18b026b455010da9ee44961fef3",
+    "mtime": 1791627669.3179588,
+    "seen": 1791627926.8546386,
+    "ast_hash": "7f20e0de48ae4f98b7c1898b5ed77991",
     "semantic_hash": ""
   },
   "Streamly_demo/data/creators.json": {
@@ -1738,9 +1738,9 @@
     "semantic_hash": ""
   },
   "Streamly_demo/highlight-clipper.js": {
-    "mtime": 1791624230.9423175,
-    "seen": 1791625942.1369405,
-    "ast_hash": "40e65457d57b57362c9b7ae1d344b59e",
+    "mtime": 1791627755.5144503,
+    "seen": 1791627926.8546386,
+    "ast_hash": "cd9e6f742aa4b1a67aa6f0d2f3bb1368",
     "semantic_hash": ""
   },
   "Streamly_demo/package.json": {
@@ -1762,15 +1762,15 @@
     "semantic_hash": ""
   },
   "Streamly_demo/server.js": {
-    "mtime": 1791625848.1758394,
-    "seen": 1791625942.1369405,
-    "ast_hash": "f89a8cdb3fa306ccf79b0f447d3517b2",
+    "mtime": 1791627853.2515116,
+    "seen": 1791627926.8551488,
+    "ast_hash": "e0f5e40db84b2b2ca119d0bb355e67fb",
     "semantic_hash": ""
   },
   "Streamly_demo/stream-connector.js": {
-    "mtime": 1791624695.297009,
-    "seen": 1791625942.1369405,
-    "ast_hash": "137edb4b4d4667b38f88f7e078f6eafa",
+    "mtime": 1791627798.1103315,
+    "seen": 1791627926.8551488,
+    "ast_hash": "9c5807e50a4d754823e3ecd80a9a91f5",
     "semantic_hash": ""
   },
   "Streamly_demo/test-api-smoke.js": {
@@ -1798,38 +1798,38 @@
     "semantic_hash": ""
   },
   "Streamly_demo/public/dashboard.html": {
-    "mtime": 1791625701.9624124,
-    "seen": 1791625942.1523476,
-    "ast_hash": "c34bb7ecc2ad5d89e1485218d431f771",
+    "mtime": 1791628428.4370742,
+    "seen": 1791628452.4751546,
+    "ast_hash": "2c5bf558aa4d69082e795f40d416a86b",
     "semantic_hash": ""
   },
   "Streamly_demo/public/index.html": {
-    "mtime": 1791625701.2356167,
-    "seen": 1791625942.1523476,
+    "mtime": 1791626692.4678388,
+    "seen": 1791627926.8739936,
     "ast_hash": "94caed3ac47f260baed9dfabc43dca9f",
     "semantic_hash": ""
   },
   "Streamly_demo/public/overlay-alerts.html": {
-    "mtime": 1791625701.9973931,
-    "seen": 1791625942.1523476,
+    "mtime": 1791626693.2486863,
+    "seen": 1791627926.8739936,
     "ast_hash": "5f6b87d4954433ded13cf2f2257564df",
     "semantic_hash": ""
   },
   "Streamly_demo/public/overlay-goals.html": {
-    "mtime": 1791625701.9984772,
-    "seen": 1791625942.1523476,
+    "mtime": 1791626693.2486863,
+    "seen": 1791627926.8739936,
     "ast_hash": "91cd070e0ff1630335f42f69ec6d33e1",
     "semantic_hash": ""
   },
   "Streamly_demo/public/overlay-leaderboard.html": {
-    "mtime": 1791625701.9990084,
-    "seen": 1791625942.1523476,
+    "mtime": 1791626693.2491994,
+    "seen": 1791627926.8739936,
     "ast_hash": "f05e85e9756b61f8d5c45716ceb00280",
     "semantic_hash": ""
   },
   "Streamly_demo/public/tipping.html": {
-    "mtime": 1791625701.9968278,
-    "seen": 1791625942.1523476,
+    "mtime": 1791626693.248181,
+    "seen": 1791627926.8739936,
     "ast_hash": "fbd23727088003958dfd5d87488ba7e8",
     "semantic_hash": ""
   },
@@ -2626,51 +2626,51 @@
     "semantic_hash": ""
   },
   "Streamly_demo/public/clips/judge_clip_1.mp4": {
-    "mtime": 1791625915.6699674,
-    "seen": 1791625942.168047,
-    "ast_hash": "140da61ff07fddd20ed65d652891ce04",
+    "mtime": 1791628141.5670311,
+    "seen": 1791628452.501697,
+    "ast_hash": "f34cecf6efe8d85f04c1f6cda023cb39",
     "semantic_hash": ""
   },
   "Streamly_demo/public/clips/judge_clip_1_vertical.mp4": {
-    "mtime": 1791625915.9085588,
-    "seen": 1791625942.168047,
-    "ast_hash": "140da61ff07fddd20ed65d652891ce04",
+    "mtime": 1791628142.3039331,
+    "seen": 1791628452.501697,
+    "ast_hash": "3a1179741b14a222c022284b799bce19",
     "semantic_hash": ""
   },
   "Streamly_demo/public/clips/judge_clip_2.mp4": {
-    "mtime": 1791625916.1101325,
-    "seen": 1791625942.168047,
-    "ast_hash": "140da61ff07fddd20ed65d652891ce04",
+    "mtime": 1791628143.0527601,
+    "seen": 1791628452.501697,
+    "ast_hash": "f34cecf6efe8d85f04c1f6cda023cb39",
     "semantic_hash": ""
   },
   "Streamly_demo/public/clips/judge_clip_2_vertical.mp4": {
-    "mtime": 1791625916.348485,
-    "seen": 1791625942.168047,
-    "ast_hash": "140da61ff07fddd20ed65d652891ce04",
+    "mtime": 1791628143.7172036,
+    "seen": 1791628452.501697,
+    "ast_hash": "3a1179741b14a222c022284b799bce19",
     "semantic_hash": ""
   },
   "Streamly_demo/public/clips/judge_clip_3.mp4": {
-    "mtime": 1791625916.555414,
-    "seen": 1791625942.168047,
-    "ast_hash": "140da61ff07fddd20ed65d652891ce04",
+    "mtime": 1791628144.4931042,
+    "seen": 1791628452.501697,
+    "ast_hash": "b6fb07eddf394bf39c39b5525458ad77",
     "semantic_hash": ""
   },
   "Streamly_demo/public/clips/judge_clip_3_vertical.mp4": {
-    "mtime": 1791625916.8101451,
-    "seen": 1791625942.168047,
-    "ast_hash": "140da61ff07fddd20ed65d652891ce04",
+    "mtime": 1791628145.2042198,
+    "seen": 1791628452.501697,
+    "ast_hash": "7767b0d0c11971117ce0a09c277d7e25",
     "semantic_hash": ""
   },
   "Streamly_demo/public/clips/judge_clip_4.mp4": {
-    "mtime": 1791625917.0082157,
-    "seen": 1791625942.168047,
-    "ast_hash": "140da61ff07fddd20ed65d652891ce04",
+    "mtime": 1791628146.0502424,
+    "seen": 1791628452.501697,
+    "ast_hash": "8fad601e22ef5a2214e298ddfae13672",
     "semantic_hash": ""
   },
   "Streamly_demo/public/clips/judge_clip_4_vertical.mp4": {
-    "mtime": 1791625917.2511833,
-    "seen": 1791625942.168047,
-    "ast_hash": "140da61ff07fddd20ed65d652891ce04",
+    "mtime": 1791628146.7426038,
+    "seen": 1791628452.501697,
+    "ast_hash": "e48edf4a2f6aef457deb261b3aae7e20",
     "semantic_hash": ""
   },
   "Streamly_demo/public/clips/test_clip.mp4": {
@@ -2689,6 +2689,48 @@
     "mtime": 1791624231.405801,
     "seen": 1791625942.168047,
     "ast_hash": "1b8b834f0de32cef89fdf1aa3856585b",
+    "semantic_hash": ""
+  },
+  "Streamly_demo/test-random-stream.js": {
+    "mtime": 1791627880.4294083,
+    "seen": 1791627926.8551488,
+    "ast_hash": "543127b7fce725962b97b7aa345dab72",
+    "semantic_hash": ""
+  },
+  "src/app/api/stream/ingest-custom-vod/route.ts": {
+    "mtime": 1791627829.2721498,
+    "seen": 1791627926.8572698,
+    "ast_hash": "64be6ab5fdd3773c1495f51bd40a407a",
+    "semantic_hash": ""
+  },
+  "src/app/api/stream/live-event/route.ts": {
+    "mtime": 1791627838.4630244,
+    "seen": 1791627926.8572698,
+    "ast_hash": "c17992424fc7fa2fb58f92678c73051f",
+    "semantic_hash": ""
+  },
+  "src/app/api/stream/live-extract/route.ts": {
+    "mtime": 1791627848.1181755,
+    "seen": 1791627926.8572698,
+    "ast_hash": "a65033d3a85ab1b9a8cee31003a61d80",
+    "semantic_hash": ""
+  },
+  "src/app/api/stream/upload-vod/route.ts": {
+    "mtime": 1791627859.5099711,
+    "seen": 1791627926.8572698,
+    "ast_hash": "a4597c48da9d1baa4c2924da4a387166",
+    "semantic_hash": ""
+  },
+  "src/lib/liveStreamSession.ts": {
+    "mtime": 1791627809.0228198,
+    "seen": 1791627926.8627858,
+    "ast_hash": "2986d3cd2e335a3d176643cbc19a8f1e",
+    "semantic_hash": ""
+  },
+  "integration.md": {
+    "mtime": 1791627069.080847,
+    "seen": 1791627926.8739936,
+    "ast_hash": "8d47f5ad4d78f72df9e66bfb1d88f318",
     "semantic_hash": ""
   }
 }

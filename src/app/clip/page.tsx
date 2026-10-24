@@ -1,28 +1,22 @@
 "use client";
 
-import { Suspense, useState, useMemo, useRef } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { Suspense, useState, useMemo, useRef, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowLeft,
-  Clock,
-  Download,
   Share2,
   Check,
   Smartphone,
   Monitor,
-  Youtube,
-  Instagram,
-  Scissors,
   Play,
   Pause,
-  Volume2,
   Copy,
   Layers,
   Type,
   TrendingUp,
-  X,
-  ExternalLink,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import { LayoutMode } from "@/lib/videoLayoutEngine";
 import {
@@ -31,6 +25,7 @@ import {
 } from "@/lib/subtitleEngine";
 import { KineticSubtitlePreview } from "@/components/clip/KineticSubtitlePreview";
 import { ViralityScorecard, score3ActVirality } from "@/lib/viralityJudge";
+import { SocialPublishModal } from "@/components/dashboard/SocialPublishModal";
 
 interface ClipData {
   id: string;
@@ -52,7 +47,6 @@ function formatSeconds(secs: number): string {
   return `${m < 10 ? "0" : ""}${m}:${s < 10 ? "0" : ""}${s}`;
 }
 
-// Sample subtitle tokens for 60fps word-by-word kinetic animation
 const SAMPLE_SUBTITLE_TOKENS: SubtitleToken[] = [
   { text: "Streamly", startMs: 500, endMs: 1200, confidence: 0.98 },
   { text: "delivers", startMs: 1200, endMs: 1600, confidence: 0.95 },
@@ -76,9 +70,7 @@ const SAMPLE_SUBTITLE_TOKENS: SubtitleToken[] = [
 
 function ClipStudioContent() {
   const searchParams = useSearchParams();
-  const router = useRouter();
 
-  // Initial clip data from URL or defaults
   const initialClip = useMemo<ClipData>(() => {
     const id = searchParams.get("id") || "clip-1";
     const title = searchParams.get("title") || "1v4 Ace Clutch Victory";
@@ -119,19 +111,13 @@ function ClipStudioContent() {
   const [subtitlePreset, setSubtitlePreset] =
     useState<SubtitlePresetId>("kinetic-bold-punch");
 
-  // Video Player state
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [currentTime, setCurrentTime] = useState<number>(0);
+  const [isMuted, setIsMuted] = useState<boolean>(true);
   const [copied, setCopied] = useState<boolean>(false);
   const [isPublishModalOpen, setIsPublishModalOpen] = useState<boolean>(false);
-  const [publishPlatform, setPublishPlatform] = useState<
-    "instagram" | "youtube" | "tiktok" | "bluesky"
-  >("instagram");
-  const [isPublishing, setIsPublishing] = useState<boolean>(false);
-  const [publishResult, setPublishResult] = useState<string | null>(null);
 
-  // 3-Act Virality Scorecard
   const viralityScorecard = useMemo<ViralityScorecard>(() => {
     return score3ActVirality(
       {
@@ -148,10 +134,21 @@ function ClipStudioContent() {
     );
   }, [clip]);
 
-  // Video scrub time update
+  // Initial seek on mount to clip start time
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.currentTime = clip.startTime || 0;
+      videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
+    }
+  }, [clip.startTime]);
+
   const handleTimeUpdate = () => {
     if (videoRef.current) {
       setCurrentTime(videoRef.current.currentTime);
+      // Loop within clip boundary
+      if (clip.endTime && videoRef.current.currentTime >= clip.endTime) {
+        videoRef.current.currentTime = clip.startTime;
+      }
     }
   };
 
@@ -161,45 +158,14 @@ function ClipStudioContent() {
       videoRef.current.pause();
       setIsPlaying(false);
     } else {
-      videoRef.current.play();
-      setIsPlaying(true);
-    }
-  };
-
-  const handlePublish = async () => {
-    setIsPublishing(true);
-    setPublishResult(null);
-    try {
-      const res = await fetch("/api/social/publish", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          clipId: clip.id,
-          videoUrl: clip.videoSrc || "https://example.com/clip.mp4",
-          title: viralityScorecard.autoHookText || clip.title,
-          caption: `${clip.title} #streamly #gaming #highlights`,
-          platforms: [publishPlatform],
-        }),
-      });
-      const data = await res.json();
-      if (res.ok) {
-        setPublishResult(
-          `Published successfully to ${publishPlatform.toUpperCase()}!`
-        );
-      } else {
-        setPublishResult(data.error || "Publishing encountered an issue.");
-      }
-    } catch {
-      setPublishResult("Network error while communicating with publisher.");
-    } finally {
-      setIsPublishing(false);
+      videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
     }
   };
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {/* Top Studio Bar */}
-      <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between">
+      <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-6 py-3.5 flex items-center justify-between shadow-xs">
         <div className="flex items-center gap-4">
           <Link
             href="/dashboard"
@@ -224,7 +190,7 @@ function ClipStudioContent() {
               setCopied(true);
               setTimeout(() => setCopied(false), 2000);
             }}
-            className="h-8 px-3 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-1.5 transition-colors"
+            className="h-8 px-3 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5 transition-colors shadow-xs"
           >
             {copied ? (
               <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -254,9 +220,9 @@ function ClipStudioContent() {
             <button
               type="button"
               onClick={() => setAspectRatio("9:16")}
-              className={`h-7 px-3 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors ${
+              className={`h-7 px-3 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
                 aspectRatio === "9:16"
-                  ? "bg-indigo-50 border border-indigo-200 text-indigo-700"
+                  ? "bg-indigo-50 border border-indigo-200 text-indigo-700 font-semibold"
                   : "bg-slate-100 text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -266,9 +232,9 @@ function ClipStudioContent() {
             <button
               type="button"
               onClick={() => setAspectRatio("16:9")}
-              className={`h-7 px-3 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors ${
+              className={`h-7 px-3 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
                 aspectRatio === "16:9"
-                  ? "bg-indigo-50 border border-indigo-200 text-indigo-700"
+                  ? "bg-indigo-50 border border-indigo-200 text-indigo-700 font-semibold"
                   : "bg-slate-100 text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -279,7 +245,7 @@ function ClipStudioContent() {
 
           {/* Interactive Player Canvas */}
           <div
-            className={`relative overflow-hidden bg-black rounded-xl border border-slate-200 shadow-md transition-all duration-200 ${
+            className={`relative overflow-hidden bg-zinc-950 rounded-xl border border-slate-200 shadow-md transition-all duration-200 ${
               aspectRatio === "9:16"
                 ? "w-[280px] sm:w-[320px] md:w-[340px] aspect-[9/16]"
                 : "w-full max-w-[580px] aspect-video"
@@ -292,7 +258,7 @@ function ClipStudioContent() {
               playsInline
               loop
               autoPlay
-              muted
+              muted={isMuted}
               className={`w-full h-full ${
                 layoutMode === "fit" ? "object-contain bg-zinc-900" : "object-cover"
               }`}
@@ -309,12 +275,21 @@ function ClipStudioContent() {
               </div>
             )}
 
+            {/* Sound Toggle */}
+            <button
+              type="button"
+              onClick={() => setIsMuted(!isMuted)}
+              className="absolute top-3 right-3 p-1.5 rounded-lg bg-black/60 hover:bg-black/80 text-white text-xs flex items-center gap-1 backdrop-blur-xs transition-colors"
+            >
+              {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+            </button>
+
             {/* Player Controls Bar */}
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 flex items-center gap-3 text-white">
               <button
                 type="button"
                 onClick={togglePlay}
-                className="hover:opacity-80 transition-opacity"
+                className="hover:opacity-80 transition-opacity cursor-pointer"
               >
                 {isPlaying ? (
                   <Pause className="w-4 h-4 fill-white" />
@@ -325,8 +300,8 @@ function ClipStudioContent() {
 
               <input
                 type="range"
-                min="0"
-                max={clip.duration || 30}
+                min={clip.startTime}
+                max={clip.endTime}
                 step="0.1"
                 value={currentTime}
                 onChange={(e) => {
@@ -339,8 +314,8 @@ function ClipStudioContent() {
                 className="flex-1 h-1.5 bg-white/30 rounded-lg appearance-none cursor-pointer accent-indigo-500"
               />
 
-              <div className="text-[11px] font-mono text-zinc-300 tabular-nums">
-                {formatSeconds(currentTime)} / {formatSeconds(clip.duration)}
+              <div className="text-[11px] font-mono text-slate-300 tabular-nums">
+                {formatSeconds(currentTime)} / {formatSeconds(clip.endTime)}
               </div>
             </div>
           </div>
@@ -448,9 +423,9 @@ function ClipStudioContent() {
                   key={opt.id}
                   type="button"
                   onClick={() => setLayoutMode(opt.id as LayoutMode)}
-                  className={`h-9 px-3 rounded-lg border text-left font-medium transition-colors ${
+                  className={`h-9 px-3 rounded-lg border text-left font-medium transition-colors cursor-pointer ${
                     layoutMode === opt.id
-                      ? "bg-indigo-50 border-indigo-300 text-indigo-700"
+                      ? "bg-indigo-50 border-indigo-300 text-indigo-700 font-semibold"
                       : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
                   }`}
                 >
@@ -472,7 +447,7 @@ function ClipStudioContent() {
               <button
                 type="button"
                 onClick={() => setCaptionsEnabled(!captionsEnabled)}
-                className={`text-xs font-semibold px-2 py-0.5 rounded border ${
+                className={`text-xs font-semibold px-2 py-0.5 rounded border cursor-pointer ${
                   captionsEnabled
                     ? "bg-emerald-50 border-emerald-200 text-emerald-700"
                     : "bg-slate-100 border-slate-200 text-slate-500"
@@ -495,9 +470,9 @@ function ClipStudioContent() {
                   onClick={() =>
                     setSubtitlePreset(preset.id as SubtitlePresetId)
                   }
-                  className={`h-9 px-3 rounded-lg border text-left font-medium transition-colors ${
+                  className={`h-9 px-3 rounded-lg border text-left font-medium transition-colors cursor-pointer ${
                     subtitlePreset === preset.id
-                      ? "bg-indigo-50 border-indigo-300 text-indigo-700"
+                      ? "bg-indigo-50 border-indigo-300 text-indigo-700 font-semibold"
                       : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
                   }`}
                 >
@@ -509,88 +484,21 @@ function ClipStudioContent() {
         </div>
       </div>
 
-      {/* Direct Social Publish Modal */}
+      {/* Unified Interactive Social Publish Modal */}
       {isPublishModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-xl max-w-md w-full p-6 shadow-md">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-              <h2 className="text-sm font-bold text-slate-900 tracking-tight">
-                Direct Social Publish
-              </h2>
-              <button
-                type="button"
-                onClick={() => setIsPublishModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="space-y-4 text-xs">
-              <div>
-                <label className="block text-slate-600 font-semibold mb-1">
-                  Destination Platform
-                </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {[
-                    { id: "instagram", label: "Instagram Reels" },
-                    { id: "youtube", label: "YouTube Shorts" },
-                    { id: "tiktok", label: "TikTok Video" },
-                    { id: "bluesky", label: "Bluesky Video" },
-                  ].map((p) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => setPublishPlatform(p.id as any)}
-                      className={`h-9 px-3 rounded-lg border text-center font-medium transition-colors ${
-                        publishPlatform === p.id
-                          ? "bg-indigo-50 border-indigo-300 text-indigo-700"
-                          : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
-                      }`}
-                    >
-                      {p.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-slate-600 font-semibold mb-1">
-                  Post Caption
-                </label>
-                <textarea
-                  defaultValue={`${viralityScorecard.autoHookText} - Check out this moment! #gaming #streamly`}
-                  rows={3}
-                  className="w-full border border-slate-200 rounded-lg p-2.5 text-xs text-slate-900 bg-white focus:outline-hidden focus:border-indigo-500"
-                />
-              </div>
-
-              {publishResult && (
-                <div className="p-2.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-800">
-                  {publishResult}
-                </div>
-              )}
-
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
-                <button
-                  type="button"
-                  onClick={() => setIsPublishModalOpen(false)}
-                  className="h-8 px-3 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 font-medium"
-                >
-                  Close
-                </button>
-                <button
-                  type="button"
-                  onClick={handlePublish}
-                  disabled={isPublishing}
-                  className="h-8 px-4 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white font-semibold flex items-center gap-1.5 shadow-xs disabled:opacity-50"
-                >
-                  {isPublishing ? "Publishing..." : "Confirm & Post"}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <SocialPublishModal
+          isOpen={isPublishModalOpen}
+          onClose={() => setIsPublishModalOpen(false)}
+          clip={{
+            id: clip.id,
+            title: clip.title,
+            duration: clip.duration,
+            videoSrc: clip.videoSrc || "/video/bg.mp4",
+            hypeScore: clip.hypeScore,
+            timestampRange: clip.timestampRange,
+            autoHookText: viralityScorecard.autoHookText,
+          }}
+        />
       )}
     </div>
   );

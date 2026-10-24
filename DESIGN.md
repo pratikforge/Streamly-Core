@@ -141,3 +141,44 @@ component_contracts:
   video_player_card:
     classes: "bg-slate-900 rounded-xl overflow-hidden border border-slate-800 shadow-sm"
 ```
+
+
+---
+
+## 7. Iconography Design Tokens & Optical Scale
+
+```yaml
+iconography_system:
+  library: "Lucide React (v0.400+)"
+  optical_scales:
+    micro:
+      dimension: "w-3 h-3 (12px)"
+      stroke_width: 2.0
+      usage: "Inline badges, metadata tags, breadcrumb chevrons"
+    small:
+      dimension: "w-3.5 h-3.5 (14px)"
+      stroke_width: 1.75
+      usage: "Secondary button icons, table row actions, status indicators"
+    regular:
+      dimension: "w-4 h-4 (16px)"
+      stroke_width: 1.75
+      usage: "Primary button actions, input field prefixes, modal dismissals"
+    medium:
+      dimension: "w-5 h-5 (20px)"
+      stroke_width: 1.75
+      usage: "Sidebar navigation links, section header icons, stat card accents"
+    large:
+      dimension: "w-6 h-6 (24px)"
+      stroke_width: 1.5
+      usage: "Empty state illustrations, hero features, large modal headers"
+  semantic_colors:
+    primary: "text-slate-900 (Dominant action icons)"
+    secondary: "text-slate-500 (Passive, metadata, and directional chevrons)"
+    brand: "text-indigo-600 (Studio features, AI moments, primary accents)"
+    success: "text-emerald-600 (Verified tips, settled payouts, published clips)"
+    warning: "text-amber-500 (Held for review, quota warnings, rate limits)"
+    danger: "text-rose-600 (Blocked threats, profanity intercepts, errors)"
+  design_invariants:
+    zero_boxed_icons: "Strictly ban enclosing solitary functional icons in heavy bordered squares or circles across benefit rows and lists (Rule 15)."
+    alignment: "Always pair icons with text using flex items-center gap-1.5 or gap-2 with optical vertical centering."
+```
