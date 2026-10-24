@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Sun, Moon } from "lucide-react";
+import { SunIcon, MoonIcon } from "@/components/ui/icons";
 
 export interface ThemeToggleProps {
   className?: string;
@@ -56,9 +56,9 @@ export function ThemeToggle({ className = "" }: ThemeToggleProps) {
       title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
     >
       {theme === "dark" ? (
-        <Sun className="w-4 h-4 text-amber-400" />
+        <SunIcon className="w-4 h-4 text-amber-400" />
       ) : (
-        <Moon className="w-4 h-4 text-zinc-700" />
+        <MoonIcon className="w-4 h-4 text-zinc-700" />
       )}
     </button>
   );
