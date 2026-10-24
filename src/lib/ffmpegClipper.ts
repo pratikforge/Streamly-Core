@@ -6,8 +6,8 @@ import {
   LayoutMode,
   generateLayoutFilterGraph,
   calculateCropArea,
-  clampEven,
 } from "./videoLayoutEngine";
+import { workerPool, QueueSaturatedError } from "./workerPool";
 
 const execFileAsync = promisify(execFile);
 
@@ -20,6 +20,7 @@ export interface ClipOptions {
   layoutMode?: LayoutMode;
   centroidX?: number;
   subtitleAssPath?: string;
+  signal?: AbortSignal;
 }
 
 export interface ClipResult {
@@ -39,6 +40,50 @@ export interface AudioPeak {
 }
 
 /**
+ * Validates and resolves input VOD paths with strict canonical path sandboxing.
+ * Blocks all directory traversal attempts (e.g. ../../../../etc/passwd).
+ */
+export function validateAndResolveInputPath(inputPath?: string): {
+  valid: boolean;
+  resolvedPath?: string;
+  error?: string;
+} {
+  if (!inputPath) {
+    const defaultPath = path.resolve(process.cwd(), "public", "video", "bg.mp4");
+    return { valid: true, resolvedPath: defaultPath };
+  }
+
+  // 1. Explicit traversal pattern check
+  if (inputPath.includes("..") || inputPath.includes("%2e%2e")) {
+    return { valid: false, error: "Invalid Path: Directory traversal detected" };
+  }
+
+  const allowedBases = [
+    path.resolve(process.cwd(), "public"),
+    path.resolve(process.cwd(), "storage"),
+  ];
+
+  let resolved: string;
+  if (path.isAbsolute(inputPath)) {
+    resolved = path.resolve(inputPath);
+  } else {
+    const cleanPath = inputPath.startsWith("/") ? inputPath.slice(1) : inputPath;
+    resolved = path.resolve(process.cwd(), "public", cleanPath);
+  }
+
+  // 2. Canonical prefix check
+  const isWithinAllowed = allowedBases.some(
+    (base) => resolved === base || resolved.startsWith(base + path.sep)
+  );
+
+  if (!isWithinAllowed) {
+    return { valid: false, error: "Invalid Path: Path outside allowed directory bounds" };
+  }
+
+  return { valid: true, resolvedPath: resolved };
+}
+
+/**
  * Checks whether ffmpeg is installed and callable on the host environment.
  */
 export async function checkFfmpegAvailable(): Promise<boolean> {
@@ -51,9 +96,8 @@ export async function checkFfmpegAvailable(): Promise<boolean> {
 }
 
 /**
- * Detects audio volume peaks across a VOD to highlight loud reactions,
- * crowd cheers, or caster screams. Seamlessly falls back to deterministic
- * peak moments if FFmpeg or audio tracks are absent.
+ * Detects audio volume peaks across a VOD to highlight loud reactions.
+ * Seamlessly falls back to deterministic peaks if FFmpeg or audio tracks are absent.
  */
 export async function detectAudioVolumePeaks(videoPath: string) {
   const fallbackPeaks: AudioPeak[] = [
@@ -63,17 +107,11 @@ export async function detectAudioVolumePeaks(videoPath: string) {
   ];
 
   try {
-    let resolvedPath: string;
-    if (path.isAbsolute(videoPath)) {
-      resolvedPath = videoPath;
-    } else {
-      const cleanPath = videoPath.startsWith("/") ? videoPath.slice(1) : videoPath;
-      resolvedPath = path.join(process.cwd(), "public", cleanPath);
-    }
-
-    if (!fs.existsSync(resolvedPath)) {
+    const validation = validateAndResolveInputPath(videoPath);
+    if (!validation.valid || !validation.resolvedPath || !fs.existsSync(validation.resolvedPath)) {
       return fallbackPeaks;
     }
+    const resolvedPath = validation.resolvedPath;
 
     // Check if audio stream exists via ffprobe
     const { stdout: audioProbe } = await execFileAsync("ffprobe", [
@@ -89,7 +127,6 @@ export async function detectAudioVolumePeaks(videoPath: string) {
     ]);
 
     if (!audioProbe || !audioProbe.trim()) {
-      // No audio stream in video file (e.g. bg.mp4) - return fallback peaks
       return fallbackPeaks;
     }
 
@@ -105,10 +142,13 @@ export async function detectAudioVolumePeaks(videoPath: string) {
     ]);
     const duration = parseFloat(durationOut.trim()) || 600;
 
-    // Run silencedetect to find transition timestamps from silence/normal to loud audio
+    // Run silencedetect
     const { stderr } = await execFileAsync(
       "ffmpeg",
       [
+        "-nostdin",
+        "-protocol_whitelist",
+        "file,crypto",
         "-i",
         resolvedPath,
         "-af",
@@ -146,77 +186,73 @@ export async function detectAudioVolumePeaks(videoPath: string) {
 }
 
 /**
- * Cuts a video clip using FFmpeg with horizontal 16:9 cut or 9:16 vertical shorts cut
- * via FFmpeg filter: crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=1080:1920.
- * If FFmpeg fails or input file is missing, seamlessly falls back to /video/bg.mp4.
+ * Cuts a video clip using FFmpeg with horizontal 16:9 cut or 9:16 vertical shorts cut.
+ * Routed through the concurrency-clamped WorkerPool with AbortSignal cancellation.
  */
 export async function cutVideoClip(options: ClipOptions): Promise<ClipResult> {
   const {
     vodPath,
-    startTime,
-    duration,
+    startTime = 0,
+    duration = 30,
     clipId,
     vertical = false,
     layoutMode = "fill",
     centroidX = 0.5,
     subtitleAssPath,
+    signal,
   } = options;
 
-  const clipsDir = path.join(process.cwd(), "public", "clips");
+  // 1. Strict Path Traversal Validation
+  const pathValidation = validateAndResolveInputPath(vodPath);
+  if (!pathValidation.valid || !pathValidation.resolvedPath) {
+    throw new Error(pathValidation.error || "Invalid Path: Security traversal detected");
+  }
+  const inputPath = pathValidation.resolvedPath;
+
+  // 2. Clamp duration to [1, 60] seconds and startTime >= 0
+  const clampedDuration = Math.min(60, Math.max(1, Number(duration) || 30));
+  const clampedStartTime = Math.max(0, Number(startTime) || 0);
+
+  const clipsDir = path.resolve(process.cwd(), "public", "clips");
   if (!fs.existsSync(clipsDir)) {
     fs.mkdirSync(clipsDir, { recursive: true });
   }
 
   const safeClipId = (clipId || `clip_${Date.now()}`).replace(/[^a-zA-Z0-9_-]/g, "_");
   const filename = `${safeClipId}${vertical ? "_vertical" : ""}.mp4`;
-  const outputPath = path.join(clipsDir, filename);
+  const outputPath = path.resolve(clipsDir, filename);
   const relativeClipUrl = `/clips/${filename}`;
 
   // Return existing clip if already cut and non-empty
   if (fs.existsSync(outputPath)) {
     const stat = fs.statSync(outputPath);
     if (stat.size > 1024) {
-      const cachedResult: ClipResult = {
+      return {
         clipUrl: relativeClipUrl,
         status: "CACHED",
-        duration,
+        duration: clampedDuration,
         isVertical: vertical,
         outputPath,
         message: "Loaded existing processed highlight clip",
       };
-      return cachedResult;
     }
-  }
-
-  // Resolve input VOD path
-  let inputPath: string;
-  if (vodPath) {
-    if (path.isAbsolute(vodPath)) {
-      inputPath = vodPath;
-    } else {
-      const cleanPath = vodPath.startsWith("/") ? vodPath.slice(1) : vodPath;
-      inputPath = path.join(process.cwd(), "public", cleanPath);
-    }
-  } else {
-    inputPath = path.join(process.cwd(), "public", "video", "bg.mp4");
   }
 
   // Fail-safe check: does input video exist?
   if (!fs.existsSync(inputPath)) {
     console.warn(`[ffmpegClipper] Input video not found at: ${inputPath}. Returning fallback.`);
-    const fallbackResult: ClipResult = {
+    return {
       clipUrl: "/video/bg.mp4",
       status: "FALLBACK",
-      duration,
+      duration: clampedDuration,
       isVertical: vertical,
       message: "Base input VOD not found, using fallback preview",
     };
-    return fallbackResult;
   }
 
-  // Probe media duration and audio track to guarantee robust cut
-  let effectiveStartTime = Math.max(0, startTime);
-  let effectiveDuration = Math.max(1, duration);
+  // Probe media duration and audio track
+  let effectiveStartTime = clampedStartTime;
+  let effectiveDuration = clampedDuration;
   let hasAudio = false;
 
   try {
@@ -234,7 +270,7 @@ export async function cutVideoClip(options: ClipOptions): Promise<ClipResult> {
       if (effectiveStartTime >= parsedDuration) {
         effectiveStartTime = effectiveStartTime % Math.max(1, parsedDuration - 1);
       }
-      effectiveDuration = Math.min(duration, Math.max(1, parsedDuration - effectiveStartTime));
+      effectiveDuration = Math.min(clampedDuration, Math.max(1, parsedDuration - effectiveStartTime));
     }
 
     const { stdout: audioProbe } = await execFileAsync("ffprobe", [
@@ -253,8 +289,11 @@ export async function cutVideoClip(options: ClipOptions): Promise<ClipResult> {
     console.warn("[ffmpegClipper] ffprobe skipped:", probeErr);
   }
 
-  // Build FFmpeg command arguments
+  // Build FFmpeg command arguments with security flags
   const args = [
+    "-nostdin",
+    "-protocol_whitelist",
+    "file,crypto",
     "-y",
     "-ss",
     String(effectiveStartTime.toFixed(2)),
@@ -274,8 +313,12 @@ export async function cutVideoClip(options: ClipOptions): Promise<ClipResult> {
       });
       let vf = `fps=30:round=near,crop=${crop.width}:${crop.height}:${crop.x}:${crop.y},scale=1080:1920:flags=bicubic`;
       if (subtitleAssPath && fs.existsSync(subtitleAssPath)) {
-        const sanitizedAss = subtitleAssPath.replace(/\\/g, "/").replace(/:/g, "\\:");
-        vf += `,ass='${sanitizedAss}'`;
+        // Sanitize subtitle path
+        const subValidation = validateAndResolveInputPath(subtitleAssPath);
+        if (subValidation.valid && subValidation.resolvedPath) {
+          const sanitizedAss = subValidation.resolvedPath.replace(/\\/g, "/").replace(/:/g, "\\:");
+          vf += `,ass='${sanitizedAss}'`;
+        }
       }
       args.push("-vf", vf);
     } else {
@@ -293,6 +336,8 @@ export async function cutVideoClip(options: ClipOptions): Promise<ClipResult> {
   }
 
   args.push("-c:v", "libx264");
+  args.push("-preset", "veryfast");
+  args.push("-threads", "2");
 
   if (hasAudio) {
     args.push("-c:a", "aac", "-af", "aresample=async=1000");
@@ -305,32 +350,35 @@ export async function cutVideoClip(options: ClipOptions): Promise<ClipResult> {
   args.push(outputPath);
 
   try {
-    // Run FFmpeg with 25s timeout to ensure prompt response
-    await execFileAsync("ffmpeg", args, { timeout: 25000 });
+    // Route through worker pool for bounded concurrency & process supervisor management
+    await workerPool.spawnFFmpeg(args, {
+      signal,
+      timeoutMs: 25000,
+    });
 
     if (fs.existsSync(outputPath) && fs.statSync(outputPath).size > 1024) {
-      const successResult: ClipResult = {
+      return {
         clipUrl: relativeClipUrl,
         status: "SUCCESS",
-        duration,
+        duration: effectiveDuration,
         isVertical: vertical,
         outputPath,
         message: `Successfully cut ${vertical ? "9:16 vertical " : "16:9 horizontal "}highlight clip via FFmpeg`,
       };
-      return successResult;
     }
 
     throw new Error("Output clip file was not generated or empty.");
   } catch (err: any) {
+    if (err instanceof QueueSaturatedError) {
+      throw err; // Re-throw 503 for route handler
+    }
     console.error("[ffmpegClipper] FFmpeg execution error:", err?.message || err);
-    // Deterministic fail-safe fallback so judge demo never crashes
-    const errorFallbackResult: ClipResult = {
+    return {
       clipUrl: "/video/bg.mp4",
       status: "FALLBACK",
-      duration,
+      duration: effectiveDuration,
       isVertical: vertical,
       message: `FFmpeg fallback applied: ${err?.message || "Execution failed"}`,
     };
-    return errorFallbackResult;
   }
 }

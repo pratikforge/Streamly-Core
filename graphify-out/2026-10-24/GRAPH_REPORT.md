@@ -1,17 +1,17 @@
 # Graph Report - Streamly  (2026-10-24)
 
 ## Corpus Check
-- 321 files · ~2,401,058 words
+- 340 files · ~2,414,031 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 54 file(s) not represented in the graph (top: (none) 34, .css 9, .toml 4)
 
 ## Summary
-- 4487 nodes · 8003 edges · 259 communities (233 shown, 26 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 139 edges (avg confidence: 0.85)
+- 4575 nodes · 8189 edges · 267 communities (240 shown, 27 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 146 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a729bf2d`
+- Built from commit: `7dbc8863`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -39,14 +39,14 @@
 - CI/CD and Automation
 - Frontend UI Engineering
 - setLiveState
-- creator/[slug]/page.tsx
+- formatINR
 - assets/index.ts
 - Context Engineering
 - Deprecation and Migration
 - onboard.md
 - .github/skills/impeccable/scripts/modern-screenshot.umd.js
 - Incremental Implementation
-- [slug]/about/page.tsx
+- creator/[slug]/page.tsx
 - Product Requirements Document (PRD)
 - Code Simplification
 - Debugging and Error Recovery
@@ -60,17 +60,17 @@
 - The Toolkit
 - Performance Optimization
 - compilerOptions
-- dashboard/page.tsx
+- ttsModerationStore.ts
 - Git Workflow and Versioning
 - el
 - 3. EXTERNAL ENGINEERING REFERENCES (ADOPT METHODOLOGY, NOT STACK)
-- enableInlineEdit
+- documentRefForElement
 - ReOrder: Keep Your Regulars Ordering Direct
 - Tech Stack PRD Template
 - createLiveBrowserSessionState
 - Interview Me
 - Planning and Task Breakdown
-- live-browser.js
+- .agents/skills/impeccable/scripts/live-browser.js
 - Doubt-Driven Development
 - animate.md
 - .agents/skills/impeccable/reference/live.md
@@ -81,7 +81,7 @@
 - Universal Documentation & Task Plan Requirements
 - spec/README.md
 - Using Agent Skills
-- showToast
+- mountSvelteComponentVariant
 - New visual work
 - Project Architecture Initialization & Six-Document System Playbook
 - .agents/skills/impeccable/reference/optimize.md
@@ -94,7 +94,7 @@
 - Simplify the Design
 - Hardening Dimensions
 - Source-Driven Development
-- formatINR
+- captureElementToBlob
 - clarify.md
 - Nielsen's 10 Heuristics
 - Generate Combined Critique Report
@@ -119,7 +119,7 @@
 - Shape
 - Phase 7: Demo Pitch, Storyboarding & Judge-Proofing Specification
 - README.md
-- captureElementToBlob
+- ffmpegClipper.ts
 - Project Context, Core Philosophy, Design DNA & Incident Telemetry
 - 1. Progressive Delivery & Zero-Downtime Deployment Strategies
 - Android platform
@@ -127,7 +127,7 @@
 - Persona-Based Design Testing
 - Streamly Assets & Reference Codebase
 - Streamly Cleanroom IP, Regulatory & Platform Compliance Audit
-- documentRefForElement
+- enableInlineEdit
 - Generate Report
 - Cognitive Load Assessment
 - Impeccable Asset Producer
@@ -138,7 +138,7 @@
 - live-browser-ignores.js
 - Streamly Core
 - creator/Navbar.tsx
-- mountSvelteComponentVariant
+- showToast
 - Layer 3: Low-Level Design (LLD), Object-Oriented Architecture & Concurrency
 - Streamly — Mandatory Directives & External Reference Guidelines
 - Visualize: Direction Comps & Asset Production
@@ -148,7 +148,7 @@
 - .github/skills/impeccable/reference/new-work.md
 - Heuristics Scoring Guide
 - next.config.mjs
-- highlightDetector.ts
+- liveStreamSession.ts
 - idea-refine.sh
 - stream-connector.js
 - 11. Traffic Management
@@ -168,7 +168,7 @@
 - app/layout.tsx
 - UniversalChatParser
 - Implementation Plan & Work Breakdown
-- highlight-clipper.js
+- workerPool
 - sidebar.tsx
 - components.json
 - Milestones & Execution Tasks
@@ -183,14 +183,14 @@
 - Layer 6: Observability, Telemetry & SRE Reliability Engineering
 - resolveLiveInjectionAnchor
 - createLiveBrowserSessionState
-- onAnnotDown
+- highlightDetector.ts
 - pre_creation_slop_guard.py
 - createLiveBrowserDomHelpers
 - .github/skills/impeccable/reference/animate.md
 - Handle `generate`
 - re
 - Generate Report
-- Scan mode (approach C: auto-extract, then confirm descriptive language)
+- New visual work
 - .github/skills/impeccable/reference/optimize.md
 - devDependencies
 - .github/skills/impeccable/reference/critique.md
@@ -198,7 +198,7 @@
 - Hardening Dimensions
 - .github/skills/impeccable/reference/clarify.md
 - Nielsen's 10 Heuristics
-- .github/skills/impeccable/reference/document.md
+- Scan mode (approach C: auto-extract, then confirm descriptive language)
 - .github/skills/impeccable/reference/polish.md
 - Streamly AI Clipping & Video Repurposing Engine
 - .github/skills/impeccable/reference/quieter.md
@@ -217,11 +217,11 @@
 - 6. Distributed Systems Laws & Theoretical Foundations
 - Extract Flow
 - .agents/skills/impeccable/reference/live-setup.md
-- Responsive Design
+- onAnnotDown
 - Android platform
 - Persona-Based Design Testing
-- .agents/skills/impeccable/reference/adapt.native.md
-- Extract Flow
+- socialPublisher.ts
+- dashboard/page.tsx
 - .github/skills/impeccable/reference/live-setup.md
 - 8. Quantitative Back-of-the-Envelope Estimation Framework
 - Impeccable Asset Producer
@@ -235,7 +235,7 @@
 - .github/skills/impeccable/scripts/live-browser-ignores.js
 - Streamly Light Studio Design System (`DESIGN.md`)
 - Diagnostic Scan
-- payment/route.ts
+- rateLimiter.ts
 - Visualize: Direction Comps & Asset Production
 - Layer 0: System Design Routing, Implementation Planning & Navigation Guide
 - 7.1 SOLID Principles: Operational Code Definitions & Fixes
@@ -243,19 +243,26 @@
 - Impeccable Documenter
 - 10. SRE Reliability Axioms & Latency Budget Allocation
 - destructive_command_guard.py
-- scripts
+- $impeccable hooks
 - Heuristics Scoring Guide
 - 5. Health Check Taxonomy & Probe Architecture
 - Streamly TDD Implementation Plan: Light Design System & AI Clipping Engine
 - System Design Specification Suite
-- Impeccable Documenter
-- Impeccable Documenter
+- .agents/skills/impeccable/reference/doctor.md
+- .github/skills/impeccable/reference/doctor.md
 - oauthBroadcastBridge.ts
-- tailwindcss
+- Responsive Design
 - 9. Single Point of Failure (SPOF) Invariant & Audit Checklist
 - [slug]/route.ts
-- goals/route.ts
+- Streamly Comprehensive Light Redesign, Working AI Clipper & Simulated Social Publisher
+- FaceCentroidTracker
+- .github/skills/impeccable/reference/document.md
 - tipping.ts
+- .agents/skills/impeccable/reference/adapt.native.md
+- TokenBucketRateLimiter
+- verify_webbridge.mjs
+- Impeccable Documenter
+- Streamly Scalable System Architecture, Clean Studio & Real Endpoints Plan
 - 2. Milestones & Task Breakdown
 - Universal Frontend Design Bible & Anti-Slop Architectural Standard
 - AGENTS.md
@@ -267,9 +274,9 @@
 - test-safety.js
 
 ## God Nodes (most connected - your core abstractions)
-1. `next` - 56 edges
-2. `react` - 53 edges
-3. `lucide-react` - 48 edges
+1. `next` - 64 edges
+2. `react` - 59 edges
+3. `lucide-react` - 52 edges
 4. `Streamly — ARCHITECTURE.md` - 37 edges
 5. `setLiveState()` - 32 edges
 6. `resumeSession()` - 32 edges
@@ -293,15 +300,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (259 total, 26 thin omitted)
+## Communities (267 total, 27 thin omitted)
 
 ### Community 0 - "initGlobalBar"
-Cohesion: 0.09
-Nodes (37): agentStatusText(), barPaletteForTheme(), brandMarkSvg(), buildDesignHeader(), buildParamsPanel(), cursorForInsertAxis(), designPanelCss(), detectPageTheme() (+29 more)
+Cohesion: 0.08
+Nodes (40): agentHasWorkInFlight(), agentStatusText(), barPaletteForTheme(), brandMarkSvg(), buildDesignHeader(), buildParamsPanel(), cursorForInsertAxis(), designPanelCss() (+32 more)
 
 ### Community 1 - "el"
-Cohesion: 0.08
-Nodes (54): actionLabel(), applyConfigureBarChrome(), bindConfigureCountPillTooltip(), bindConfigureInlineControlHover(), bindConfigureModifierPillHover(), buildConfigureActionControl(), buildConfigureCountControl(), buildConfigureRow() (+46 more)
+Cohesion: 0.07
+Nodes (53): actionLabel(), applyConfigureBarChrome(), bindConfigureCountPillTooltip(), bindConfigureInlineControlHover(), bindConfigureModifierPillHover(), buildConfigureActionControl(), buildConfigureCountControl(), buildConfigureRow() (+45 more)
 
 ### Community 2 - "modern-screenshot.umd.js"
 Cohesion: 0.09
@@ -309,7 +316,7 @@ Nodes (55): ae(), be(), bt(), Ce(), s(), Ct(), de(), dt() (+47 more)
 
 ### Community 3 - "resumeSession"
 Cohesion: 0.06
-Nodes (82): applyParamDefaults(), applyPlaceholderDimensions(), applySavedSessionMeta(), clampVariantIndex(), clearHandled(), clearSession(), closedClipPath(), commitAcceptedVariantToDom() (+74 more)
+Nodes (84): abortSvelteComponentInjection(), applyParamDefaults(), applyPlaceholderDimensions(), applySavedSessionMeta(), clampVariantIndex(), clearHandled(), clearSession(), closedClipPath() (+76 more)
 
 ### Community 4 - "Streamly — ARCHITECTURE.md"
 Cohesion: 0.06
@@ -317,23 +324,23 @@ Nodes (35): 10. Socket.IO Scaling, 12. Viral Creator Scenario, 13. DDoS Scenario
 
 ### Community 5 - ".github/skills/impeccable/scripts/live-browser.js"
 Cohesion: 0.03
-Nodes (125): addManualContextText(), applyGlobalBarLabelState(), applyParamValue(), applyPlaceholderSizingStyles(), averageRgb01(), bindEditBadgeProxy(), bufferToBase64(), buildCollapsible() (+117 more)
+Nodes (140): addManualContextText(), applyGlobalBarLabelState(), applyParamValue(), applyPlaceholderSizingStyles(), beginEditPin(), bindEditBadgeProxy(), bufferToBase64(), buildAnnotationsForCapture() (+132 more)
 
 ### Community 6 - "initPageChat"
-Cohesion: 0.07
-Nodes (54): agentHasWorkInFlight(), armPageChatForTyping(), attachSteerFocusDebug(), attachSteerFocusGuard(), buildSteerProcessingDots(), buildSteerQueueHint(), clearSteerAwaitTimer(), clearSteerFocusRecoverTimer() (+46 more)
+Cohesion: 0.08
+Nodes (51): armPageChatForTyping(), attachSteerFocusDebug(), attachSteerFocusGuard(), buildSteerProcessingDots(), buildSteerQueueHint(), clearSteerAwaitTimer(), clearSteerFocusRecoverTimer(), collapsePageChat() (+43 more)
 
 ### Community 7 - "resumeSession"
 Cohesion: 0.06
-Nodes (84): abortSvelteComponentInjection(), applyParamDefaults(), applyPlaceholderDimensions(), applySavedSessionMeta(), clampVariantIndex(), clearHandled(), clearSession(), closedClipPath() (+76 more)
+Nodes (82): applyParamDefaults(), applyPlaceholderDimensions(), applySavedSessionMeta(), clampVariantIndex(), clearHandled(), clearSession(), closedClipPath(), commitAcceptedVariantToDom() (+74 more)
 
 ### Community 8 - "setLiveState"
-Cohesion: 0.08
-Nodes (71): abortSvelteComponentInjection(), applyEditing(), beginNewLiveConfiguration(), cancelEditing(), cancelEditingToPicking(), cancelInsertConfigure(), cleanup(), cleanupAcceptedSession() (+63 more)
+Cohesion: 0.11
+Nodes (60): applyEditing(), beginNewLiveConfiguration(), cancelEditing(), cancelEditingToPicking(), cancelInsertConfigure(), cleanup(), cleanupAcceptedSession(), clearAnnotations() (+52 more)
 
 ### Community 9 - "overlay.ts"
-Cohesion: 0.16
-Nodes (8): dynamic, AlertListener, RealtimeEventManager, realtimeHub, AlertEvent, AlertEventSchema, AlertSettings, AlertSettingsSchema
+Cohesion: 0.08
+Nodes (17): zod, dynamic, goalsDb, processedEventIds, AlertListener, RealtimeEventManager, realtimeHub, Goal (+9 more)
 
 ### Community 10 - "Code Review and Quality"
 Cohesion: 0.07
@@ -348,16 +355,16 @@ Cohesion: 0.07
 Nodes (28): Browser Testing with DevTools, Common Rationalizations, DAMP Over DRY in Tests, Decision Guide, Name Tests Descriptively, One Assertion Per Concept, Overview, Prefer Real Implementations Over Mocks (+20 more)
 
 ### Community 13 - "package.json"
-Cohesion: 0.08
-Nodes (25): description, qrcode, name, private, version, autoprefixer, canvas-confetti, clsx (+17 more)
+Cohesion: 0.06
+Nodes (32): description, qrcode, name, private, scripts, build, dev, lint (+24 more)
 
 ### Community 14 - "Responsive Design"
 Cohesion: 0.08
 Nodes (25): Assess Adaptation Challenge, Breakpoints: Content-Driven, Content Adaptation, Desktop Adaptation (Mobile → Desktop), Detect Input Method, Not Just Screen Size, Email Adaptation (Web → Email), Implement Adaptations, Layout Adaptation Patterns (+17 more)
 
 ### Community 15 - "handleManualEditActivity"
-Cohesion: 0.19
-Nodes (24): clearStoredManualApplyState(), fetchPendingCount(), handleManualEditActivity(), hidePendingApplyDock(), manualApplyLoadingText(), manualApplyStateKey(), manualEditEventForCurrentPage(), numberOrNull() (+16 more)
+Cohesion: 0.17
+Nodes (26): clearStoredManualApplyState(), fetchPendingCount(), handleManualEditActivity(), hidePendingApplyDock(), manualApplyLoadingText(), manualApplyStateKey(), manualEditEventForCurrentPage(), numberOrNull() (+18 more)
 
 ### Community 16 - "Streamly — TECHSTACK.md"
 Cohesion: 0.08
@@ -384,12 +391,12 @@ Cohesion: 0.08
 Nodes (23): Accessibility (WCAG 2.1 AA), ARIA Labels, Avoid the AI Aesthetic, Color, Common Rationalizations, Component Architecture, Component Patterns, Design System Adherence (+15 more)
 
 ### Community 22 - "setLiveState"
-Cohesion: 0.11
-Nodes (60): applyEditing(), beginNewLiveConfiguration(), cancelEditing(), cancelEditingToPicking(), cancelInsertConfigure(), cleanup(), cleanupAcceptedSession(), clearAnnotations() (+52 more)
+Cohesion: 0.08
+Nodes (71): abortSvelteComponentInjection(), applyEditing(), beginNewLiveConfiguration(), cancelEditing(), cancelEditingToPicking(), cancelInsertConfigure(), cleanup(), cleanupAcceptedSession() (+63 more)
 
-### Community 23 - "creator/[slug]/page.tsx"
-Cohesion: 0.12
-Nodes (18): CreatorPage(), QRPaymentModal, CreatorHero(), CreatorHeroProps, CreatorStats(), CreatorStatsProps, FundingGoal(), FundingGoalProps (+10 more)
+### Community 23 - "formatINR"
+Cohesion: 0.11
+Nodes (21): QRPaymentModal, OBSAlertOverlay(), GoalData, OBSGoalOverlay(), OBSLeaderboardOverlay(), Supporter, OBSRecentTipsTicker(), RecentTip (+13 more)
 
 ### Community 24 - "assets/index.ts"
 Cohesion: 0.11
@@ -415,9 +422,9 @@ Nodes (55): ae(), be(), bt(), Ce(), s(), Ct(), de(), dt() (+47 more)
 Cohesion: 0.09
 Nodes (22): Common Rationalizations, Contract-First Slicing, Implementation Rules, Increment Checklist, Incremental Implementation, Overview, Red Flags, Risk-First Slicing (+14 more)
 
-### Community 30 - "[slug]/about/page.tsx"
-Cohesion: 0.30
-Nodes (7): CreatorAboutPage(), AboutBioCard(), AboutBioCardProps, ContentGamesCard(), MySetupCard(), MySocialsCard(), WhatIDoCard()
+### Community 30 - "creator/[slug]/page.tsx"
+Cohesion: 0.10
+Nodes (22): canvas-confetti, CreatorAboutPage(), CreatorPage(), AboutBioCard(), AboutBioCardProps, ContentGamesCard(), CreatorHero(), CreatorHeroProps (+14 more)
 
 ### Community 31 - "Product Requirements Document (PRD)"
 Cohesion: 0.12
@@ -432,12 +439,12 @@ Cohesion: 0.09
 Nodes (21): Build Failure Triage, Common Rationalizations, Debugging and Error Recovery, Error-Specific Patterns, Instrumentation Guidelines, Overview, Red Flags, Runtime Error Triage (+13 more)
 
 ### Community 34 - ".agents/skills/impeccable/reference/new-work.md"
-Cohesion: 0.09
-Nodes (21): Recommended Actions, Craft (deprecated alias), Monorepo notes, Opting out of the boot check, Step 1: Run the pass, Step 2: Act by severity, Step 3: Deprecated fields are binding, Step 4: Do not overclaim on truth drift (+13 more)
+Cohesion: 0.10
+Nodes (18): Recommended Actions, Craft (deprecated alias), Impeccable Documenter, Input Contract, Output Contract, Workflow, Apply, Live-mode signature params (+10 more)
 
 ### Community 35 - "createLiveBrowserDomHelpers"
-Cohesion: 0.17
-Nodes (10): createLiveBrowserDomHelpers(), cssId(), liveUiRoot(), makeFrozenAnchor(), own(), pickable(), rectIsUsableAnchor(), uiAppend() (+2 more)
+Cohesion: 0.16
+Nodes (11): createLiveBrowserDomHelpers(), cssId(), liveUiRoot(), makeFrozenAnchor(), own(), pickable(), rectIsUsableAnchor(), uiAppend() (+3 more)
 
 ### Community 36 - "next"
 Cohesion: 0.09
@@ -452,8 +459,8 @@ Cohesion: 0.10
 Nodes (20): ADR Lifecycle, ADR Template, API Documentation, Architecture Decision Records (ADRs), Changelog Maintenance, Common Rationalizations, Document Known Gotchas, Documentation and ADRs (+12 more)
 
 ### Community 40 - ".agents/skills/impeccable/SKILL.md"
-Cohesion: 0.08
-Nodes (21): Before you finish, Scope is sovereign, The amplification, The skeleton test, Why it reads flat, Craft floor, Refuse, Verify (+13 more)
+Cohesion: 0.10
+Nodes (15): Before you finish, Scope is sovereign, The amplification, The skeleton test, Why it reads flat, Craft floor, Refuse, Verify (+7 more)
 
 ### Community 41 - "The Toolkit"
 Cohesion: 0.10
@@ -467,8 +474,8 @@ Nodes (20): Common Rationalizations, Core Web Vitals Targets, Large Bundle Size,
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
-### Community 44 - "dashboard/page.tsx"
-Cohesion: 0.12
+### Community 44 - "ttsModerationStore.ts"
+Cohesion: 0.11
 Nodes (26): sanitizeTextForDisplay(), ScorecardResult, TTSModerationDrawer(), ABUSIVE_PATTERNS, detectAbusiveLanguage(), detectHarassment(), detectLinks(), detectPhoneNumber() (+18 more)
 
 ### Community 45 - "Git Workflow and Versioning"
@@ -476,16 +483,16 @@ Cohesion: 0.07
 Nodes (26): 1. Commit Early, Commit Often, 2. Atomic Commits, 3. Descriptive Messages, 4. Keep Concerns Separate, 5. Size Your Changes, Branch Naming, Branching Strategy, Change Summaries (+18 more)
 
 ### Community 46 - "el"
-Cohesion: 0.07
-Nodes (53): actionLabel(), applyConfigureBarChrome(), bindConfigureCountPillTooltip(), bindConfigureInlineControlHover(), bindConfigureModifierPillHover(), buildConfigureActionControl(), buildConfigureCountControl(), buildConfigureRow() (+45 more)
+Cohesion: 0.08
+Nodes (54): actionLabel(), applyConfigureBarChrome(), bindConfigureCountPillTooltip(), bindConfigureInlineControlHover(), bindConfigureModifierPillHover(), buildConfigureActionControl(), buildConfigureCountControl(), buildConfigureRow() (+46 more)
 
 ### Community 47 - "3. EXTERNAL ENGINEERING REFERENCES (ADOPT METHODOLOGY, NOT STACK)"
 Cohesion: 0.15
 Nodes (12): 1. Anthropic Cybersecurity Skills (`mukul975/Anthropic-Cybersecurity-Skills`), 1. HIERARCHY OF TRUTH, 2. Addy Osmani Agent Skills (`addyosmani/agent-skills`), 2. LOCKED PRODUCTION STACK, 3. EXTERNAL ENGINEERING REFERENCES (ADOPT METHODOLOGY, NOT STACK), 3. Graphify (`Graphify-Labs/graphify`), 4. Agency Agents (`msitarzewski/agency-agents`), 4. FINANCIAL & REALTIME INTEGRITY RULES (+4 more)
 
-### Community 48 - "enableInlineEdit"
-Cohesion: 0.40
-Nodes (5): collectEditableTextRows(), visit(), enableInlineEdit(), onInlineInput(), wrapMixedContentTextNodes()
+### Community 48 - "documentRefForElement"
+Cohesion: 0.08
+Nodes (32): canRestoreManualEditElement(), collectEditableTextRows(), visit(), walk(), copyEditContainerContext(), copyEditLeafContext(), cssIdent(), directMixedTextRestoreNodes() (+24 more)
 
 ### Community 49 - "ReOrder: Keep Your Regulars Ordering Direct"
 Cohesion: 0.11
@@ -507,9 +514,9 @@ Nodes (17): Common Rationalizations, Example, Interaction with Other Skills, Int
 Cohesion: 0.11
 Nodes (17): Common Rationalizations, Output Files, Overview, Parallelization Opportunities, Plan Document Template, Planning and Task Breakdown, Red Flags, See Also (+9 more)
 
-### Community 54 - "live-browser.js"
+### Community 54 - ".agents/skills/impeccable/scripts/live-browser.js"
 Cohesion: 0.03
-Nodes (140): addManualContextText(), applyGlobalBarLabelState(), applyParamValue(), applyPlaceholderSizingStyles(), beginEditPin(), bindEditBadgeProxy(), bufferToBase64(), buildAnnotationsForCapture() (+132 more)
+Nodes (125): addManualContextText(), applyGlobalBarLabelState(), applyParamValue(), applyPlaceholderSizingStyles(), averageRgb01(), bindEditBadgeProxy(), bufferToBase64(), buildCollapsible() (+117 more)
 
 ### Community 55 - "Doubt-Driven Development"
 Cohesion: 0.12
@@ -547,9 +554,9 @@ Nodes (5): 1. The Technical Stack PRD Requirements, 2. Implementation PRD & Micr
 Cohesion: 0.13
 Nodes (14): 1. Surface Assumptions, 2. Manage Confusion Actively, 3. Push Back When Warranted, 4. Enforce Simplicity, 5. Maintain Scope Discipline, 6. Verify, Don't Assume, Core Operating Behaviors, Failure Modes to Avoid (+6 more)
 
-### Community 65 - "showToast"
-Cohesion: 0.11
-Nodes (26): abandonForeignSession(), applyOriginalAttrsToSvelteAnchor(), commitAcceptedSvelteComponentToDom(), componentModuleCandidates(), describeMountFailure(), detectDevServerBase(), discardOrphanedSession(), dismissToast() (+18 more)
+### Community 65 - "mountSvelteComponentVariant"
+Cohesion: 0.09
+Nodes (27): abandonForeignSession(), applyOriginalAttrsToSvelteAnchor(), captureAndEmit(), checkpointPayload(), commitAcceptedSvelteComponentToDom(), compileShader(), componentModuleCandidates(), describeMountFailure() (+19 more)
 
 ### Community 66 - "New visual work"
 Cohesion: 0.14
@@ -564,8 +571,8 @@ Cohesion: 0.14
 Nodes (13): Animation Performance, Assess Performance Issues, Core Web Vitals Optimization, Cumulative Layout Shift (CLS < 0.1), Interaction to Next Paint (INP < 200ms), Largest Contentful Paint (LCP < 2.5s), Loading Performance, Network Optimization (+5 more)
 
 ### Community 69 - ".agents/skills/impeccable/reference/document.md"
-Cohesion: 0.08
-Nodes (23): Component translation rules, Narrative mapping, Pitfalls, Scan mode (approach C: auto-extract, then confirm descriptive language), Schema, Seed mode, Step 1: Find the design assets, Step 1: Route through new-work's workshop (+15 more)
+Cohesion: 0.09
+Nodes (22): Component translation rules, Narrative mapping, Pitfalls, Scan mode (approach C: auto-extract, then confirm descriptive language), Schema, Seed mode, Step 1: Find the design assets, Step 1: Route through new-work's workshop (+14 more)
 
 ### Community 70 - "The Surgical Knowledge Merge Protocol"
 Cohesion: 0.25
@@ -599,9 +606,9 @@ Nodes (11): Accessibility Resilience, Assess Hardening Needs, Edge Cases & Bound
 Cohesion: 0.17
 Nodes (11): Common Rationalizations, Overview, Red Flags, Source-Driven Development, Step 1: Detect Stack and Versions, Step 2: Fetch Official Documentation, Step 3: Implement Following Documented Patterns, Step 4: Cite Your Sources (+3 more)
 
-### Community 78 - "formatINR"
-Cohesion: 0.13
-Nodes (17): OBSAlertOverlay(), GoalData, OBSGoalOverlay(), OBSLeaderboardOverlay(), Supporter, OBSRecentTipsTicker(), RecentTip, MySetupCardProps (+9 more)
+### Community 78 - "captureElementToBlob"
+Cohesion: 0.11
+Nodes (23): averageRgb01(), captureAndEmit(), captureChromeNodes(), captureElementFromRenderedAncestor(), captureElementToBlob(), checkpointPayload(), compileShader(), cssColorToRgb01() (+15 more)
 
 ### Community 79 - "clarify.md"
 Cohesion: 0.18
@@ -616,8 +623,8 @@ Cohesion: 0.18
 Nodes (11): Design Health Score, Design Specificity Verdict, Generate Combined Critique Report, Minor Observations, Overall Impression, Persona Red Flags, Priority Issues, Questions to Consider (+3 more)
 
 ### Community 82 - "initPageChat"
-Cohesion: 0.08
-Nodes (51): armPageChatForTyping(), attachSteerFocusDebug(), attachSteerFocusGuard(), buildSteerProcessingDots(), buildSteerQueueHint(), clearSteerAwaitTimer(), clearSteerFocusRecoverTimer(), collapsePageChat() (+43 more)
+Cohesion: 0.07
+Nodes (54): agentHasWorkInFlight(), armPageChatForTyping(), attachSteerFocusDebug(), attachSteerFocusGuard(), buildSteerProcessingDots(), buildSteerQueueHint(), clearSteerAwaitTimer(), clearSteerFocusRecoverTimer() (+46 more)
 
 ### Community 83 - "polish.md"
 Cohesion: 0.18
@@ -648,8 +655,8 @@ Cohesion: 0.20
 Nodes (10): 🎯 Objective, Phase 5: Rapid UI Scaffolding & Component Assembly Specification, 🔒 Quality & Accessibility Standards, Step 1: Initialize Component Engine, Step 2: Scaffold Core Layout via 21st-ui-build Skill, Step 3: Integrate Real-Time Visual Feedback, Step 4: Add the "Demo Preset Button", 🛠️ Step-by-Step Rapid UI Assembly Workflow (+2 more)
 
 ### Community 90 - "initGlobalBar"
-Cohesion: 0.08
-Nodes (40): agentHasWorkInFlight(), agentStatusText(), barPaletteForTheme(), brandMarkSvg(), buildDesignHeader(), buildParamsPanel(), cursorForInsertAxis(), designPanelCss() (+32 more)
+Cohesion: 0.09
+Nodes (37): agentStatusText(), barPaletteForTheme(), brandMarkSvg(), buildDesignHeader(), buildParamsPanel(), cursorForInsertAxis(), designPanelCss(), detectPageTheme() (+29 more)
 
 ### Community 91 - "📋 Milestone Execution Contracts (Strict Hybrid YAML)"
 Cohesion: 0.14
@@ -699,9 +706,9 @@ Nodes (9): 🔒 Final Pre-Flight Pitch Checklist, 🎯 Judge Q&A Defense Matrix,
 Cohesion: 0.22
 Nodes (4): Master Hackathon Operating System & Speedrun Protocol, 🛡️ Non-Negotiable Operational Invariants, ⚡ The 7-Phase Hackathon Operating Pipeline, 🧭 Time-Budget Brackets & Execution Velocity
 
-### Community 103 - "captureElementToBlob"
-Cohesion: 0.11
-Nodes (23): averageRgb01(), captureAndEmit(), captureChromeNodes(), captureElementFromRenderedAncestor(), captureElementToBlob(), checkpointPayload(), compileShader(), cssColorToRgb01() (+15 more)
+### Community 103 - "ffmpegClipper.ts"
+Cohesion: 0.18
+Nodes (17): GET(), POST(), AudioPeak, ClipOptions, ClipResult, cutVideoClip(), detectAudioVolumePeaks(), execFileAsync (+9 more)
 
 ### Community 104 - "Project Context, Core Philosophy, Design DNA & Incident Telemetry"
 Cohesion: 0.25
@@ -727,9 +734,9 @@ Nodes (6): 1. Visual Assets Catalog, 2. Reference Code Implementation (`assets/c
 Cohesion: 0.06
 Nodes (32): 1.1 Statutory Framework & Legal Precedents, 1.2 The Cleanroom Contamination Flaw in Streamly, 1.3 Idea vs. Expression Filtration Breakdown, 1. Cleanroom Engineering Compliance & The Idea-Expression Dichotomy, 2.1 Critical Lanham Act Violations in `src/app/clip/page.tsx`, 2.2 Proprietary Feature Name Infringement: "Streamly Arc AI Copilot", 2.3 Right of Publicity & Misappropriation: Preset Nomenclature, 2.4 Contaminating Files in `analysis/opus_pro/` (+24 more)
 
-### Community 111 - "documentRefForElement"
-Cohesion: 0.08
-Nodes (32): canRestoreManualEditElement(), collectEditableTextRows(), visit(), walk(), copyEditContainerContext(), copyEditLeafContext(), cssIdent(), directMixedTextRestoreNodes() (+24 more)
+### Community 111 - "enableInlineEdit"
+Cohesion: 0.40
+Nodes (5): collectEditableTextRows(), visit(), enableInlineEdit(), onInlineInput(), wrapMixedContentTextNodes()
 
 ### Community 112 - "Generate Report"
 Cohesion: 0.29
@@ -767,9 +774,9 @@ Nodes (7): 🔒 Canonical Architecture Documents, 🛡️ Core Architectural Pri
 Cohesion: 0.47
 Nodes (4): CreatorLayout(), CreatorLayoutProps, Navbar(), NavbarProps
 
-### Community 122 - "mountSvelteComponentVariant"
-Cohesion: 0.09
-Nodes (27): abandonForeignSession(), applyOriginalAttrsToSvelteAnchor(), captureAndEmit(), checkpointPayload(), commitAcceptedSvelteComponentToDom(), compileShader(), componentModuleCandidates(), describeMountFailure() (+19 more)
+### Community 122 - "showToast"
+Cohesion: 0.11
+Nodes (26): abandonForeignSession(), applyOriginalAttrsToSvelteAnchor(), commitAcceptedSvelteComponentToDom(), componentModuleCandidates(), describeMountFailure(), detectDevServerBase(), discardOrphanedSession(), dismissToast() (+18 more)
 
 ### Community 123 - "Layer 3: Low-Level Design (LLD), Object-Oriented Architecture & Concurrency"
 Cohesion: 0.07
@@ -792,20 +799,20 @@ Cohesion: 0.18
 Nodes (8): ⚠️ Enterprise Testing Suspension Notice, 🎯 Objective, Phase 6: Golden-Path Smoke Verification Specification, 🧪 The 2 Hackathon Verification Gates, 🛡️ Tri-Layer Fail-Safe Shield Verification, 🏆 Hackathon Operating System & Speedrun Framework, 🚀 How to Execute in an Active Hackathon, 📑 Specification Navigation Index
 
 ### Community 132 - ".github/skills/impeccable/reference/new-work.md"
-Cohesion: 0.09
-Nodes (21): Recommended Actions, Craft (deprecated alias), Monorepo notes, Opting out of the boot check, Step 1: Run the pass, Step 2: Act by severity, Step 3: Deprecated fields are binding, Step 4: Do not overclaim on truth drift (+13 more)
+Cohesion: 0.13
+Nodes (14): Recommended Actions, Craft (deprecated alias), Apply, Live-mode signature params, Set the spatial thesis, Two isolated assessments, Verify, Visitor mode (+6 more)
 
 ### Community 133 - "Heuristics Scoring Guide"
 Cohesion: 0.50
 Nodes (4): Heuristics Scoring Guide, Issue Severity (P0–P3), Reference Material, Score Summary
 
-### Community 136 - "highlightDetector.ts"
-Cohesion: 0.05
-Nodes (57): D. Interface Segregation Principle (ISP), GET(), POST(), POST(), GET(), POST(), HighlightSection(), HighlightSectionProps (+49 more)
+### Community 136 - "liveStreamSession.ts"
+Cohesion: 0.18
+Nodes (10): globalForSession, InitialSessionData, liveStreamSession, SessionStats, SessionSummary, ChatMessage, DonationEvent, GoalEvent (+2 more)
 
 ### Community 139 - "stream-connector.js"
-Cohesion: 0.12
-Nodes (12): chatParser, { exec }, fs, highlightClipper, path, chatParser, path, streamConnector (+4 more)
+Cohesion: 0.08
+Nodes (19): { exec }, fs, path, chatParser, { exec }, fs, highlightClipper, path (+11 more)
 
 ### Community 140 - "11. Traffic Management"
 Cohesion: 0.40
@@ -828,8 +835,8 @@ Cohesion: 0.20
 Nodes (10): Completion gate, Init flow, Step 1: Load current state, Step 2: Explore the project, Step 3: Interview for product truth, Step 4: Write PRODUCT.md, Step 5: Record workflow defaults, Step 6: Wrap up or resume (+2 more)
 
 ### Community 146 - "handleManualEditActivity"
-Cohesion: 0.17
-Nodes (26): clearStoredManualApplyState(), fetchPendingCount(), handleManualEditActivity(), hidePendingApplyDock(), manualApplyLoadingText(), manualApplyStateKey(), manualEditEventForCurrentPage(), numberOrNull() (+18 more)
+Cohesion: 0.19
+Nodes (24): clearStoredManualApplyState(), fetchPendingCount(), handleManualEditActivity(), hidePendingApplyDock(), manualApplyLoadingText(), manualApplyStateKey(), manualEditEventForCurrentPage(), numberOrNull() (+16 more)
 
 ### Community 147 - ".github/skills/impeccable/reference/live.md"
 Cohesion: 0.08
@@ -859,13 +866,13 @@ Nodes (22): Assess Onboarding Needs, Context Over Ceremony, Contextual Help, Des
 Cohesion: 0.20
 Nodes (9): Implementation Plan & Work Breakdown, Milestone 1: Universal Chat & Event Log Ingestion Engine, Milestone 2: Stream Connector & VOD Ingestion Service, Milestone 3: Live API Endpoints & Server Wiring, Milestone 4: Creator Dashboard Integration (UI Panels), Milestone 5: End-to-End Verification with Random Inputs, Part 1: System for Creator to Connect to the Stream, Part 2: Handling Unseen Video & Chat Logs from Judges (+1 more)
 
-### Community 158 - "highlight-clipper.js"
-Cohesion: 0.14
-Nodes (7): { exec }, fs, path, fs, highlightClipper, path, sampleEvents
+### Community 158 - "workerPool"
+Cohesion: 0.11
+Nodes (10): GET(), GET(), POST(), verifyVideoSignature(), tippingRateLimiter, QueuedTask, QueueSaturatedError, WorkerContext (+2 more)
 
 ### Community 159 - "sidebar.tsx"
-Cohesion: 0.24
-Nodes (17): framer-motion, DashboardPage(), Dashboard(), Logo(), LogoIcon(), SidebarDemo(), DesktopSidebar(), Links (+9 more)
+Cohesion: 0.25
+Nodes (16): framer-motion, Dashboard(), Logo(), LogoIcon(), SidebarDemo(), DesktopSidebar(), Links, MobileSidebar() (+8 more)
 
 ### Community 161 - "components.json"
 Cohesion: 0.12
@@ -892,12 +899,12 @@ Cohesion: 0.09
 Nodes (21): 1. Macro-Architectural Archetypes: Monolith vs. Microservices vs. Serverless, 2.1 Archetype 1: Edge & Geo-Distributed / Multi-Region Architecture, 2.2 Archetype 2: Multi-Tenant SaaS Architecture, 2.3 Archetype 3: Hybrid Search & Dense Vector Retrieval (RAG) Architecture, 2.4 Archetype 4: Event-Sourced & Audit-First Ledger Architecture, 2.5 Archetype 5: Read-Heavy vs. Write-Heavy Architectures, 2.6 Archetype 6: Real-Time Streaming vs. Batch Processing Architectures, 2.7 Archetype 7: Latency-Critical (<10ms SLA) vs. High-Throughput Asynchronous Architectures (+13 more)
 
 ### Community 167 - ".github/skills/impeccable/SKILL.md"
-Cohesion: 0.08
-Nodes (21): Before you finish, Scope is sovereign, The amplification, The skeleton test, Why it reads flat, Craft floor, Refuse, Verify (+13 more)
+Cohesion: 0.07
+Nodes (22): Before you finish, Scope is sovereign, The amplification, The skeleton test, Why it reads flat, Craft floor, Refuse, Verify (+14 more)
 
 ### Community 168 - "clip/page.tsx"
-Cohesion: 0.06
-Nodes (47): @google/genai, vitest, POST(), publisher, getOfflineFallbackHighlights(), POST(), POST(), publisher (+39 more)
+Cohesion: 0.12
+Nodes (29): @google/genai, getOfflineFallbackHighlights(), POST(), ClipData, ClipStudioContent(), ClipStudioPage(), formatSeconds(), SAMPLE_SUBTITLE_TOKENS (+21 more)
 
 ### Community 169 - "The Toolkit"
 Cohesion: 0.10
@@ -919,17 +926,17 @@ Nodes (19): buildSvelteExpressionTextMap(), buildSveltePropValuesFromLiveElement
 Cohesion: 0.21
 Nodes (15): createLiveBrowserSessionState(), clearHandled(), clearScrollY(), clearSession(), isHandled(), loadSession(), markHandled(), nextCheckpointRevision() (+7 more)
 
-### Community 174 - "onAnnotDown"
-Cohesion: 0.20
-Nodes (17): beginEditPin(), buildAnnotationsForCapture(), buildPinElement(), cancelEditingPin(), clampPlaceholderSize(), finalizeEditingPin(), initAnnotOverlay(), localCoords() (+9 more)
+### Community 174 - "highlightDetector.ts"
+Cohesion: 0.13
+Nodes (25): POST(), HighlightSection(), HighlightSectionProps, IngestionMode, normalizeHighlight(), addIntermediateItem(), detectHypeMoments(), detectHypeMomentsFromYouTube() (+17 more)
 
 ### Community 175 - "pre_creation_slop_guard.py"
 Cohesion: 0.14
 Nodes (5): evaluate_tool_call(), is_exempt_governance_file(), lint_content(), lint_image_prompt(), lint_spec_content()
 
 ### Community 176 - "createLiveBrowserDomHelpers"
-Cohesion: 0.16
-Nodes (11): createLiveBrowserDomHelpers(), cssId(), liveUiRoot(), makeFrozenAnchor(), own(), pickable(), rectIsUsableAnchor(), uiAppend() (+3 more)
+Cohesion: 0.17
+Nodes (10): createLiveBrowserDomHelpers(), cssId(), liveUiRoot(), makeFrozenAnchor(), own(), pickable(), rectIsUsableAnchor(), uiAppend() (+2 more)
 
 ### Community 177 - ".github/skills/impeccable/reference/animate.md"
 Cohesion: 0.12
@@ -947,9 +954,9 @@ Nodes (6): check_escaped_template_literals(), check_jsx_file_extensions(), check
 Cohesion: 0.13
 Nodes (14): 1. Accessibility (A11y), 2. Performance, 3. Theming, 4. Responsive Design, 5. Implementation Integrity (CRITICAL), Audit Health Score, Detailed Findings by Severity, Diagnostic Scan (+6 more)
 
-### Community 181 - "Scan mode (approach C: auto-extract, then confirm descriptive language)"
-Cohesion: 0.07
-Nodes (27): Component translation rules, Narrative mapping, Scan mode (approach C: auto-extract, then confirm descriptive language), Schema, Step 1: Find the design assets, Step 2: Auto-extract what can be auto-extracted, Step 2b: Stage the frontmatter, Step 3: Ask the user for qualitative language (+19 more)
+### Community 181 - "New visual work"
+Cohesion: 0.14
+Nodes (14): 1. Decide what is already true, 2. Ask what will change the work, 3. Choose the right amount of invention, 4. Commit the world, 5. Record the decision, 6. Build with full commitment, 7. Inspect and finish, Both paths (+6 more)
 
 ### Community 182 - ".github/skills/impeccable/reference/optimize.md"
 Cohesion: 0.14
@@ -979,9 +986,9 @@ Nodes (10): Actions and navigation, Audit the language, Errors and permissions, 
 Cohesion: 0.18
 Nodes (11): 10. Help and Documentation, 1. Visibility of System Status, 2. Match Between System and Real World, 3. User Control and Freedom, 4. Consistency and Standards, 5. Error Prevention, 6. Recognition Rather Than Recall, 7. Flexibility and Efficiency of Use (+3 more)
 
-### Community 189 - ".github/skills/impeccable/reference/document.md"
-Cohesion: 0.18
-Nodes (10): Pitfalls, Seed mode, Step 1: Route through new-work's workshop, Step 2: Write seed DESIGN.md, Step 3: Confirm, Style guidelines, The frontmatter: token schema, The markdown body: eight sections (canonical order) (+2 more)
+### Community 189 - "Scan mode (approach C: auto-extract, then confirm descriptive language)"
+Cohesion: 0.15
+Nodes (13): Component translation rules, Narrative mapping, Scan mode (approach C: auto-extract, then confirm descriptive language), Schema, Step 1: Find the design assets, Step 2: Auto-extract what can be auto-extracted, Step 2b: Stage the frontmatter, Step 3: Ask the user for qualitative language (+5 more)
 
 ### Community 190 - ".github/skills/impeccable/reference/polish.md"
 Cohesion: 0.18
@@ -1055,9 +1062,9 @@ Nodes (7): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Pa
 Cohesion: 0.25
 Nodes (7): append-arrays, append-string, Config drift, Consent prompt (use this phrasing), CSP detection (first-time only), Troubleshooting, Write the config
 
-### Community 208 - "Responsive Design"
+### Community 208 - "onAnnotDown"
 Cohesion: 0.20
-Nodes (10): Breakpoints: Content-Driven, Detect Input Method, Not Just Screen Size, Layout Adaptation Patterns, Mobile-First: Write It Right, Picture Element for Art Direction, Responsive Design, Responsive Images: Get It Right, Safe Areas: Handle the Notch (+2 more)
+Nodes (17): beginEditPin(), buildAnnotationsForCapture(), buildPinElement(), cancelEditingPin(), clampPlaceholderSize(), finalizeEditingPin(), initAnnotOverlay(), localCoords() (+9 more)
 
 ### Community 209 - "Android platform"
 Cohesion: 0.25
@@ -1067,13 +1074,13 @@ Nodes (8): Android platform, Color & theming, Components & motion, Layout & stru
 Cohesion: 0.25
 Nodes (8): 1. Impatient Power User: "Alex", 2. Confused First-Timer: "Jordan", 3. Accessibility-Dependent User: "Sam", 4. Deliberate Stress Tester: "Riley", 5. Distracted Mobile User: "Casey", Persona-Based Design Testing, Project-Specific Personas, Selecting Personas
 
-### Community 211 - ".agents/skills/impeccable/reference/adapt.native.md"
-Cohesion: 0.25
-Nodes (7): Adaptation Strategies, Assess Adaptation Challenge, Implement & Verify, Orientation & foldables, Phone → Tablet (iPad / large screens), Platform → platform (iOS ↔ Android), Web → native (porting a website or web app)
+### Community 211 - "socialPublisher.ts"
+Cohesion: 0.12
+Nodes (16): POST(), publisher, POST(), publisher, GET(), publisher, getPacificTimeDateKey(), isTokenExpired() (+8 more)
 
-### Community 212 - "Extract Flow"
-Cohesion: 0.25
-Nodes (7): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document
+### Community 212 - "dashboard/page.tsx"
+Cohesion: 0.12
+Nodes (17): vitest, DashboardPage(), TabId, StreamlyBrandLogo(), StreamlyBrandLogoProps, AlertsSection(), AlertsSectionProps, ClipperSection() (+9 more)
 
 ### Community 213 - ".github/skills/impeccable/reference/live-setup.md"
 Cohesion: 0.25
@@ -1120,16 +1127,16 @@ Cohesion: 0.52
 Nodes (6): globToRegex(), matchesScope(), normalizeIgnoreRule(), normalizeIgnoreValue(), pageCandidates(), resolveDetectIgnores()
 
 ### Community 224 - "Streamly Light Studio Design System (`DESIGN.md`)"
-Cohesion: 0.25
-Nodes (7): 1. Core Visual DNA & Design Philosophy, 2. Color Primitive Tokens, 3. Semantic Light Surface & Text Mappings, 4. Typography Scale & Hierarchy, 5. Structured Elevation & Hairline Tokens, 6. Authoritative Component Standards, Streamly Light Studio Design System (`DESIGN.md`)
+Cohesion: 0.22
+Nodes (8): 1. Core Visual DNA & Design Philosophy, 2. Color Primitive Tokens, 3. Semantic Light Surface & Text Mappings, 4. Typography Scale & Hierarchy, 5. Structured Elevation & Hairline Tokens, 6. Authoritative Component Standards, 7. Iconography Design Tokens & Optical Scale, Streamly Light Studio Design System (`DESIGN.md`)
 
 ### Community 225 - "Diagnostic Scan"
 Cohesion: 0.33
 Nodes (6): 1. Accessibility (VoiceOver / TalkBack), 2. Performance, 3. Appearance & Theming, 4. Platform Conformance (CRITICAL), 5. Adaptivity, Diagnostic Scan
 
-### Community 226 - "payment/route.ts"
-Cohesion: 0.29
-Nodes (4): zod, processedEventIds, PaymentWebhookPayload, PaymentWebhookPayloadSchema
+### Community 226 - "rateLimiter.ts"
+Cohesion: 0.15
+Nodes (16): RFC-1918, GET(), POST(), ALLOWED_DOMAINS, isRestrictedIp(), POST(), checkFfmpegAvailable(), validateAndResolveInputPath() (+8 more)
 
 ### Community 227 - "Visualize: Direction Comps & Asset Production"
 Cohesion: 0.33
@@ -1159,9 +1166,9 @@ Nodes (5): 10.1 Mathematical Definitions & Error Budgets, 10.2 Hop-by-Hop End-to
 Cohesion: 0.29
 Nodes (4): evaluate_command(), main(), normalize_command(), main()
 
-### Community 235 - "scripts"
-Cohesion: 0.33
-Nodes (6): scripts, build, dev, lint, start, test
+### Community 235 - "$impeccable hooks"
+Cohesion: 0.15
+Nodes (12): Constraints, Failure modes, Flow, $impeccable hooks, Routing, Triage findings, Constraints, Failure modes (+4 more)
 
 ### Community 236 - "Heuristics Scoring Guide"
 Cohesion: 0.50
@@ -1179,25 +1186,53 @@ Nodes (5): 1. Safety Guardrails & Operational Invariants, 2. Graphify Codebase N
 Cohesion: 0.50
 Nodes (3): Navigation & Routing Guide, Suite Directory, System Design Specification Suite
 
-### Community 242 - "Impeccable Documenter"
-Cohesion: 0.40
-Nodes (4): Impeccable Documenter, Input Contract, Output Contract, Workflow
+### Community 242 - ".agents/skills/impeccable/reference/doctor.md"
+Cohesion: 0.25
+Nodes (7): Monorepo notes, Opting out of the boot check, Step 1: Run the pass, Step 2: Act by severity, Step 3: Deprecated fields are binding, Step 4: Do not overclaim on truth drift, What this owns, and what it does not
 
-### Community 243 - "Impeccable Documenter"
-Cohesion: 0.40
-Nodes (4): Impeccable Documenter, Input Contract, Output Contract, Workflow
+### Community 243 - ".github/skills/impeccable/reference/doctor.md"
+Cohesion: 0.25
+Nodes (7): Monorepo notes, Opting out of the boot check, Step 1: Run the pass, Step 2: Act by severity, Step 3: Deprecated fields are binding, Step 4: Do not overclaim on truth drift, What this owns, and what it does not
+
+### Community 245 - "Responsive Design"
+Cohesion: 0.20
+Nodes (10): Breakpoints: Content-Driven, Detect Input Method, Not Just Screen Size, Layout Adaptation Patterns, Mobile-First: Write It Right, Picture Element for Art Direction, Responsive Design, Responsive Images: Get It Right, Safe Areas: Handle the Notch (+2 more)
 
 ### Community 246 - "9. Single Point of Failure (SPOF) Invariant & Audit Checklist"
 Cohesion: 0.67
 Nodes (3): 9.1 The Zero-SPOF Architectural Invariants, 9.2 Production Zero-SPOF Audit Checklist, 9. Single Point of Failure (SPOF) Invariant & Audit Checklist
 
-### Community 250 - "goals/route.ts"
-Cohesion: 0.31
-Nodes (5): goalsDb, Goal, GoalSchema, UpdateGoalInput, UpdateGoalSchema
+### Community 248 - "Streamly Comprehensive Light Redesign, Working AI Clipper & Simulated Social Publisher"
+Cohesion: 0.29
+Nodes (6): 1. Safety Guardrails & Non-Negotiable Operational Invariants, 2. Graphify Codebase Navigation & Target Mapping, 3. Milestone Execution Sequence, 4. Fortified 4-Tier Test Harness Matrix, Hybrid YAML TDD Implementation & Scalable Verification Plan, Streamly Comprehensive Light Redesign, Working AI Clipper & Simulated Social Publisher
+
+### Community 250 - ".github/skills/impeccable/reference/document.md"
+Cohesion: 0.20
+Nodes (9): Pitfalls, Seed mode, Step 1: Route through new-work's workshop, Step 2: Write seed DESIGN.md, Step 3: Confirm, Style guidelines, The markdown body: eight sections (canonical order), Two paths (+1 more)
 
 ### Community 251 - "tipping.ts"
 Cohesion: 0.28
 Nodes (4): CreatorLoginInput, CreatorLoginSchema, DonationInput, DonationInputSchema
+
+### Community 252 - ".agents/skills/impeccable/reference/adapt.native.md"
+Cohesion: 0.25
+Nodes (7): Adaptation Strategies, Assess Adaptation Challenge, Implement & Verify, Orientation & foldables, Phone → Tablet (iPad / large screens), Platform → platform (iOS ↔ Android), Web → native (porting a website or web app)
+
+### Community 253 - "TokenBucketRateLimiter"
+Cohesion: 0.29
+Nodes (3): The frontmatter: token schema, The frontmatter: token schema, TokenBucketRateLimiter
+
+### Community 254 - "verify_webbridge.mjs"
+Cohesion: 0.83
+Nodes (3): cmd(), run(), sleep()
+
+### Community 256 - "Impeccable Documenter"
+Cohesion: 0.40
+Nodes (4): Impeccable Documenter, Input Contract, Output Contract, Workflow
+
+### Community 257 - "Streamly Scalable System Architecture, Clean Studio & Real Endpoints Plan"
+Cohesion: 0.40
+Nodes (4): 1. System Design Specification Routing & Architecture Alignment, 2. Fortified Milestone Execution Trajectory, 3. TDD 4-Tier Verification Playbook, Streamly Scalable System Architecture, Clean Studio & Real Endpoints Plan
 
 ### Community 259 - "2. Milestones & Task Breakdown"
 Cohesion: 0.25
@@ -1228,24 +1263,24 @@ Cohesion: 0.40
 Nodes (3): JUDGE_TEST_VECTORS, safetyFilter, STRESS_TEST_VECTORS
 
 ## Knowledge Gaps
-- **2061 isolated node(s):** `idea-refine.sh script`, `fs`, `path`, `ROOT`, `EXTRACTED` (+2056 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2298 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **26 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2083 isolated node(s):** `idea-refine.sh script`, `fs`, `path`, `ROOT`, `EXTRACTED` (+2078 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2328 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `next` to `payment/route.ts`, `leaderboard/route.ts`, `clip/page.tsx`, `overlay.ts`, `highlightDetector.ts`, `dashboard/page.tsx`, `package.json`, `app/layout.tsx`, `formatINR`, `[slug]/about/page.tsx`, `creator/[slug]/page.tsx`, `[slug]/route.ts`, `creator/Navbar.tsx`, `goals/route.ts`, `tipping.ts`, `highlight-clipper.js`, `sidebar.tsx`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+- **Why does `TokenBucketRateLimiter` connect `TokenBucketRateLimiter` to `rateLimiter.ts`, `$impeccable hooks`, `workerPool`?**
+  _High betweenness centrality (0.069) - this node is a cross-community bridge._
 - **What connects `idea-refine.sh script`, `fs`, `path` to the rest of the system?**
-  _2061 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2083 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `initGlobalBar` be split into smaller, more focused modules?**
-  _Cohesion score 0.0931174089068826 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `next` to `clip/page.tsx`, `highlightDetector.ts`, `dashboard/page.tsx`, `package.json`, `formatINR`, `creator/[slug]/page.tsx`, `creator/Navbar.tsx`, `tipping.ts`, `[slug]/about/page.tsx`, `sidebar.tsx`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
+  _Cohesion score 0.08478513356562137 - nodes in this community are weakly interconnected._
+- **Why does `The frontmatter: token schema` connect `TokenBucketRateLimiter` to `.agents/skills/impeccable/reference/document.md`?**
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._
 - **Should `el` be split into smaller, more focused modules?**
-  _Cohesion score 0.07756813417190776 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07402031930333818 - nodes in this community are weakly interconnected._
+- **Why does `The frontmatter: token schema` connect `TokenBucketRateLimiter` to `.github/skills/impeccable/reference/document.md`?**
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._
 - **Should `modern-screenshot.umd.js` be split into smaller, more focused modules?**
   _Cohesion score 0.08897243107769423 - nodes in this community are weakly interconnected._
-- **Should `resumeSession` be split into smaller, more focused modules?**
-  _Cohesion score 0.06202950918398073 - nodes in this community are weakly interconnected._

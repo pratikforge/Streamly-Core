@@ -43,12 +43,57 @@
   --soft-lavender: #eef2ff;
 }
 
+.dark {
+  /* Streamly Dark Studio Tokens - Monochromatic Zinc/Black (#09090b, #121212, #18181b, #27272a, #f8fafc) */
+  /* Zero Blue Dark Mode: Strict Rule 25 compliant */
+  --color-canvas: #09090b;
+  --color-surface-subtle: #121212;
+  --color-surface-card: #18181b;
+  --color-surface-hover: #27272a;
+  --color-surface-inset: #121212;
+  --color-accent-subtle: #1e1b4b;
+
+  --color-border-default: #27272a;
+  --color-border-subtle: #18181b;
+  --color-border-strong: #3f3f46;
+  --color-border-focus: #818cf8;
+
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #71717a;
+  --color-text-brand: #818cf8;
+
+  --brand-primary: #6366f1;
+  --brand-primary-hover: #4f46e5;
+  --brand-accent: #10b981;
+
+  /* Legacy variable bridges mapped to dark tokens */
+  --bg-dark: #09090b;
+  --surface-dark: #121212;
+  --card-dark: #18181b;
+  --border-dark: #27272a;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  --primary-purple: #818cf8;
+  --deep-purple: #6366f1;
+  --lavender: #a5b4fc;
+  --soft-lavender: #1e1b4b;
+}
+
 body {
   background-color: var(--color-canvas);
   color: var(--color-text-primary);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  background-color: var(--color-canvas);
+  color: var(--color-text-primary);
 }
 
 /* OBS Stream Overlay Transparency Protection: overlays must be transparent */
@@ -58,9 +103,25 @@ body:has([data-overlay-root]),
   background-color: transparent !important;
 }
 
+/* Physical Next.js Floating Dev Tools Purge */
+[data-nextjs-dev-tools-button],
+nextjs-portal,
+#nextjs-dev-tools-root {
+  display: none !important;
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Plus Jakarta Sans', sans-serif;
   letter-spacing: -0.025em;
+  color: var(--color-text-primary);
+}
+
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6 {
   color: var(--color-text-primary);
 }
 
@@ -80,6 +141,18 @@ h1, h2, h3, h4, h5, h6 {
   background: #94a3b8;
 }
 
+/* Dark Mode Scrollbars */
+.dark ::-webkit-scrollbar-track {
+  background: #121212;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
 /* Light Studio Card Utilities */
 .studio-card {
   background: #ffffff;
@@ -95,7 +168,19 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 12px;
 }
 
-/* Legacy Utility Compatibility (mapped cleanly to light studio rules) */
+.dark .studio-card {
+  background: #18181b;
+  border-color: #27272a;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+.dark .studio-card-elevated {
+  background: #18181b;
+  border-color: #27272a;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+}
+
+/* Legacy Utility Compatibility (mapped cleanly to light & dark studio rules) */
 .glass-panel {
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -109,6 +194,14 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
 }
 
+.dark .glass-panel,
+.dark .glass-card-light,
+.dark .glass-card-elevated {
+  background: #18181b;
+  border-color: #27272a;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+}
+
 /* Clean High-Contrast Text */
 .gradient-text,
 .gradient-orange-text,
@@ -117,9 +210,20 @@ h1, h2, h3, h4, h5, h6 {
   color: #0f172a;
 }
 
+.dark .gradient-text,
+.dark .gradient-orange-text,
+.dark .gradient-purple-text,
+.dark .gradient-dark-text {
+  color: #f8fafc;
+}
+
 /* Neutral subtle accent */
 .subtle-hero-surface {
   background-color: #f8fafc;
+}
+
+.dark .subtle-hero-surface {
+  background-color: #121212;
 }
 
 /* Gaming Alert Box Animation */
