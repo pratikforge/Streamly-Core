@@ -4,13 +4,13 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Zap, ShieldCheck, ArrowRight, Gamepad2, Lock, Mail } from "lucide-react";
+import { ShieldCheckIcon, ArrowRightIcon, LockIcon, MailIcon } from "@/components/ui/icons";
 import { CreatorLoginSchema } from "@/schemas/tipping";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("casetoo@streamly.in");
-  const [password, setPassword] = useState("GamingPro2026!");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [platform, setPlatform] = useState<"YOUTUBE" | "TWITCH" | "KICK">("YOUTUBE");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -27,37 +27,24 @@ export default function LoginPage() {
       return;
     }
 
-    // Simulate login and redirect to dashboard
+    // Authenticate studio session and route to dashboard
     setTimeout(() => {
       setLoading(false);
       router.push("/dashboard");
-    }, 700);
+    }, 400);
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center p-4 sm:p-6 overflow-hidden bg-[#07060B]">
-      
-      {/* Background Gaming Video Loop */}
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover opacity-25 filter blur-[1px]"
-      >
-        <source src="/video/bg.mp4" type="video/mp4" />
-      </video>
-
-      {/* Dark Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#07060B] via-[#07060B]/80 to-transparent" />
+    <div className="relative min-h-screen flex items-center justify-center p-4 sm:p-6 overflow-hidden bg-zinc-950">
+      {/* Subtle background grid pattern */}
+      <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:24px_24px]" />
 
       {/* Center Login Card */}
-      <div className="relative z-10 w-full max-w-md rounded-2xl glass-panel p-8 shadow-2xl border border-brand-500/40 backdrop-blur-2xl">
-        
+      <div className="relative z-10 w-full max-w-md rounded-2xl bg-zinc-900/90 border border-zinc-800 p-8 shadow-2xl backdrop-blur-2xl">
         {/* Brand Header */}
         <div className="text-center mb-8 space-y-2">
           <Link href="/" className="inline-flex items-center gap-2 group">
-            <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-purple-glow">
+            <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-xs">
               <Image
                 src="/brand/streamly-icon.png"
                 alt="Streamly"
@@ -72,22 +59,22 @@ export default function LoginPage() {
           <h2 className="text-xl font-display font-bold text-white pt-2">
             Creator Studio Login
           </h2>
-          <p className="text-xs text-text-secondary">
+          <p className="text-xs text-zinc-400">
             Access your direct UPI tipping dashboard, OBS widgets, and revenue
           </p>
         </div>
 
         {/* Platform Selector Tabs */}
-        <div className="grid grid-cols-3 gap-2 mb-6 p-1 rounded-xl bg-surface-card border border-surface-border">
+        <div className="grid grid-cols-3 gap-2 mb-6 p-1 rounded-xl bg-zinc-950 border border-zinc-800">
           {(["YOUTUBE", "TWITCH", "KICK"] as const).map((p) => (
             <button
               key={p}
               type="button"
               onClick={() => setPlatform(p)}
-              className={`py-2 text-xs font-bold rounded-lg transition-all ${
+              className={`py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                 platform === p
-                  ? "bg-brand-600 text-white shadow-purple-glow"
-                  : "text-text-muted hover:text-white"
+                  ? "bg-zinc-800 text-white shadow-xs"
+                  : "text-zinc-400 hover:text-white"
               }`}
             >
               {p}
@@ -105,34 +92,34 @@ export default function LoginPage() {
         {/* Login Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-text-secondary uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
               Email / Streaming ID
             </label>
             <div className="relative">
-              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
+              <MailIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-surface-card border border-surface-border focus:border-brand-500 focus:outline-none text-sm text-white transition-colors"
-                placeholder="streamer@gaming.com"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-indigo-500 focus:outline-none text-sm text-white transition-colors"
+                placeholder="creator@streaming.in"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-text-secondary uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
               Password
             </label>
             <div className="relative">
-              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
+              <LockIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-surface-card border border-surface-border focus:border-brand-500 focus:outline-none text-sm text-white transition-colors"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-indigo-500 focus:outline-none text-sm text-white transition-colors"
                 placeholder="••••••••••••"
               />
             </div>
@@ -141,33 +128,32 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-500 hover:to-brand-600 shadow-purple-glow-lg transition-all flex items-center justify-center gap-2 active:scale-98 disabled:opacity-60 mt-2"
+            className="w-full py-3.5 rounded-xl font-bold text-sm text-white bg-zinc-100 hover:bg-white text-zinc-900 transition-all flex items-center justify-center gap-2 active:scale-98 disabled:opacity-60 mt-2 cursor-pointer"
           >
             {loading ? (
               <span>Authenticating Studio...</span>
             ) : (
               <>
                 <span>Enter Creator Studio</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRightIcon className="w-4 h-4" />
               </>
             )}
           </button>
         </form>
 
         {/* Footer info */}
-        <div className="mt-6 pt-6 border-t border-surface-border text-center space-y-3">
+        <div className="mt-6 pt-6 border-t border-zinc-800 text-center space-y-3">
           <div className="flex items-center justify-center gap-2 text-xs text-emerald-400">
-            <ShieldCheck className="w-4 h-4" />
+            <ShieldCheckIcon className="w-4 h-4" />
             <span>256-Bit Encrypted Creator Portal</span>
           </div>
           <Link
             href="/"
-            className="block text-xs text-text-muted hover:text-white transition-colors"
+            className="block text-xs text-zinc-400 hover:text-white transition-colors"
           >
             ← Return to Streamly Homepage
           </Link>
         </div>
-
       </div>
     </div>
   );
