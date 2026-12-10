@@ -21,6 +21,7 @@ import {
   ShieldCheckIcon,
   InboxIcon,
   DownloadIcon,
+  LinkIcon,
 } from "@/components/ui/icons";
 import { Sidebar, SidebarBody, SidebarLink } from "@/components/ui/sidebar";
 import { StreamlyBrandLogo } from "@/components/brand/StreamlyBrandLogo";
@@ -29,6 +30,7 @@ import { HighlightSection } from "@/components/dashboard/HighlightSection";
 import { ClipperSection } from "@/components/dashboard/ClipperSection";
 import { TTSModerationDrawer } from "@/components/dashboard/TTSModerationDrawer";
 import { AlertsSection } from "@/components/dashboard/AlertsSection";
+import { ConnectionsSection } from "@/components/dashboard/ConnectionsSection";
 import { useStreamlyStore } from "@/store";
 import { formatINR } from "@/lib/utils";
 
@@ -40,6 +42,7 @@ type TabId =
   | "WIDGETS"
   | "GOALS"
   | "ALERTS"
+  | "CONNECTIONS"
   | "SETTINGS";
 
 export default function DashboardPage() {
@@ -135,7 +138,7 @@ export default function DashboardPage() {
     setTimeout(() => setSettingsSaved(false), 2500);
   };
 
-  // Singular 8-tab single-responsibility sidebar definition
+  // Singular 9-tab single-responsibility sidebar definition
   const sidebarTabs: { id: TabId; label: string; icon: React.ElementType }[] = [
     { id: "OVERVIEW", label: "Overview", icon: RadioIcon },
     { id: "HIGHLIGHTS", label: "Highlights", icon: FilmIcon },
@@ -144,6 +147,7 @@ export default function DashboardPage() {
     { id: "WIDGETS", label: "Widgets", icon: LayersIcon },
     { id: "GOALS", label: "Goals", icon: TargetIcon },
     { id: "ALERTS", label: "Alerts", icon: BellIcon },
+    { id: "CONNECTIONS", label: "Connections", icon: LinkIcon },
     { id: "SETTINGS", label: "Settings", icon: SlidersIcon },
   ];
 
@@ -618,7 +622,14 @@ export default function DashboardPage() {
             </div>
           )}
 
-          {/* TAB 8: SETTINGS */}
+          {/* TAB 8: CONNECTIONS */}
+          {activeTab === "CONNECTIONS" && (
+            <div className="space-y-6 animate-fade-in">
+              <ConnectionsSection creatorSlug={creatorSlug} />
+            </div>
+          )}
+
+          {/* TAB 9: SETTINGS */}
           {activeTab === "SETTINGS" && (
             <div className="max-w-xl mx-auto rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 sm:p-8 space-y-6 shadow-xs animate-fade-in">
               <div>
@@ -659,7 +670,7 @@ export default function DashboardPage() {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between p-4 rounded-lg bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700">
+                <div className="flex items-center justify-between pt-4">
                   <div className="space-y-0.5">
                     <div className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
                       Automatic AI Highlight Clipping

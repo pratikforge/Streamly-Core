@@ -53,7 +53,7 @@ describe("M01 & M02: Clean Studio Navigation & Dual Theme System (4-Tier TDD)", 
   // TYPE 2: LOGIC TESTING
   // ==========================================
   describe("Type 2: Domain Logic Testing", () => {
-    it("[Type 2] Sidebar contains exactly 8 single-responsibility tabs with zero compound titles", () => {
+    it("[Type 2] Sidebar contains single-responsibility tabs with zero compound titles", () => {
       const dashboardPath = path.resolve(
         import.meta.dirname,
         "../src/app/dashboard/page.tsx"
@@ -68,6 +68,7 @@ describe("M01 & M02: Clean Studio Navigation & Dual Theme System (4-Tier TDD)", 
         "Widgets",
         "Goals",
         "Alerts",
+        "Connections",
         "Settings",
       ];
 
@@ -95,7 +96,7 @@ describe("M01 & M02: Clean Studio Navigation & Dual Theme System (4-Tier TDD)", 
       );
       const content = fs.readFileSync(dashboardPath, "utf-8");
 
-      expect(content).not.toContain("🚀");
+      expect(content).not.toContain("\uD83D\uDE80");
       expect(content).toContain("New 4K Dual PC Streaming Setup");
     });
   });
