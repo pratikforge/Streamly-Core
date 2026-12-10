@@ -576,7 +576,7 @@ export function ConnectionsSection({ creatorSlug = "casetoo" }: ConnectionsSecti
                       type="button"
                       onClick={handleSendObsTestSignal}
                       disabled={modalActionLoading}
-                      className="h-8 px-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-750 text-zinc-700 dark:text-zinc-300 text-xs font-semibold flex items-center gap-1 transition-colors shadow-xs cursor-pointer"
+                      className="h-8 px-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-[#27272A] text-zinc-700 dark:text-zinc-300 text-xs font-semibold flex items-center gap-1 transition-colors shadow-xs cursor-pointer"
                       title="Dispatch test chime & alert into OBS"
                     >
                       <SendIcon className="w-3.5 h-3.5" />
@@ -588,7 +588,7 @@ export function ConnectionsSection({ creatorSlug = "casetoo" }: ConnectionsSecti
                     type="button"
                     onClick={() => handleCheckPlatform(platform.id)}
                     disabled={isChecking}
-                    className="h-8 px-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-750 text-zinc-700 dark:text-zinc-300 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer disabled:opacity-50"
+                    className="h-8 px-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-[#27272A] text-zinc-700 dark:text-zinc-300 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer disabled:opacity-50"
                   >
                     <RefreshCwIcon className={`w-3.5 h-3.5 ${isChecking ? "animate-spin" : ""}`} />
                     <span>{isChecking ? "Pinging..." : "Check"}</span>
@@ -597,7 +597,7 @@ export function ConnectionsSection({ creatorSlug = "casetoo" }: ConnectionsSecti
                   <button
                     type="button"
                     onClick={() => openConfigModal(platform)}
-                    className="h-8 px-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-750 text-zinc-700 dark:text-zinc-300 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
+                    className="h-8 px-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-[#27272A] text-zinc-700 dark:text-zinc-300 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
                   >
                     <SettingsIcon className="w-3.5 h-3.5" />
                     <span>{isConnected ? "Manage" : "Connect"}</span>
@@ -794,7 +794,7 @@ export function ConnectionsSection({ creatorSlug = "casetoo" }: ConnectionsSecti
                       type="button"
                       onClick={handleSendObsTestSignal}
                       disabled={modalActionLoading}
-                      className="w-full h-9 px-3 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-750 text-zinc-800 dark:text-zinc-200 font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                      className="w-full h-9 px-3 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-[#27272A] text-zinc-800 dark:text-zinc-200 font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                     >
                       <SendIcon className="w-3.5 h-3.5" />
                       <span>{modalActionLoading ? "Broadcasting..." : "Send Test Signal to OBS Overlay"}</span>
@@ -842,7 +842,7 @@ export function ConnectionsSection({ creatorSlug = "casetoo" }: ConnectionsSecti
             </div>
 
             {/* Modal Actions Footer */}
-            <div className="p-5 bg-zinc-50 dark:bg-zinc-850 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3">
+            <div className="p-5 bg-zinc-50 dark:bg-[#111113] border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3">
               <div>
                 {activeModalPlatform.status === "CONNECTED" && (
                   <button
@@ -859,7 +859,7 @@ export function ConnectionsSection({ creatorSlug = "casetoo" }: ConnectionsSecti
                 <button
                   type="button"
                   onClick={closeConfigModal}
-                  className="h-9 px-3.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-750 text-zinc-700 dark:text-zinc-300 text-xs font-semibold cursor-pointer"
+                  className="h-9 px-3.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-[#27272A] text-zinc-700 dark:text-zinc-300 text-xs font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>

@@ -1,46 +1,33 @@
 :root {
-    /* Streamly Light Studio Brand Color Palette */
-    --primary-purple: #4f46e5;
-    --deep-purple: #4338ca;
-    --lavender: #6366f1;
-    --soft-lavender: #eef2ff;
-
-    /* Surface & Neutrals */
-    --primary-text: #0f172a;
-    --secondary-text: #475569;
-    --border-color: #e2e8f0;
+    /* Streamly Monochrome Obsidian & Pure-White Tokens (DESIGN.md) */
+    --primary-text: #09090b;
+    --secondary-text: #52525b;
+    --border-color: #e4e4e7;
     --surface-light: #ffffff;
-    --soft-bg: #f8fafc;
+    --soft-bg: #fafafa;
 
-    /* Feedback & Semantic */
-    --color-success: #059669;
-    --color-warning: #d97706;
-    --color-error: #e11d48;
+    /* Semantic Signal */
+    --color-error: #dc2626;
 
     /* Studio Light Surface Tokens */
     --bg: #ffffff;
     --surface: #ffffff;
-    --surface-hover: #f1f5f9;
+    --surface-hover: #f4f4f5;
     --surface-glass: rgba(255, 255, 255, 0.95);
-    --line: #e2e8f0;
-    --line-strong: #cbd5e1;
-    --text: #0f172a;
-    --muted: #64748b;
-    --soft: #475569;
+    --line: #e4e4e7;
+    --line-strong: #d4d4d8;
+    --text: #09090b;
+    --muted: #71717a;
+    --soft: #52525b;
 
-    /* Primary Brand Accent Mappings */
-    --primary: #4f46e5;
-    --primary-hover: #4338ca;
-    --primary-glow: rgba(79, 70, 229, 0.12);
-    --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
-    --accent-cyan: #0284c7;
-    --accent-green: #059669;
-    --accent-amber: #d97706;
+    /* Primary Monochrome CTA */
+    --primary: #09090b;
+    --primary-hover: #27272a;
     --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
-    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
-    --font-body: 'Inter', system-ui, sans-serif;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --font-display: var(--font-display), 'Michroma', sans-serif;
+    --font-body: var(--font-sans), 'Space Grotesk', system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -59,10 +46,11 @@ body {
 body:has([data-overlay-root]),
 .obs-overlay-canvas {
     background: transparent !important;
+    background-color: transparent !important;
 }
 
 h1, h2, h3, h4, .brand, .btn, .nav-links, .stat-value {
-    font-family: var(--font-display);
+    font-family: var(--font-body);
 }
 
 a { color: inherit; text-decoration: none; }
@@ -93,8 +81,10 @@ a { color: inherit; text-decoration: none; }
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    color: #0f172a;
-    font-size: 1.25rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    color: #09090b;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
 }

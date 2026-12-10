@@ -246,26 +246,26 @@ export function SocialPublishModal({
             {stage === "ERROR" && (
               <div className="space-y-4">
                 {/* RFC 7807 Explicit Error Banner with Remediation Link */}
-                <div className="p-3.5 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-red-700 dark:text-red-300 space-y-2">
+                <div className="p-3.5 rounded-lg bg-white dark:bg-[#18181B] border border-[#DC2626] dark:border-[#EF4444] text-[#DC2626] dark:text-[#EF4444] space-y-2">
                   <div className="flex items-start gap-2">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 mt-0.5 text-red-600 dark:text-red-400" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 mt-0.5 text-[#DC2626] dark:text-[#EF4444]" aria-hidden="true">
                       <circle cx="12" cy="12" r="10" />
                       <line x1="12" y1="8" x2="12" y2="12" />
                       <line x1="12" y1="16" x2="12.01" y2="16" />
                     </svg>
                     <div>
-                      <div className="font-semibold text-xs text-red-900 dark:text-red-200">
+                      <div className="font-semibold text-xs text-[#DC2626] dark:text-[#EF4444]">
                         {errorDetails?.title || "Publishing Error"}
                       </div>
-                      <div className="text-[11px] mt-0.5 leading-relaxed text-red-700 dark:text-red-300">
+                      <div className="text-[11px] mt-0.5 leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
                         {errorDetails?.detail || statusMessage}
                       </div>
                     </div>
                   </div>
 
                   {errorDetails?.remediation && (
-                    <div className="pt-2 border-t border-red-200/60 dark:border-red-900/40 flex items-center justify-between text-[11px]">
-                      <span className="text-red-800 dark:text-red-300 font-medium">
+                    <div className="pt-2 flex items-center justify-between text-[11px]">
+                      <span className="text-[#52525B] dark:text-[#A1A1AA] font-medium">
                         {errorDetails.remediation}
                       </span>
                     </div>
@@ -297,7 +297,7 @@ export function SocialPublishModal({
                   <div className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                     Published Link
                   </div>
-                  <div className="flex items-center justify-between gap-2 bg-white dark:bg-zinc-900 p-2 rounded-md border border-zinc-200 dark:border-zinc-700">
+                  <div className="flex items-center justify-between gap-2 bg-white dark:bg-zinc-900 p-2 rounded-md">
                     <span className="font-mono text-xs truncate max-w-[280px] text-zinc-700 dark:text-zinc-300">
                       {publishedUrl}
                     </span>
@@ -308,7 +308,7 @@ export function SocialPublishModal({
                     >
                       {copied ? (
                         <>
-                          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-500" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#09090B] dark:text-white" aria-hidden="true">
                             <polyline points="20 6 9 17 4 12" />
                           </svg>
                           <span>Copied!</span>
