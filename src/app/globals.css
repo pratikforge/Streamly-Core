@@ -1,102 +1,62 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Streamly Light Studio Canonical Design Tokens (DESIGN.md) */
+  /* Streamly Pure-White Light Mode Tokens (DESIGN.md) */
   --color-canvas: #ffffff;
-  --color-surface-subtle: #f8fafc;
+  --color-surface-subtle: #fafafa;
   --color-surface-card: #ffffff;
-  --color-surface-hover: #f1f5f9;
-  --color-surface-inset: #f1f5f9;
-  --color-accent-subtle: #eef2ff;
+  --color-surface-hover: #f4f4f5;
+  --color-surface-inset: #f4f4f5;
+  --color-accent-subtle: #f4f4f5;
 
-  --color-border-default: #e2e8f0;
-  --color-border-subtle: #f1f5f9;
-  --color-border-strong: #cbd5e1;
-  --color-border-focus: #4f46e5;
+  --color-border-default: #e4e4e7;
+  --color-border-subtle: #f4f4f5;
+  --color-border-strong: #d4d4d8;
+  --color-border-focus: #09090b;
 
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #475569;
-  --color-text-muted: #64748b;
-  --color-text-brand: #4f46e5;
+  --color-text-primary: #09090b;
+  --color-text-secondary: #52525b;
+  --color-text-muted: #71717a;
 
-  --brand-primary: #4f46e5;
-  --brand-primary-hover: #4338ca;
-  --brand-accent: #059669;
-
-  /* Legacy variable bridges mapped to light tokens */
-  --bg-dark: #ffffff;
-  --surface-dark: #f8fafc;
-  --card-dark: #ffffff;
-  --border-dark: #e2e8f0;
-
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-
-  --primary-purple: #4f46e5;
-  --deep-purple: #4338ca;
-  --lavender: #6366f1;
-  --soft-lavender: #eef2ff;
+  --color-cta-bg: #09090b;
+  --color-cta-text: #ffffff;
+  --color-danger: #dc2626;
 }
 
 .dark {
-  /* Streamly Dark Studio Tokens - Monochromatic Zinc/Black (#09090b, #121212, #18181b, #27272a, #f8fafc) */
-  /* Zero Blue Dark Mode: Strict Rule 25 compliant */
+  /* Streamly Obsidian Dark Default Tokens (DESIGN.md) */
   --color-canvas: #09090b;
-  --color-surface-subtle: #121212;
+  --color-surface-subtle: #111113;
   --color-surface-card: #18181b;
   --color-surface-hover: #27272a;
-  --color-surface-inset: #121212;
-  --color-accent-subtle: #1e1b4b;
+  --color-surface-inset: #27272a;
+  --color-accent-subtle: #27272a;
 
   --color-border-default: #27272a;
   --color-border-subtle: #18181b;
   --color-border-strong: #3f3f46;
-  --color-border-focus: #818cf8;
+  --color-border-focus: #ffffff;
 
-  --color-text-primary: #f8fafc;
+  --color-text-primary: #ffffff;
   --color-text-secondary: #a1a1aa;
   --color-text-muted: #71717a;
-  --color-text-brand: #818cf8;
 
-  --brand-primary: #6366f1;
-  --brand-primary-hover: #4f46e5;
-  --brand-accent: #10b981;
-
-  /* Legacy variable bridges mapped to dark tokens */
-  --bg-dark: #09090b;
-  --surface-dark: #121212;
-  --card-dark: #18181b;
-  --border-dark: #27272a;
-
-  --text-primary: #f8fafc;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-
-  --primary-purple: #818cf8;
-  --deep-purple: #6366f1;
-  --lavender: #a5b4fc;
-  --soft-lavender: #1e1b4b;
+  --color-cta-bg: #ffffff;
+  --color-cta-text: #09090b;
+  --color-danger: #ef4444;
 }
 
 body {
   background-color: var(--color-canvas);
   color: var(--color-text-primary);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans), "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-.dark body {
-  background-color: var(--color-canvas);
-  color: var(--color-text-primary);
-}
-
-/* OBS Stream Overlay Transparency Protection: overlays must be transparent */
+/* OBS Stream Overlay Transparency Protection: overlays must remain transparent */
 body:has([data-overlay-root]),
 .obs-overlay-canvas {
   background: transparent !important;
@@ -111,39 +71,30 @@ nextjs-portal,
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-sans), "Space Grotesk", sans-serif;
   letter-spacing: -0.025em;
   color: var(--color-text-primary);
 }
 
-.dark h1,
-.dark h2,
-.dark h3,
-.dark h4,
-.dark h5,
-.dark h6 {
-  color: var(--color-text-primary);
-}
-
-/* Custom Scrollbar - Crisp neutral light style */
+/* Custom Scrollbar - Monochrome Light */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f8fafc;
+  background: #fafafa;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #d4d4d8;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #a1a1aa;
 }
 
-/* Dark Mode Scrollbars */
+/* Custom Scrollbar - Monochrome Obsidian */
 .dark ::-webkit-scrollbar-track {
-  background: #121212;
+  background: #111113;
 }
 .dark ::-webkit-scrollbar-thumb {
   background: #27272a;
@@ -153,77 +104,17 @@ h1, h2, h3, h4, h5, h6 {
   background: #3f3f46;
 }
 
-/* Light Studio Card Utilities */
+/* Monochrome Studio Card Utilities */
 .studio-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-default);
   border-radius: 12px;
 }
 
 .studio-card-elevated {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-strong);
   border-radius: 12px;
-}
-
-.dark .studio-card {
-  background: #18181b;
-  border-color: #27272a;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.4);
-}
-
-.dark .studio-card-elevated {
-  background: #18181b;
-  border-color: #27272a;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
-}
-
-/* Legacy Utility Compatibility (mapped cleanly to light & dark studio rules) */
-.glass-panel {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-}
-
-.glass-card-light,
-.glass-card-elevated {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-}
-
-.dark .glass-panel,
-.dark .glass-card-light,
-.dark .glass-card-elevated {
-  background: #18181b;
-  border-color: #27272a;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
-}
-
-/* Clean High-Contrast Text */
-.gradient-text,
-.gradient-orange-text,
-.gradient-purple-text,
-.gradient-dark-text {
-  color: #0f172a;
-}
-
-.dark .gradient-text,
-.dark .gradient-orange-text,
-.dark .gradient-purple-text,
-.dark .gradient-dark-text {
-  color: #f8fafc;
-}
-
-/* Neutral subtle accent */
-.subtle-hero-surface {
-  background-color: #f8fafc;
-}
-
-.dark .subtle-hero-surface {
-  background-color: #121212;
 }
 
 /* Gaming Alert Box Animation */

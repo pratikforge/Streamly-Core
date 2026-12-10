@@ -1,10 +1,32 @@
 import type { Metadata } from "next";
+import { Michroma, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
+const michroma = Michroma({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Streamly — India's #1 Direct UPI Tipping & Alerts for Streamers | 0% Payout Delay",
+  title: "Streamly — Direct UPI Tipping & Alerts for Streamers | 0% Payout Delay",
   description:
-    "India's real first direct UPI tipping platform for live streamers. We don't hold your money — 100% of tips land directly in your bank account instantly with ₹0 platform commission and no delayed payout cycles.",
+    "Direct UPI tipping platform for live streamers. 100% of tips settle directly in your bank account instantly with ₹0 platform commission and zero payout delay.",
   keywords: [
     "Streamly",
     "UPI tipping for streamers",
@@ -27,7 +49,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`dark scroll-smooth ${michroma.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="icon" href="/brand/streamly-icon.png" />
         <script
@@ -36,19 +62,20 @@ export default function RootLayout({
               (function() {
                 try {
                   var stored = localStorage.getItem('streamly-theme');
-                  var isDark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
-                  if (isDark) {
-                    document.documentElement.classList.add('dark');
-                  } else {
+                  if (stored === 'light') {
                     document.documentElement.classList.remove('dark');
+                  } else {
+                    document.documentElement.classList.add('dark');
                   }
-                } catch (e) {}
+                } catch (e) {
+                  document.documentElement.classList.add('dark');
+                }
               })();
             `,
           }}
         />
       </head>
-      <body className="bg-white dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 min-h-screen selection:bg-indigo-600 selection:text-white font-sans antialiased">
+      <body className="bg-white dark:bg-[#09090B] text-[#09090B] dark:text-white min-h-screen selection:bg-white selection:text-black font-sans antialiased">
         {children}
       </body>
     </html>
