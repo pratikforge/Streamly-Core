@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CheckCircleIcon, PlayIcon, FlameIcon } from "@/components/ui/icons";
+import { CheckCircleIcon, PlayIcon } from "@/components/ui/icons";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export interface NavbarProps {
@@ -19,7 +19,6 @@ export function Navbar({
 }: NavbarProps) {
   const pathname = usePathname();
 
-  // Dynamically resolve active tab from URL path
   const resolvedTab = (() => {
     if (explicitActiveTab) return explicitActiveTab;
     if (pathname?.includes(`/creator/${creatorSlug}/about`)) return "About";
@@ -30,13 +29,12 @@ export function Navbar({
 
   const [activeTab, setActiveTab] = useState<"Home" | "About" | "Support">(resolvedTab);
 
-  // Sync with browser pathname changes
   useEffect(() => {
     setActiveTab(resolvedTab);
   }, [resolvedTab, pathname]);
 
   const navLinks = [
-    { name: "Home", href: `/` },
+    { name: "Home", href: "/" },
     { name: "About", href: `/creator/${creatorSlug}/about` },
     { name: "Support", href: `/creator/${creatorSlug}` },
   ] as const;
@@ -44,31 +42,35 @@ export function Navbar({
   const handleTabClick = (tabName: "Home" | "About" | "Support") => {
     if (typeof performance !== "undefined") {
       performance.mark(`nav-click-${tabName.toLowerCase()}`);
-      console.log(`[Streamly Nav] Clicked ${tabName} at ${performance.now().toFixed(1)}ms`);
     }
     setActiveTab(tabName);
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 transition-all">
+    <header className="sticky top-0 z-40 w-full bg-white dark:bg-[#09090B] border-b border-[#E4E4E7] dark:border-[#27272A] transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Left: Brand / Creator Identity */}
-        <div className="flex items-center gap-3">
-          <Link href={`/creator/${creatorSlug}`} className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center transition-transform group-hover:scale-105">
-              <FlameIcon className="w-5 h-5 text-white dark:text-zinc-900" />
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="font-display font-extrabold text-lg tracking-tight text-zinc-900 dark:text-white transition-colors">
-                {creatorName}
-              </span>
-              <CheckCircleIcon className="w-4 h-4 text-indigo-600 dark:text-zinc-300" />
-            </div>
-          </Link>
-        </div>
+        <Link href={`/creator/${creatorSlug}`} className="flex items-center gap-2.5 group">
+          <svg
+            className="w-6 h-6 text-[#09090B] dark:text-white shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <polygon points="12,2 21,7 12,12 3,7" fill="currentColor" opacity="0.9" />
+            <polygon points="3,7 12,12 12,22 3,17" fill="currentColor" opacity="0.6" />
+            <polygon points="21,7 12,12 12,22 21,17" fill="currentColor" opacity="0.35" />
+          </svg>
+          <div className="flex items-center gap-1.5">
+            <span className="font-display text-sm sm:text-base uppercase tracking-[0.14em] text-[#09090B] dark:text-white">
+              {creatorName}
+            </span>
+            <CheckCircleIcon className="w-4 h-4 text-[#09090B] dark:text-white" />
+          </div>
+        </Link>
 
         {/* Center: Minimal Navigation Tabs (Desktop) */}
-        <nav className="hidden md:flex items-center gap-8 text-sm">
+        <nav className="hidden md:flex items-center gap-8 text-xs font-sans">
           {navLinks.map((tab) => {
             const isActive = activeTab === tab.name;
             return (
@@ -77,15 +79,15 @@ export function Navbar({
                 href={tab.href}
                 prefetch={true}
                 onClick={() => handleTabClick(tab.name)}
-                className={`relative py-5 font-medium transition-all duration-200 ${
+                className={`relative py-5 font-medium transition-colors ${
                   isActive
-                    ? "text-zinc-900 dark:text-white font-semibold"
-                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
+                    ? "text-[#09090B] dark:text-white font-semibold"
+                    : "text-[#52525B] hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-white"
                 }`}
               >
-                <span className="relative z-10">{tab.name}</span>
+                <span>{tab.name}</span>
                 {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-zinc-900 dark:bg-zinc-100 rounded-full transition-all duration-300 ease-out" />
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#09090B] dark:bg-white" />
                 )}
               </Link>
             );
@@ -95,10 +97,10 @@ export function Navbar({
         {/* Right: Watch Live & Theme Toggle */}
         <div className="flex items-center gap-3">
           <a
-            href="https://youtube.com/@casetoo"
+            href={`https://youtube.com/@${creatorSlug}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 text-xs font-bold transition-all shadow-xs"
+            className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-[#09090B] text-white hover:bg-[#27272A] dark:bg-white dark:text-[#09090B] dark:hover:bg-[#E4E4E7] text-xs font-semibold transition-colors"
           >
             <PlayIcon className="w-3 h-3" />
             <span>Watch Live</span>
@@ -109,7 +111,7 @@ export function Navbar({
       </div>
 
       {/* Mobile Navigation Tabs Bar */}
-      <div className="flex md:hidden items-center justify-around border-t border-zinc-100 dark:border-zinc-800 px-4 py-2 bg-white/95 dark:bg-zinc-900/95">
+      <div className="flex md:hidden items-center justify-around border-t border-[#E4E4E7] dark:border-[#27272A] px-4 py-2 bg-white dark:bg-[#09090B]">
         {navLinks.map((tab) => {
           const isActive = activeTab === tab.name;
           return (
@@ -118,10 +120,10 @@ export function Navbar({
               href={tab.href}
               prefetch={true}
               onClick={() => handleTabClick(tab.name)}
-              className={`relative py-1.5 px-3 text-xs font-medium rounded-lg transition-all ${
+              className={`py-1.5 px-3 text-xs font-medium rounded-md transition-colors ${
                 isActive
-                  ? "text-zinc-900 dark:text-white bg-zinc-100 dark:bg-zinc-800 font-bold"
-                  : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
+                  ? "bg-[#09090B] text-white dark:bg-white dark:text-[#09090B] font-semibold"
+                  : "text-[#52525B] hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-white"
               }`}
             >
               <span>{tab.name}</span>

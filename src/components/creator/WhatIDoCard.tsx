@@ -2,7 +2,11 @@
 
 import { GamepadIcon, RadioIcon, VideoIcon, UsersIcon, StarIcon, PlayIcon } from "@/components/ui/icons";
 
-export function WhatIDoCard() {
+export interface WhatIDoCardProps {
+  creatorSlug?: string;
+}
+
+export function WhatIDoCard({ creatorSlug = "casetoo" }: WhatIDoCardProps) {
   const features = [
     {
       icon: RadioIcon,
@@ -27,50 +31,46 @@ export function WhatIDoCard() {
   ];
 
   return (
-    <div className="w-full rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 space-y-4 shadow-xs">
-      {/* Header with Title and Watch Live CTA Button */}
+    <div className="w-full rounded-xl bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] p-5 sm:p-6 space-y-4">
       <div className="flex items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <GamepadIcon className="w-4 h-4 text-indigo-600 dark:text-zinc-300" />
-            <h2 className="font-display font-extrabold text-lg sm:text-xl text-zinc-900 dark:text-zinc-100 tracking-tight">
+            <GamepadIcon className="w-4 h-4 text-[#09090B] dark:text-white shrink-0" />
+            <h2 className="font-display text-base sm:text-lg uppercase tracking-[0.06em] text-[#09090B] dark:text-white">
               What I Do
             </h2>
           </div>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+          <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-0.5">
             Streaming content and community activities.
           </p>
         </div>
 
         <a
-          href="https://youtube.com/@casetoo"
+          href={`https://youtube.com/@${creatorSlug}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 text-xs font-bold transition-all shadow-xs shrink-0"
+          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#09090B] text-white hover:bg-[#27272A] dark:bg-white dark:text-[#09090B] dark:hover:bg-[#E4E4E7] text-xs font-semibold transition-colors shrink-0"
         >
           <PlayIcon className="w-2.5 h-2.5" />
           <span>Watch Live</span>
         </a>
       </div>
 
-      {/* 2x2 Feature Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {features.map((f, i) => {
           const Icon = f.icon;
           return (
             <div
               key={i}
-              className="rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 p-3.5 space-y-2 shadow-xs"
+              className="rounded-lg bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-[#27272A] p-3.5 space-y-1.5"
             >
-              <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-md bg-zinc-100 dark:bg-zinc-700 flex items-center justify-center shrink-0">
-                  <Icon className="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-300" />
-                </div>
-                <h3 className="font-display font-bold text-xs sm:text-sm text-zinc-900 dark:text-zinc-100">
+              <div className="flex items-center gap-2">
+                <Icon className="w-4 h-4 text-[#09090B] dark:text-white shrink-0" />
+                <h3 className="font-sans font-semibold text-xs sm:text-sm text-[#09090B] dark:text-white">
                   {f.title}
                 </h3>
               </div>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed font-normal">
+              <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
                 {f.description}
               </p>
             </div>
