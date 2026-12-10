@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CheckCircleIcon, PlayIcon } from "@/components/ui/icons";
+import { StreamlyBrandLogo } from "@/components/brand/StreamlyBrandLogo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export interface NavbarProps {
@@ -51,16 +52,7 @@ export function Navbar({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Left: Brand / Creator Identity */}
         <Link href={`/creator/${creatorSlug}`} className="flex items-center gap-2.5 group">
-          <svg
-            className="w-6 h-6 text-[#09090B] dark:text-white shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-          >
-            <polygon points="12,2 21,7 12,12 3,7" fill="currentColor" opacity="0.9" />
-            <polygon points="3,7 12,12 12,22 3,17" fill="currentColor" opacity="0.6" />
-            <polygon points="21,7 12,12 12,22 21,17" fill="currentColor" opacity="0.35" />
-          </svg>
+          <StreamlyBrandLogo size={24} />
           <div className="flex items-center gap-1.5">
             <span className="font-display text-sm sm:text-base uppercase tracking-[0.14em] text-[#09090B] dark:text-white">
               {creatorName}

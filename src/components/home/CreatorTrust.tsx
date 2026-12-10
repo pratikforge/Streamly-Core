@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { CheckIcon } from "@/components/ui/icons";
+import { StreamlyBrandLogo } from "@/components/brand/StreamlyBrandLogo";
 
 export function CreatorTrust() {
   const benefits = [
@@ -77,13 +78,16 @@ export function CreatorTrust() {
                 />
               </div>
 
-              <div className="relative h-48 rounded-xl overflow-hidden border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#18181B]">
-                <Image
-                  src="/images/creators/nakul-dhull.png"
-                  alt="Creator Nakul"
-                  fill
-                  className="object-cover grayscale hover:grayscale-0 transition-all duration-300"
-                />
+              <div className="relative h-48 rounded-xl overflow-hidden border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#18181B] flex flex-col items-center justify-center gap-3 p-6 text-center">
+                <StreamlyBrandLogo size={44} />
+                <div className="space-y-1">
+                  <div className="font-display text-xs uppercase tracking-[0.14em] text-[#09090B] dark:text-white">
+                    STREAMLY STUDIO
+                  </div>
+                  <div className="font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                    0% PLATFORM COMMISSION
+                  </div>
+                </div>
               </div>
             </div>
           </div>

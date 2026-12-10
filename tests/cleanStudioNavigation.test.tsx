@@ -123,14 +123,17 @@ describe("M01 & M02: Clean Studio Navigation & Dual Theme System (4-Tier TDD)", 
       expect(localStorage.getItem("streamly-theme")).toBe("light");
     });
 
-    it("[Type 3] StreamlyBrandLogo renders vector SVG with viewBox '0 0 32 32' without dark box container", () => {
+    it("[Type 3] StreamlyBrandLogo renders official Streamly mark assets without dark box container", () => {
       const logoPath = path.resolve(
         import.meta.dirname,
         "../src/components/brand/StreamlyBrandLogo.tsx"
       );
       const content = fs.readFileSync(logoPath, "utf-8");
 
-      expect(content).toContain('viewBox="0 0 32 32"');
+      expect(content).toContain("/brand/streamly-mark-dark.png");
+      expect(content).toContain("/brand/streamly-mark-light.png");
+      expect(content).toContain("width={size}");
+      expect(content).toContain("height={size}");
       expect(content).not.toContain("linearGradient");
       // Must not enclose in a hardcoded dark box border that causes clipping
       expect(content).not.toContain(["border", "slate", "800"].join("-"));

@@ -11,6 +11,7 @@ import {
 import { KineticSubtitlePreview } from "@/components/clip/KineticSubtitlePreview";
 import { ViralityScorecard, score3ActVirality } from "@/lib/viralityJudge";
 import { SocialPublishModal } from "@/components/dashboard/SocialPublishModal";
+import { StreamlyBrandLogo } from "@/components/brand/StreamlyBrandLogo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 interface ClipData {
@@ -150,8 +151,9 @@ function ClipStudioContent() {
         <div className="flex items-center gap-4">
           <Link
             href="/dashboard"
-            className="flex items-center gap-1.5 text-xs font-semibold text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-white transition-colors"
+            className="flex items-center gap-2.5 text-xs font-semibold text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-white transition-colors"
           >
+            <StreamlyBrandLogo size={22} />
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m12 19-7-7 7-7" />
               <path d="M19 12H5" />
