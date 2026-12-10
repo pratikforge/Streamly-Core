@@ -50,47 +50,44 @@ export default function OBSGoalOverlay() {
   );
 
   return (
-    <div className="w-screen h-screen bg-transparent flex items-start justify-center p-6 select-none overflow-hidden">
+    <div data-overlay-root className="obs-overlay-canvas w-screen h-screen bg-transparent flex items-start justify-center p-6 select-none overflow-hidden">
       {/* 100% Transparent Container with Styled Floating Bar for OBS */}
-      <div className="w-full max-w-xl bg-zinc-950/90 backdrop-blur-md border border-zinc-800 rounded-2xl p-4 shadow-xl">
+      <div className="w-full max-w-xl bg-[#09090B]/95 backdrop-blur-md border border-[#27272A] rounded-xl p-4">
         
         {/* Goal Title & Status */}
         <div className="flex items-center justify-between gap-3 mb-2.5">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-indigo-950/50 border border-indigo-800/50 flex items-center justify-center text-indigo-400">
+            <div className="w-7 h-7 rounded-lg bg-[#18181B] border border-[#27272A] flex items-center justify-center text-white">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" />
                 <circle cx="12" cy="12" r="6" />
                 <circle cx="12" cy="12" r="2" />
               </svg>
             </div>
-            <span className="font-display font-bold text-white text-sm sm:text-base tracking-wide truncate max-w-[280px]">
+            <span className="font-sans font-semibold text-white text-sm sm:text-base tracking-tight truncate max-w-[280px]">
               {goal.title}
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-200 border border-zinc-700 text-xs font-bold font-mono">
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-amber-400" aria-hidden="true">
-              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
-            </svg>
+          <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#18181B] text-white border border-[#27272A] text-xs font-bold font-mono tabular-nums">
             <span>{percentage}%</span>
           </div>
         </div>
 
         {/* Progress Bar Container */}
-        <div className="relative w-full h-4 bg-white/10 rounded-full overflow-hidden p-0.5 border border-white/15">
+        <div className="relative w-full h-3 bg-[#18181B] rounded-full overflow-hidden border border-[#27272A]">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-indigo-600 via-indigo-500 to-emerald-400 transition-all duration-700 ease-out"
+            className="h-full rounded-full bg-white transition-all duration-700 ease-out"
             style={{ width: `${percentage}%` }}
           />
         </div>
 
         {/* Amount Figures */}
-        <div className="flex items-center justify-between text-xs font-bold mt-2 font-mono">
-          <span className="text-emerald-400 drop-shadow">
+        <div className="flex items-center justify-between text-xs font-bold mt-2 font-mono tabular-nums">
+          <span className="text-white">
             {formatINR(goal.currentAmount)}
           </span>
-          <span className="text-zinc-400">
+          <span className="text-[#A1A1AA]">
             Target: {formatINR(goal.targetAmount)}
           </span>
         </div>

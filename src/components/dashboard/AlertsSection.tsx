@@ -106,8 +106,8 @@ export function AlertsSection({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-zinc-800">
         <div>
-          <h2 className="text-lg font-display font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <BellIcon className="w-5 h-5 text-indigo-600 dark:text-zinc-300" />
+          <h2 className="text-base font-display uppercase tracking-[0.06em] text-[#09090B] dark:text-white flex items-center gap-2">
+            <BellIcon className="w-5 h-5 text-[#09090B] dark:text-white" />
             <span>OBS Alert Box & Chime Manager</span>
           </h2>
           <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
@@ -138,7 +138,7 @@ export function AlertsSection({
               <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                 OBS Browser Source URL
               </span>
-              <span className="text-xs font-mono font-bold text-indigo-700 dark:text-zinc-300 bg-indigo-50 dark:bg-zinc-800 px-2 py-0.5 rounded border border-indigo-200 dark:border-zinc-700">
+              <span className="text-xs font-mono tabular-nums font-semibold text-[#52525B] dark:text-[#A1A1AA] bg-[#F4F4F5] dark:bg-[#27272A] px-2 py-0.5 rounded border border-[#E4E4E7] dark:border-[#3F3F46]">
                 800 x 600
               </span>
             </div>
@@ -154,7 +154,7 @@ export function AlertsSection({
                   className="p-1.5 rounded-md bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 shadow-xs cursor-pointer"
                   title="Copy overlay URL"
                 >
-                  {copied ? <CheckIcon className="w-3.5 h-3.5 text-emerald-600" /> : <CopyIcon className="w-3.5 h-3.5" />}
+                  {copied ? <CheckIcon className="w-3.5 h-3.5 text-[#09090B] dark:text-white" /> : <CopyIcon className="w-3.5 h-3.5" />}
                 </button>
                 <Link
                   href={overlayUrl}
@@ -170,16 +170,16 @@ export function AlertsSection({
 
           {/* Alert Controls Card */}
           <div className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-4">
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-              <SlidersIcon className="w-4 h-4 text-indigo-600 dark:text-zinc-300" />
+            <h3 className="text-sm font-semibold text-[#09090B] dark:text-white flex items-center gap-2">
+              <SlidersIcon className="w-4 h-4 text-[#09090B] dark:text-white" />
               <span>Thresholds & Chime Settings</span>
             </h3>
 
             {/* Minimum Tip Amount */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#52525B] dark:text-[#A1A1AA]">
                 <span>Minimum Tip Amount to Trigger OBS Alert</span>
-                <span className="font-mono text-indigo-600 dark:text-zinc-300">
+                <span className="font-mono tabular-nums text-[#09090B] dark:text-white">
                   {formatINR(minAlertAmount)}
                 </span>
               </div>
@@ -190,7 +190,7 @@ export function AlertsSection({
                 step="10"
                 value={minAlertAmount}
                 onChange={(e) => setMinAlertAmount(Number(e.target.value))}
-                className="w-full accent-indigo-600 cursor-pointer"
+                className="w-full accent-[#09090B] dark:accent-white cursor-pointer"
               />
             </div>
 
@@ -206,7 +206,7 @@ export function AlertsSection({
                   <button
                     type="button"
                     onClick={handlePlayChimeTest}
-                    className="text-[11px] font-semibold text-indigo-600 dark:text-zinc-300 hover:underline cursor-pointer"
+                    className="text-[11px] font-semibold text-[#09090B] dark:text-white hover:underline cursor-pointer"
                   >
                     Play Chime
                   </button>
@@ -218,7 +218,7 @@ export function AlertsSection({
                 max="100"
                 value={soundVolume}
                 onChange={(e) => setSoundVolume(Number(e.target.value))}
-                className="w-full accent-indigo-600 cursor-pointer"
+                className="w-full accent-[#09090B] dark:accent-white cursor-pointer"
               />
             </div>
 
@@ -235,7 +235,7 @@ export function AlertsSection({
                 step="1"
                 value={alertDuration}
                 onChange={(e) => setAlertDuration(Number(e.target.value))}
-                className="w-full accent-indigo-600 cursor-pointer"
+                className="w-full accent-[#09090B] dark:accent-white cursor-pointer"
               />
             </div>
 
@@ -253,7 +253,7 @@ export function AlertsSection({
                 type="checkbox"
                 checked={ttsEnabled}
                 onChange={(e) => setTtsEnabled(e.target.checked)}
-                className="rounded border-zinc-300 dark:border-zinc-600 text-indigo-600 focus:ring-0 w-4 h-4 cursor-pointer"
+                className="rounded border-[#D4D4D8] dark:border-[#3F3F46] accent-[#09090B] dark:accent-white focus:ring-0 w-4 h-4 cursor-pointer"
               />
             </div>
 
@@ -309,22 +309,19 @@ export function AlertsSection({
           </div>
 
           {/* OBS Screen Canvas */}
-          <div className="relative aspect-[4/3] w-full rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-center p-4 overflow-hidden">
-            {/* Subtle OBS grid background */}
-            <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" />
-
+          <div className="relative aspect-[4/3] w-full rounded-lg bg-[#09090B] border border-[#27272A] flex items-center justify-center p-4 overflow-hidden">
             {previewActive ? (
-              <div className="relative z-10 p-5 rounded-2xl bg-zinc-900/90 border border-zinc-700 text-center space-y-2 animate-alert-pop shadow-2xl backdrop-blur-md max-w-xs">
-                <div className="text-xs font-bold text-indigo-400 uppercase tracking-wider">
-                  New Direct UPI Tip!
+              <div className="relative z-10 p-5 rounded-xl bg-[#18181B] text-center space-y-2 max-w-xs">
+                <div className="text-[11px] font-medium text-[#A1A1AA] uppercase tracking-wider">
+                  New Direct UPI Tip
                 </div>
-                <div className="text-2xl font-display font-extrabold text-white">
+                <div className="text-2xl font-mono tabular-nums font-bold text-white">
                   {formatINR(testAmount)}
                 </div>
-                <div className="text-xs font-semibold text-zinc-200">
+                <div className="text-xs font-semibold text-white">
                   {testTipperName}
                 </div>
-                <div className="text-xs text-zinc-400 bg-zinc-800/80 p-2 rounded-lg border border-zinc-700">
+                <div className="text-xs text-[#A1A1AA] bg-[#09090B] p-2 rounded-lg">
                   &ldquo;{testMessage}&rdquo;
                 </div>
               </div>

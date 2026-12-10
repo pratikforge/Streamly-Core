@@ -160,10 +160,15 @@ describe("Zero-Fake Invariant & Clean Architecture 4-Tier Test Suite", () => {
         "../src/app/clip/page.tsx",
         "../src/app/creator/[slug]/page.tsx",
         "../src/components/dashboard/AlertsSection.tsx",
+        "../src/components/dashboard/ConnectionsSection.tsx",
         "../src/components/dashboard/ClipperSection.tsx",
         "../src/components/dashboard/HighlightSection.tsx",
         "../src/components/dashboard/SocialPublishModal.tsx",
         "../src/components/dashboard/TTSModerationDrawer.tsx",
+        "../src/app/overlay/alerts/[creatorId]/page.tsx",
+        "../src/app/overlay/goals/[creatorId]/page.tsx",
+        "../src/app/overlay/leaderboard/[creatorId]/page.tsx",
+        "../src/app/overlay/recent/[creatorId]/page.tsx",
       ];
 
       for (const relPath of targetFiles) {
@@ -171,6 +176,8 @@ describe("Zero-Fake Invariant & Clean Architecture 4-Tier Test Suite", () => {
         const code = fs.readFileSync(fullPath, "utf-8");
         expect(code).not.toContain('from "lucide-react"');
         expect(code).not.toContain("from 'lucide-react'");
+        expect(code).not.toContain("animate-pulse");
+        expect(code).not.toContain("animate-ping");
       }
     });
   });

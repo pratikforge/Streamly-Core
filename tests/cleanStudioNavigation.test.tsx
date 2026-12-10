@@ -62,12 +62,13 @@ describe("M01 & M02: Clean Studio Navigation & Dual Theme System (4-Tier TDD)", 
 
       const expectedTabs = [
         "Overview",
+        "Chat Guard",
+        "Auto Clipper",
         "Highlights",
-        "Clipper",
-        "Safety",
+        "Tip Preview",
+        "Alerts",
         "Widgets",
         "Goals",
-        "Alerts",
         "Connections",
         "Settings",
       ];
@@ -130,7 +131,7 @@ describe("M01 & M02: Clean Studio Navigation & Dual Theme System (4-Tier TDD)", 
       const content = fs.readFileSync(logoPath, "utf-8");
 
       expect(content).toContain('viewBox="0 0 32 32"');
-      expect(content).toContain("overflow-visible");
+      expect(content).not.toContain("linearGradient");
       // Must not enclose in a hardcoded dark box border that causes clipping
       expect(content).not.toContain(["border", "slate", "800"].join("-"));
       expect(content).not.toContain("overflow-hidden");
@@ -191,7 +192,7 @@ describe("M01 & M02: Clean Studio Navigation & Dual Theme System (4-Tier TDD)", 
       expect(darkSection).not.toBeNull();
       if (darkSection) {
         expect(darkSection[1]).toContain("#09090b");
-        expect(darkSection[1]).toContain("#121212");
+        expect(darkSection[1]).toContain("#111113");
         expect(darkSection[1]).toContain("#18181b");
         expect(darkSection[1]).toContain("#27272a");
         expect(darkSection[1]).not.toContain("#0f172a");
@@ -213,6 +214,11 @@ describe("M01 & M02: Clean Studio Navigation & Dual Theme System (4-Tier TDD)", 
       // Breadcrumb is present
       expect(content).toContain('aria-label="Breadcrumb"');
       expect(content).toContain("Studio");
+      // CAADP v3 module integrations & monochrome invariant
+      expect(content).toContain("@/components/dashboard/ModerationSection");
+      expect(content).toContain("@/components/dashboard/TippingPreviewSection");
+      expect(content).not.toMatch(/\b(indigo|emerald|purple|violet|slate)-/);
+      expect(content).not.toContain("bg-gradient-");
     });
   });
 });
