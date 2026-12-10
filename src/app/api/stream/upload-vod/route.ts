@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";
+import { probeVideoMetadata } from "@/lib/ffmpegClipper";
 
 const MAX_FILE_SIZE = 100 * 1024 * 1024; // 100MB
 
@@ -119,16 +120,33 @@ export async function POST(req: NextRequest) {
     // Write file to disk
     fs.writeFileSync(targetPath, buffer);
 
+    let duration = 0;
+    let width = 0;
+    let height = 0;
+    try {
+      const meta = await probeVideoMetadata(targetPath);
+      duration = meta.duration;
+      width = meta.width;
+      height = meta.height;
+    } catch {
+      // Non-fatal if ffprobe cannot parse partial/mock stream
+    }
+
     const videoPath = `/uploads/vods/${filename}`;
 
     return NextResponse.json({
       success: true,
+      vodPath: videoPath,
       videoPath,
+      url: videoPath,
       filename,
       originalName: file.name,
       size: file.size,
       format: sig.format,
       type: sig.format === "webm" ? "video/webm" : "video/mp4",
+      duration,
+      width,
+      height,
       uploadedAt: new Date().toISOString(),
     });
   } catch (err: any) {

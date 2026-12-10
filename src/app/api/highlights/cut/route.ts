@@ -58,7 +58,17 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { vodPath, startTime = 0, duration = 30, clipId, vertical = false, layoutMode, centroidX } = body;
+    const {
+      vodPath,
+      startTime = 0,
+      duration = 30,
+      clipId,
+      vertical = false,
+      layoutMode = "fill",
+      facecamPosition = "top-right",
+      centroidX = 0.5,
+      captions,
+    } = body;
 
     // 2. Strict Path Traversal Validation
     if (vodPath) {
@@ -89,11 +99,23 @@ export async function POST(req: NextRequest) {
       clipId: clipId || `clip_${Date.now()}`,
       vertical: Boolean(vertical),
       layoutMode,
+      facecamPosition,
       centroidX,
+      captions,
       signal: req.signal,
     });
 
-    return NextResponse.json(result);
+    return NextResponse.json({
+      clipUrl: result.clipUrl,
+      status: result.status,
+      duration: result.duration,
+      isVertical: result.isVertical,
+      layoutMode: result.layoutMode,
+      facecamPosition: result.facecamPosition,
+      width: result.isVertical ? 1080 : result.width,
+      height: result.isVertical ? 1920 : result.height,
+      message: result.message,
+    });
   } catch (err: any) {
     // 4. Handle worker pool saturation (HTTP 503)
     if (err instanceof QueueSaturatedError) {

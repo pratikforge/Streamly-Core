@@ -6,8 +6,11 @@
  * multi-speaker dwell guards, and FFmpeg filtergraph formulation.
  */
 
+import type { FacecamPosition } from "@/types/caadpContracts";
+
 export type LayoutMode = "fill" | "split" | "fit" | "pip";
 export type FsmState = "TRACKED" | "LOST" | "DECAY" | "MISSING";
+export type { FacecamPosition };
 
 export interface CropArea {
   width: number;
@@ -40,6 +43,8 @@ export interface FilterGraphOptions {
   speakerCrop?: CropArea;
   contentCrop?: CropArea;
   pipCrop?: CropArea;
+  facecamPosition?: FacecamPosition;
+  centroidX?: number;
   vfrNormalize?: boolean;
 }
 
@@ -219,6 +224,47 @@ export class FaceCentroidTracker {
 }
 
 /**
+ * Calculates a macroblock-aligned (even-pixel) corner crop for a streamer's facecam
+ * overlay so it can be cleanly scaled into the top 1080x640 split viewport.
+ * Returns null when facecamPosition is "none".
+ */
+export function calculateFacecamCrop(
+  inputWidth: number,
+  inputHeight: number,
+  facecamPosition: FacecamPosition
+): CropArea | null {
+  if (facecamPosition === "none") {
+    return null;
+  }
+
+  const safeW = Number.isFinite(inputWidth) && inputWidth > 0 ? clampEven(inputWidth) : 1920;
+  const safeH = Number.isFinite(inputHeight) && inputHeight > 0 ? clampEven(inputHeight) : 1080;
+
+  // Target aspect ratio of the top split viewport is 1080:640 (1.6875)
+  const targetRatio = 1080 / 640;
+  let width = Math.max(2, clampEven(safeW * 0.3));
+  let height = Math.max(2, clampEven(width / targetRatio));
+
+  const maxH = Math.max(2, clampEven(safeH * 0.45));
+  if (height > maxH) {
+    height = maxH;
+    width = Math.max(2, clampEven(height * targetRatio));
+  }
+  if (width > safeW) {
+    width = safeW;
+    height = Math.max(2, clampEven(Math.min(safeH, width / targetRatio)));
+  }
+
+  const isRight = facecamPosition === "top-right" || facecamPosition === "bottom-right";
+  const isBottom = facecamPosition === "bottom-left" || facecamPosition === "bottom-right";
+
+  const x = isRight ? Math.max(0, clampEven(safeW - width)) : 0;
+  const y = isBottom ? Math.max(0, clampEven(safeH - height)) : 0;
+
+  return { width, height, x, y };
+}
+
+/**
  * Formulates sanitized FFmpeg filtergraph strings for all 4 layout modes.
  * Validates against command injection metasymbols.
  */
@@ -232,6 +278,15 @@ export function generateLayoutFilterGraph(options: FilterGraphOptions): string {
     );
   }
 
+  const safeW =
+    Number.isFinite(options.inputWidth) && options.inputWidth > 0
+      ? clampEven(options.inputWidth)
+      : 1920;
+  const safeH =
+    Number.isFinite(options.inputHeight) && options.inputHeight > 0
+      ? clampEven(options.inputHeight)
+      : 1080;
+
   const vfrFilter = options.vfrNormalize ? "fps=30:round=near," : "";
 
   switch (options.mode) {
@@ -239,9 +294,9 @@ export function generateLayoutFilterGraph(options: FilterGraphOptions): string {
       const crop =
         options.crop ||
         calculateCropArea({
-          inputWidth: options.inputWidth,
-          inputHeight: options.inputHeight,
-          centroidX: 0.5,
+          inputWidth: safeW,
+          inputHeight: safeH,
+          centroidX: options.centroidX ?? 0.5,
           mode: "fill",
         });
 
@@ -249,39 +304,43 @@ export function generateLayoutFilterGraph(options: FilterGraphOptions): string {
     }
 
     case "split": {
-      // Split layout: stacked 9:8 viewports (1080x960 each)
-      const topCrop = options.speakerCrop || {
-        width: clampEven(options.inputHeight * (9 / 16)),
-        height: clampEven(options.inputHeight / 2),
-        x: clampEven(
-          (options.inputWidth - options.inputHeight * (9 / 16)) / 2
-        ),
-        y: 0,
-      };
+      // Split layout: top 1080x640 facecam crop + bottom 1080x1280 gameplay crop stacked via vstack=inputs=2
+      const facecamPos: FacecamPosition = options.facecamPosition ?? "top-right";
+      const facecamCrop =
+        options.speakerCrop ||
+        calculateFacecamCrop(safeW, safeH, facecamPos) || {
+          width: Math.min(safeW, clampEven(safeH * (1080 / 640) * 0.5)),
+          height: Math.max(2, clampEven(safeH * 0.4)),
+          x: 0,
+          y: 0,
+        };
 
+      if (!options.speakerCrop && facecamPos === "none") {
+        facecamCrop.x = clampEven((safeW - facecamCrop.width) / 2);
+      }
+
+      // Bottom gameplay viewport: 1080x1280 (aspect 0.84375)
+      const botTargetRatio = 1080 / 1280;
+      const botCropH = safeH;
+      const botCropW = Math.min(safeW, Math.max(2, clampEven(botCropH * botTargetRatio)));
       const botCrop = options.contentCrop || {
-        width: topCrop.width,
-        height: topCrop.height,
-        x: topCrop.x,
-        y: clampEven(options.inputHeight / 2),
+        width: botCropW,
+        height: botCropH,
+        x: clampEven((safeW - botCropW) / 2),
+        y: 0,
       };
 
       return (
         `[0:v]${vfrFilter}split=2[in_top][in_bot];` +
-        `[in_top]crop=${topCrop.width}:${topCrop.height}:${topCrop.x}:${topCrop.y},scale=1080:960:flags=bicubic[top];` +
-        `[in_bot]crop=${botCrop.width}:${botCrop.height}:${botCrop.x}:${botCrop.y},scale=1080:960:flags=bicubic[bot];` +
-        `[top][bot]vstack=inputs=2,scale=1080:1920[outv]`
+        `[in_top]crop=${facecamCrop.width}:${facecamCrop.height}:${facecamCrop.x}:${facecamCrop.y},scale=1080:640:flags=bicubic[top];` +
+        `[in_bot]crop=${botCrop.width}:${botCrop.height}:${botCrop.x}:${botCrop.y},scale=1080:1280:flags=bicubic[bot];` +
+        `[top][bot]vstack=inputs=2[outv]`
       );
     }
 
     case "fit": {
-      // Fit layout: Blurred background filling 1080x1920 with crisp centered content
-      return (
-        `[0:v]${vfrFilter}split=2[in_bg][in_fg];` +
-        `[in_bg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:5[bg];` +
-        `[in_fg]scale=1080:-2:force_original_aspect_ratio=decrease[fg];` +
-        `[bg][fg]overlay=(W-w)/2:(H-h)/2[outv]`
-      );
+      // Fit layout: clean black-padded 1080x1920 (zero blurred/colored background)
+      return `[0:v]${vfrFilter}scale=1080:1920:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:black[outv]`;
     }
 
     case "pip": {
