@@ -1,0 +1,10 @@
+# Exclude agent skill bundles, hook harnesses, caches, and isolated worktrees from AST graph
+.agents/skills/
+.github/skills/
+.githooks/
+.pytest_cache/
+.worktrees/
+worktrees/
+node_modules/
+dist/
+build/
