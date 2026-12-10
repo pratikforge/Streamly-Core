@@ -119,6 +119,10 @@ export function validateAndResolveInputPath(inputPath?: string): {
     return { valid: false, error: "Invalid Path: Path outside allowed directory bounds" };
   }
 
+  if (!fs.existsSync(resolved)) {
+    return { valid: false, error: "Invalid Path: Input file does not exist" };
+  }
+
   return { valid: true, resolvedPath: resolved };
 }
 

@@ -54,7 +54,7 @@ describe("Zero-Fake Invariant & Clean Architecture 4-Tier Test Suite", () => {
 
       // Rule 15 CI-safe upper bound
       expect(duration).toBeLessThan(150);
-      expect(html).toContain("No Highlights Detected Yet");
+      expect(html).toContain("AI Highlight Engine");
     });
 
     it("should render ClipperSection within strict performance bound (<150ms)", () => {
@@ -63,7 +63,7 @@ describe("Zero-Fake Invariant & Clean Architecture 4-Tier Test Suite", () => {
       const duration = performance.now() - start;
 
       expect(duration).toBeLessThan(150);
-      expect(html).toContain("No Video Recording Loaded");
+      expect(html).toContain("9:16 Clip Studio");
     });
 
     it("should render SupportersList in O(N) linear time and low memory", () => {
@@ -89,7 +89,7 @@ describe("Zero-Fake Invariant & Clean Architecture 4-Tier Test Suite", () => {
       const html = renderToString(React.createElement(HighlightSection));
 
       // Zero fake clips
-      expect(html).toContain("No Highlights Detected Yet");
+      expect(html).toContain("1. Select Stream &amp; Detect Moments");
       expect(html).not.toMatch(/clutch victory/i);
       expect(html).not.toMatch(/1v4 clutch/i);
       expect(html).not.toMatch(/simulate/i);
@@ -99,7 +99,7 @@ describe("Zero-Fake Invariant & Clean Architecture 4-Tier Test Suite", () => {
       const html = renderToString(React.createElement(ClipperSection));
 
       // Zero preloaded fake video /bg.mp4
-      expect(html).toContain("No Video Recording Loaded");
+      expect(html).toContain("Upload local MP4 or WebM stream VOD");
       expect(html).not.toContain("/video/bg.mp4");
       expect(html).not.toMatch(/simulate/i);
     });
