@@ -1,16 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import {
-  ChevronLeft,
-  ChevronRight,
-  Heart,
-  Crown,
-  Scissors,
-  Volume2,
-  Sparkles,
-  Flame,
-} from "lucide-react";
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  HeartIcon,
+  ScissorsIcon,
+  VolumeIcon,
+  ShieldCheckIcon,
+} from "@/components/ui/icons";
 
 export function InteractiveShowcase() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -27,256 +25,222 @@ export function InteractiveShowcase() {
 
   const triggerTestAlert = () => {
     setAlertTriggered(true);
-    setTimeout(() => setAlertTriggered(false), 2000);
+    setTimeout(() => setAlertTriggered(false), 1800);
   };
 
   const incrementGoal = () => {
     setGoalProgress((prev) => (prev >= 100 ? 50 : prev + 5));
   };
 
+  const radius = 38;
+  const circumference = 2 * Math.PI * radius;
+
   return (
-    <section className="relative py-20 sm:py-28 bg-[#FAFAF9]">
+    <section className="py-20 sm:py-28 bg-[#FAFAFA] dark:bg-[#111113]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header with Carousel Arrows */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16">
-          <div>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
-              Make Your Stream <br className="hidden sm:inline" />
-              More <span className="gradient-orange-text">Interactive</span>
+        {/* Section Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div className="space-y-2">
+            <div className="font-mono text-[11px] uppercase tracking-widest text-[#52525B] dark:text-[#A1A1AA]">
+              INTERACTIVE MODULES // {String(activeSlide + 1).padStart(2, "0")} / 04
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl uppercase tracking-[0.06em] text-[#09090B] dark:text-white">
+              MAKE YOUR STREAM MORE INTERACTIVE.
             </h2>
           </div>
 
-          {/* Navigation Controls */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handlePrev}
-              className="w-10 h-10 rounded-full border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-700 shadow-xs hover:shadow transition-all active:scale-95"
+              className="w-9 h-9 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#18181B] hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] flex items-center justify-center text-[#09090B] dark:text-white transition-colors cursor-pointer"
               aria-label="Previous slide"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeftIcon className="w-4 h-4" />
             </button>
             <button
               type="button"
               onClick={handleNext}
-              className="w-10 h-10 rounded-full border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-700 shadow-xs hover:shadow transition-all active:scale-95"
+              className="w-9 h-9 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#18181B] hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] flex items-center justify-center text-[#09090B] dark:text-white transition-colors cursor-pointer"
               aria-label="Next slide"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRightIcon className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* 4 Feature Interactive Showcase Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          
+        {/* 4 Interactive Module Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* Card 1: Custom Alerts */}
-          <div className="bg-white rounded-3xl p-6 border border-slate-150/80 hover:border-orange-200 transition-all duration-300 shadow-card-soft hover:shadow-card-elevated flex flex-col justify-between group">
-            {/* Visual Box: Dark Alert Overlay */}
-            <div
+          <div
+            className={`bg-white dark:bg-[#18181B] rounded-xl p-5 border transition-colors flex flex-col justify-between ${
+              activeSlide === 0
+                ? "border-[#09090B] dark:border-white"
+                : "border-[#E4E4E7] dark:border-[#27272A]"
+            }`}
+          >
+            <button
+              type="button"
               onClick={triggerTestAlert}
-              className="w-full h-44 rounded-2xl bg-[#12111A] border border-zinc-800 p-4 flex flex-col items-center justify-center relative overflow-hidden cursor-pointer group/alert mb-6"
-              title="Click to preview alert animation"
+              className="w-full h-40 rounded-lg bg-[#09090B] text-white p-4 flex flex-col items-center justify-center relative cursor-pointer mb-5 text-left"
+              title="Click to preview alert"
             >
-              {/* Alert Glow Caustic */}
-              <div className="absolute inset-0 bg-gradient-to-t from-orange-500/10 to-transparent pointer-events-none" />
-
               <div
-                className={`flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-4 py-2.5 shadow-lg transition-transform ${
-                  alertTriggered ? "scale-105 ring-2 ring-orange-400" : "group-hover/alert:scale-102"
+                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-colors ${
+                  alertTriggered ? "bg-[#27272A]" : "bg-[#18181B]"
                 }`}
               >
-                <div className="w-9 h-9 rounded-lg bg-rose-500/20 border border-rose-500/30 flex items-center justify-center">
-                  <Heart className="w-5 h-5 text-rose-500 fill-rose-500 animate-pulse" />
-                </div>
+                <HeartIcon className="w-4 h-4 text-white shrink-0" />
                 <div>
-                  <div className="text-[10px] text-slate-400 font-medium">New Donation</div>
-                  <div className="text-sm font-black text-white">$50</div>
+                  <div className="font-mono text-[10px] text-[#A1A1AA]">NEW TIP</div>
+                  <div className="font-mono tabular-nums text-sm font-semibold text-white">
+                    ₹500.00
+                  </div>
                 </div>
               </div>
-
-              <div className="mt-3 text-xs text-orange-200 font-medium italic">
-                &quot;Keep going! ❤️&quot;
+              <div className="mt-3 flex items-center gap-1.5 font-mono text-[10px] text-[#A1A1AA]">
+                <VolumeIcon className="w-3 h-3" />
+                <span>{alertTriggered ? "ALERT DISPATCHED" : "CLICK TO TEST"}</span>
               </div>
+            </button>
 
-              <div className="absolute bottom-2 text-[9px] text-slate-500 flex items-center gap-1 opacity-60">
-                <Volume2 className="w-2.5 h-2.5" />
-                <span>Click to test sound</span>
-              </div>
-            </div>
-
-            {/* Content */}
             <div>
-              <h3 className="font-display font-bold text-lg text-slate-900 mb-2">
-                Custom Alerts
+              <h3 className="font-display text-xs uppercase tracking-[0.06em] text-[#09090B] dark:text-white mb-1.5">
+                CUSTOM ALERTS
               </h3>
-              <p className="text-sm text-slate-500 leading-relaxed font-normal">
-                Beautiful, animated alerts for donations, subs and more.
+              <p className="font-sans text-xs text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+                Crisp OBS browser source alerts for donations and milestones.
               </p>
             </div>
           </div>
 
           {/* Card 2: Goals & Milestones */}
-          <div className="bg-white rounded-3xl p-6 border border-slate-150/80 hover:border-orange-200 transition-all duration-300 shadow-card-soft hover:shadow-card-elevated flex flex-col justify-between group">
-            {/* Visual Box: Radial Circular Meter */}
-            <div
+          <div
+            className={`bg-white dark:bg-[#18181B] rounded-xl p-5 border transition-colors flex flex-col justify-between ${
+              activeSlide === 1
+                ? "border-[#09090B] dark:border-white"
+                : "border-[#E4E4E7] dark:border-[#27272A]"
+            }`}
+          >
+            <button
+              type="button"
               onClick={incrementGoal}
-              className="w-full h-44 rounded-2xl bg-gradient-to-b from-orange-50/50 to-amber-50/30 border border-orange-100 p-4 flex flex-col items-center justify-center relative overflow-hidden cursor-pointer mb-6"
-              title="Click to bump goal progress"
+              className="w-full h-40 rounded-lg bg-[#FAFAFA] dark:bg-[#09090B] p-4 flex flex-col items-center justify-center cursor-pointer mb-5"
+              title="Click to increment goal"
             >
-              {/* Radial Progress Ring */}
-              <div className="relative w-28 h-28 flex items-center justify-center">
-                <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+              <div className="relative w-24 h-24 flex items-center justify-center">
+                <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
                   <circle
                     cx="50"
                     cy="50"
-                    r="40"
-                    stroke="#FFEDD5"
-                    strokeWidth="8"
+                    r={radius}
+                    className="stroke-[#E4E4E7] dark:stroke-[#27272A]"
+                    strokeWidth="6"
                     fill="transparent"
                   />
                   <circle
                     cx="50"
                     cy="50"
-                    r="40"
-                    stroke="url(#goalGrad)"
-                    strokeWidth="8"
-                    strokeDasharray={2 * Math.PI * 40}
-                    strokeDashoffset={2 * Math.PI * 40 * (1 - goalProgress / 100)}
+                    r={radius}
+                    className="stroke-[#09090B] dark:stroke-white transition-all duration-300"
+                    strokeWidth="6"
+                    strokeDasharray={circumference}
+                    strokeDashoffset={circumference * (1 - goalProgress / 100)}
                     strokeLinecap="round"
                     fill="transparent"
-                    className="transition-all duration-500 ease-out"
                   />
-                  <defs>
-                    <linearGradient id="goalGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#FF5B14" />
-                      <stop offset="100%" stopColor="#FFA000" />
-                    </linearGradient>
-                  </defs>
                 </svg>
-
-                {/* Center Content */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <Crown className="w-4 h-4 text-orange-500 fill-orange-500 mb-0.5" />
-                  <span className="text-xl font-extrabold text-slate-900 leading-none">
-                    {goalProgress}%
-                  </span>
-                </div>
+                <span className="absolute font-mono tabular-nums text-sm font-semibold text-[#09090B] dark:text-white">
+                  {goalProgress}%
+                </span>
               </div>
+              <span className="mt-2 font-mono text-[10px] text-[#71717A]">
+                CLICK TO BUMP
+              </span>
+            </button>
 
-              <div className="text-[10px] text-orange-700 font-semibold mt-1">
-                New Dual PC Setup Goal
-              </div>
-            </div>
-
-            {/* Content */}
             <div>
-              <h3 className="font-display font-bold text-lg text-slate-900 mb-2">
-                Goals & Milestones
+              <h3 className="font-display text-xs uppercase tracking-[0.06em] text-[#09090B] dark:text-white mb-1.5">
+                GOALS &amp; MILESTONES
               </h3>
-              <p className="text-sm text-slate-500 leading-relaxed font-normal">
-                Set goals and let your community help you achieve them.
+              <p className="font-sans text-xs text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+                Live progress bars synchronized with incoming UPI settlements.
               </p>
             </div>
           </div>
 
-          {/* Card 3: Stream Widgets */}
-          <div className="bg-white rounded-3xl p-6 border border-slate-150/80 hover:border-orange-200 transition-all duration-300 shadow-card-soft hover:shadow-card-elevated flex flex-col justify-between group">
-            {/* Visual Box: Dark Live Chat Mockup */}
-            <div className="w-full h-44 rounded-2xl bg-[#100F18] border border-zinc-800 p-3.5 flex flex-col justify-end space-y-2 relative overflow-hidden mb-6">
-              <div className="absolute top-3 left-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-                OBS Chat Overlay
-              </div>
-
-              {/* Chat Message 1 */}
-              <div className="bg-white/5 rounded-lg px-2.5 py-1.5 border border-white/5 text-[11px] text-slate-200 flex items-center gap-1.5">
-                <span className="text-orange-400 font-bold">Aryan:</span>
-                <span>This is amazing! 🔥</span>
-              </div>
-
-              {/* Chat Message 2 */}
-              <div className="bg-white/5 rounded-lg px-2.5 py-1.5 border border-white/5 text-[11px] text-slate-200 flex items-center gap-1.5">
-                <span className="text-purple-400 font-bold">Priya:</span>
-                <span>Keep going! 💜</span>
-              </div>
-
-              {/* Chat Message 3 */}
-              <div className="bg-white/10 rounded-lg px-2.5 py-1.5 border border-white/10 text-[11px] text-white font-medium flex items-center gap-1.5 shadow-sm">
-                <span className="text-yellow-400 font-bold">Karan:</span>
-                <span>INSANE STREAM!</span>
-                <Flame className="w-3 h-3 text-orange-500 fill-orange-500" />
-              </div>
-            </div>
-
-            {/* Content */}
-            <div>
-              <h3 className="font-display font-bold text-lg text-slate-900 mb-2">
-                Stream Widgets
-              </h3>
-              <p className="text-sm text-slate-500 leading-relaxed font-normal">
-                Chat, event list, goal bars, leaderboards and more.
-              </p>
-            </div>
-          </div>
-
-          {/* Card 4: Clip & Highlight */}
-          <div className="bg-white rounded-3xl p-6 border border-slate-150/80 hover:border-orange-200 transition-all duration-300 shadow-card-soft hover:shadow-card-elevated flex flex-col justify-between group">
-            {/* Visual Box: Video Timeline Scrubber */}
-            <div className="w-full h-44 rounded-2xl bg-[#0F1117] border border-zinc-800 p-4 flex flex-col justify-between relative overflow-hidden mb-6">
-              
+          {/* Card 3: Auto Clipping */}
+          <div
+            className={`bg-white dark:bg-[#18181B] rounded-xl p-5 border transition-colors flex flex-col justify-between ${
+              activeSlide === 2
+                ? "border-[#09090B] dark:border-white"
+                : "border-[#E4E4E7] dark:border-[#27272A]"
+            }`}
+          >
+            <div className="w-full h-40 rounded-lg bg-[#FAFAFA] dark:bg-[#09090B] p-4 flex flex-col justify-between mb-5">
               <div className="flex items-center justify-between">
-                <div className="text-[10px] text-slate-400 font-mono">00:42:15 / 02:10:00</div>
-                <div className="w-6 h-6 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center">
-                  <Scissors className="w-3.5 h-3.5" />
-                </div>
+                <ScissorsIcon className="w-4 h-4 text-[#09090B] dark:text-white" />
+                <span className="font-mono text-[10px] text-[#71717A]">9:16 VERTICAL</span>
               </div>
-
-              {/* Timeline Track with Highlight Waveform */}
               <div className="space-y-1.5">
-                <div className="h-6 w-full bg-zinc-800/80 rounded-lg relative overflow-hidden flex items-center px-1">
-                  {/* Waveform Bars */}
-                  <div className="flex items-end gap-1 h-4 w-full">
-                    {[3, 6, 8, 4, 9, 12, 16, 14, 18, 12, 8, 5, 14, 16, 9, 7, 11, 15, 6].map(
-                      (h, i) => (
-                        <div
-                          key={i}
-                          style={{ height: `${h}px` }}
-                          className={`w-1 rounded-full ${
-                            i >= 6 && i <= 10
-                              ? "bg-[#FF5B14]"
-                              : "bg-slate-600"
-                          }`}
-                        />
-                      )
-                    )}
-                  </div>
-                  {/* Scrubber needle */}
-                  <div className="absolute left-[45%] top-0 bottom-0 w-0.5 bg-white shadow-xs" />
+                <div className="font-mono tabular-nums text-xs text-[#09090B] dark:text-white">
+                  00:14:22 - 00:14:52
                 </div>
-
-                <div className="flex items-center justify-between text-[9px] text-slate-400">
-                  <span className="text-[#FF5B14] font-bold">⚡ AI Highlight Detected</span>
-                  <span>1080p 60fps</span>
+                <div className="font-sans text-[11px] text-[#52525B] dark:text-[#A1A1AA]">
+                  Kinetic captions + 3-Act score 94/100
                 </div>
               </div>
-
+              <div className="w-full h-1 bg-[#E4E4E7] dark:bg-[#27272A] rounded-full overflow-hidden">
+                <div className="w-4/5 h-full bg-[#09090B] dark:bg-white" />
+              </div>
             </div>
 
-            {/* Content */}
             <div>
-              <h3 className="font-display font-bold text-lg text-slate-900 mb-2">
-                Clip & Highlight
+              <h3 className="font-display text-xs uppercase tracking-[0.06em] text-[#09090B] dark:text-white mb-1.5">
+                AUTO CLIPPING
               </h3>
-              <p className="text-sm text-slate-500 leading-relaxed font-normal">
-                Automatically create and share your best moments.
+              <p className="font-sans text-xs text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+                Capture hype peaks and export vertical shorts with word captions.
               </p>
             </div>
           </div>
 
-        </div>
+          {/* Card 4: AI Chat Guard */}
+          <div
+            className={`bg-white dark:bg-[#18181B] rounded-xl p-5 border transition-colors flex flex-col justify-between ${
+              activeSlide === 3
+                ? "border-[#09090B] dark:border-white"
+                : "border-[#E4E4E7] dark:border-[#27272A]"
+            }`}
+          >
+            <div className="w-full h-40 rounded-lg bg-[#FAFAFA] dark:bg-[#09090B] p-4 flex flex-col justify-between mb-5">
+              <div className="flex items-center justify-between">
+                <ShieldCheckIcon className="w-4 h-4 text-[#09090B] dark:text-white" />
+                <span className="font-mono text-[10px] text-[#71717A]">FILTER ACTIVE</span>
+              </div>
+              <div className="space-y-1.5 font-mono text-[11px]">
+                <div className="text-[#52525B] dark:text-[#A1A1AA]">
+                  [PASS] &quot;GGs bro, keep grinding&quot;
+                </div>
+                <div className="text-[#DC2626] dark:text-[#EF4444]">
+                  [MASK] &quot;Call me at [REDACTED]&quot;
+                </div>
+              </div>
+              <div className="font-mono text-[10px] text-[#71717A]">
+                LATENCY: 4MS
+              </div>
+            </div>
 
+            <div>
+              <h3 className="font-display text-xs uppercase tracking-[0.06em] text-[#09090B] dark:text-white mb-1.5">
+                AI CHAT GUARD
+              </h3>
+              <p className="font-sans text-xs text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+                Censor PII, spam links, and toxicity before alerts hit your screen.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

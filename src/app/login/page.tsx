@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ShieldCheckIcon, ArrowRightIcon, LockIcon, MailIcon } from "@/components/ui/icons";
+import { StreamlyBrandLogo } from "@/components/brand/StreamlyBrandLogo";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { CreatorLoginSchema } from "@/schemas/tipping";
 
 export default function LoginPage() {
@@ -15,7 +16,7 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setError(null);
     setLoading(true);
@@ -27,7 +28,6 @@ export default function LoginPage() {
       return;
     }
 
-    // Authenticate studio session and route to dashboard
     setTimeout(() => {
       setLoading(false);
       router.push("/dashboard");
@@ -35,46 +35,35 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center p-4 sm:p-6 overflow-hidden bg-zinc-950">
-      {/* Subtle background grid pattern */}
-      <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:24px_24px]" />
+    <main className="relative min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 bg-white dark:bg-[#09090B] text-[#09090B] dark:text-white">
+      <div className="fixed top-4 right-4 z-20">
+        <ThemeToggle />
+      </div>
 
-      {/* Center Login Card */}
-      <div className="relative z-10 w-full max-w-md rounded-2xl bg-zinc-900/90 border border-zinc-800 p-8 shadow-2xl backdrop-blur-2xl">
-        {/* Brand Header */}
-        <div className="text-center mb-8 space-y-2">
-          <Link href="/" className="inline-flex items-center gap-2 group">
-            <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-xs">
-              <Image
-                src="/brand/streamly-icon.png"
-                alt="Streamly"
-                fill
-                className="object-cover"
-              />
-            </div>
-            <span className="font-display font-extrabold text-2xl text-white tracking-wider">
-              STREAMLY
-            </span>
+      <div className="w-full max-w-md rounded-xl bg-[#FAFAFA] dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] p-8">
+        <div className="text-center mb-8 space-y-3">
+          <Link href="/" className="inline-flex items-center justify-center">
+            <StreamlyBrandLogo size={32} showText />
           </Link>
-          <h2 className="text-xl font-display font-bold text-white pt-2">
-            Creator Studio Login
-          </h2>
-          <p className="text-xs text-zinc-400">
-            Access your direct UPI tipping dashboard, OBS widgets, and revenue
+          <h1 className="font-display text-xl uppercase tracking-[0.06em] text-[#09090B] dark:text-white pt-2">
+            CREATOR STUDIO LOGIN
+          </h1>
+          <p className="font-sans text-xs text-[#52525B] dark:text-[#A1A1AA]">
+            Access your direct UPI tipping dashboard, OBS widgets, and revenue ledger
           </p>
         </div>
 
         {/* Platform Selector Tabs */}
-        <div className="grid grid-cols-3 gap-2 mb-6 p-1 rounded-xl bg-zinc-950 border border-zinc-800">
+        <div className="grid grid-cols-3 gap-1.5 mb-6 p-1 rounded-lg bg-white dark:bg-[#09090B] border border-[#E4E4E7] dark:border-[#27272A]">
           {(["YOUTUBE", "TWITCH", "KICK"] as const).map((p) => (
             <button
               key={p}
               type="button"
               onClick={() => setPlatform(p)}
-              className={`py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+              className={`py-2 text-xs font-sans font-semibold rounded-md transition-colors cursor-pointer ${
                 platform === p
-                  ? "bg-zinc-800 text-white shadow-xs"
-                  : "text-zinc-400 hover:text-white"
+                  ? "bg-[#09090B] text-white dark:bg-white dark:text-[#09090B]"
+                  : "text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-white"
               }`}
             >
               {p}
@@ -84,7 +73,7 @@ export default function LoginPage() {
 
         {/* Error Alert */}
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs text-center font-medium">
+          <div className="mb-4 p-3 rounded-lg bg-white dark:bg-[#18181B] border border-[#DC2626] dark:border-[#EF4444] text-[#DC2626] dark:text-[#EF4444] text-xs text-center font-medium">
             {error}
           </div>
         )}
@@ -92,34 +81,34 @@ export default function LoginPage() {
         {/* Login Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
+            <label className="block font-sans text-[11px] font-medium text-[#52525B] dark:text-[#A1A1AA] uppercase tracking-wider mb-1.5">
               Email / Streaming ID
             </label>
             <div className="relative">
-              <MailIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+              <MailIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A]" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-indigo-500 focus:outline-none text-sm text-white transition-colors"
+                className="w-full h-10 pl-10 pr-4 rounded-lg bg-white dark:bg-[#09090B] border border-[#E4E4E7] dark:border-[#27272A] focus:border-[#09090B] dark:focus:border-white focus:outline-none text-xs text-[#09090B] dark:text-white placeholder:text-[#71717A] transition-colors"
                 placeholder="creator@streaming.in"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
+            <label className="block font-sans text-[11px] font-medium text-[#52525B] dark:text-[#A1A1AA] uppercase tracking-wider mb-1.5">
               Password
             </label>
             <div className="relative">
-              <LockIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+              <LockIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A]" />
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-indigo-500 focus:outline-none text-sm text-white transition-colors"
+                className="w-full h-10 pl-10 pr-4 rounded-lg bg-white dark:bg-[#09090B] border border-[#E4E4E7] dark:border-[#27272A] focus:border-[#09090B] dark:focus:border-white focus:outline-none text-xs text-[#09090B] dark:text-white placeholder:text-[#71717A] transition-colors"
                 placeholder="••••••••••••"
               />
             </div>
@@ -128,7 +117,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl font-bold text-sm text-white bg-zinc-100 hover:bg-white text-zinc-900 transition-all flex items-center justify-center gap-2 active:scale-98 disabled:opacity-60 mt-2 cursor-pointer"
+            className="w-full h-10 rounded-lg font-sans font-semibold text-xs bg-[#09090B] text-white hover:bg-[#27272A] dark:bg-white dark:text-[#09090B] dark:hover:bg-[#E4E4E7] transition-colors flex items-center justify-center gap-2 disabled:opacity-60 mt-2 cursor-pointer"
           >
             {loading ? (
               <span>Authenticating Studio...</span>
@@ -142,19 +131,19 @@ export default function LoginPage() {
         </form>
 
         {/* Footer info */}
-        <div className="mt-6 pt-6 border-t border-zinc-800 text-center space-y-3">
-          <div className="flex items-center justify-center gap-2 text-xs text-emerald-400">
-            <ShieldCheckIcon className="w-4 h-4" />
-            <span>256-Bit Encrypted Creator Portal</span>
+        <div className="mt-6 pt-6 border-t border-[#E4E4E7] dark:border-[#27272A] text-center space-y-3">
+          <div className="flex items-center justify-center gap-2 text-xs text-[#52525B] dark:text-[#A1A1AA]">
+            <ShieldCheckIcon className="w-4 h-4 text-[#09090B] dark:text-white" />
+            <span className="font-mono text-[11px] tracking-tight">TLS 1.3 // 256-BIT SESSION</span>
           </div>
           <Link
             href="/"
-            className="block text-xs text-zinc-400 hover:text-white transition-colors"
+            className="block font-sans text-xs text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-white transition-colors"
           >
-            ← Return to Streamly Homepage
+            Return to Streamly Homepage
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

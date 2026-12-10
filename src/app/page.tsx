@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { Navbar } from "@/components/home/Navbar";
 import { Hero } from "@/components/home/Hero";
 import { FeaturePillars } from "@/components/home/FeaturePillars";
@@ -17,38 +17,17 @@ export default function Home() {
   const [demoModalOpen, setDemoModalOpen] = useState(false);
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FAFAF9] text-slate-900 selection:bg-orange-500 selection:text-white">
-      {/* Top Navigation */}
+    <main className="min-h-screen flex flex-col bg-white dark:bg-[#09090B] text-[#09090B] dark:text-white selection:bg-[#09090B] selection:text-white dark:selection:bg-white dark:selection:text-[#09090B]">
       <Navbar />
-
-      {/* Hero Section */}
       <Hero onWatchDemo={() => setDemoModalOpen(true)} />
-
-      {/* 4 Feature Pillars (Donations, Alerts, Widgets, Analytics) */}
       <FeaturePillars />
-
-      {/* Everything a Creator Needs (Powerful Tools & Isometric Dashboard) */}
       <DashboardShowcase />
-
-      {/* Make Your Stream More Interactive (Carousel / Live Previews) */}
       <InteractiveShowcase />
-
-      {/* Works with Your Favourite Tools (Integrations Bar) */}
       <IntegrationsBar />
-
-      {/* Built for Creators. Trusted by Thousands. (Checklist & Streamer Mosaic) */}
       <CreatorTrust />
-
-      {/* Simple, Transparent Pricing (Monthly / Yearly Tiers) */}
       <PricingSection />
-
-      {/* Join Streamly Today (Dark Metallic CTA Banner) */}
       <CtaBanner />
-
-      {/* Footer */}
       <Footer />
-
-      {/* Interactive Watch Demo Walkthrough Modal */}
       <WatchDemoModal
         isOpen={demoModalOpen}
         onClose={() => setDemoModalOpen(false)}

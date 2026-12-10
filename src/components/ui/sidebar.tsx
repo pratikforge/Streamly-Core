@@ -89,7 +89,7 @@ export const DesktopSidebar = ({
   return (
     <motion.div
       className={cn(
-        "h-full px-4 py-4 hidden md:flex md:flex-col bg-neutral-100 dark:bg-neutral-800 w-[300px] flex-shrink-0",
+        "h-full px-4 py-4 hidden md:flex md:flex-col bg-[#FAFAFA] dark:bg-[#111113] border-r border-[#E4E4E7] dark:border-[#27272A] w-[300px] flex-shrink-0",
         className
       )}
       animate={{
@@ -114,13 +114,13 @@ export const MobileSidebar = ({
     <>
       <div
         className={cn(
-          "h-10 px-4 py-4 flex flex-row md:hidden items-center justify-between bg-neutral-100 dark:bg-neutral-800 w-full"
+          "h-12 px-4 py-3 flex flex-row md:hidden items-center justify-between bg-[#FAFAFA] dark:bg-[#111113] border-b border-[#E4E4E7] dark:border-[#27272A] w-full"
         )}
         {...props}
       >
         <div className="flex justify-end z-20 w-full">
           <MenuIcon
-            className="w-5 h-5 text-neutral-800 dark:text-neutral-200 cursor-pointer"
+            className="w-5 h-5 text-[#09090B] dark:text-white cursor-pointer"
             onClick={() => setOpen(!open)}
           />
         </div>
@@ -135,12 +135,12 @@ export const MobileSidebar = ({
                 ease: "easeInOut",
               }}
               className={cn(
-                "fixed h-full w-full inset-0 bg-white dark:bg-neutral-900 p-10 z-[100] flex flex-col justify-between",
+                "fixed h-full w-full inset-0 bg-white dark:bg-[#09090B] p-10 z-[100] flex flex-col justify-between",
                 className
               )}
             >
               <div
-                className="absolute right-10 top-10 z-50 text-neutral-800 dark:text-neutral-200 cursor-pointer"
+                className="absolute right-10 top-10 z-50 text-[#09090B] dark:text-white cursor-pointer"
                 onClick={() => setOpen(!open)}
               >
                 <XIcon className="w-5 h-5" />
@@ -178,10 +178,10 @@ export const SidebarLink = ({
         }
       }}
       className={cn(
-        "flex items-center justify-start gap-3 group/sidebar py-2.5 px-2.5 rounded-xl transition duration-150",
+        "flex items-center justify-start gap-3 group/sidebar py-2.5 px-2.5 rounded-lg transition duration-150",
         active
-          ? "bg-brand-600/20 text-[#FF5B14] font-bold"
-          : "text-neutral-700 dark:text-neutral-200 hover:bg-neutral-200/60 dark:hover:bg-neutral-700/60",
+          ? "bg-[#09090B] text-white dark:bg-white dark:text-[#09090B] font-semibold"
+          : "text-[#52525B] dark:text-[#A1A1AA] hover:bg-[#F4F4F5] dark:hover:bg-[#18181B] hover:text-[#09090B] dark:hover:text-white",
         className
       )}
       {...props}
@@ -193,8 +193,8 @@ export const SidebarLink = ({
           opacity: animate ? (open ? 1 : 0) : 1,
         }}
         className={cn(
-          "text-sm group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block !p-0 !m-0",
-          active ? "text-[#FF5B14] font-bold" : "text-neutral-700 dark:text-neutral-200"
+          "font-sans text-sm group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block !p-0 !m-0",
+          active ? "text-white dark:text-[#09090B] font-semibold" : "text-[#52525B] dark:text-[#A1A1AA] group-hover/sidebar:text-[#09090B] dark:group-hover/sidebar:text-white"
         )}
       >
         {link.label}
