@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, Globe, Settings, Menu, X } from "lucide-react";
+import { StreamlyBrandLogo } from "@/components/brand/StreamlyBrandLogo";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { ArrowRightIcon, SettingsIcon, MenuIcon, XIcon } from "@/components/ui/icons";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -11,7 +13,7 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 16);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -27,40 +29,16 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
         isScrolled
-          ? "bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-sm py-3.5"
-          : "bg-white/60 backdrop-blur-sm py-5 border-b border-transparent"
+          ? "bg-white/95 dark:bg-[#09090B]/95 backdrop-blur-md border-b border-[#E4E4E7] dark:border-[#27272A] py-3"
+          : "bg-white/80 dark:bg-[#09090B]/80 backdrop-blur-sm py-4 border-b border-[#E4E4E7]/60 dark:border-[#27272A]/60"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="relative w-8 h-8 flex items-center justify-center rounded-xl bg-gradient-to-br from-[#FF5B14] to-[#FFA000] shadow-sm shadow-orange-500/20 group-hover:scale-105 transition-transform">
-              {/* Geometric Streamly Polygon SVG */}
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                className="w-5 h-5 text-white"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M6 4L18 10L14 18L4 14L6 4Z"
-                  fill="white"
-                  fillOpacity="0.9"
-                />
-                <path
-                  d="M10 7L19 12L16 20L8 16L10 7Z"
-                  fill="#FFD2A8"
-                  fillOpacity="0.8"
-                />
-              </svg>
-            </div>
-            <span className="font-display font-extrabold text-xl text-slate-900 tracking-tight">
-              Streamly
-            </span>
+          <Link href="/" className="flex items-center">
+            <StreamlyBrandLogo size={28} showText />
           </Link>
 
           {/* Center Navigation Links (Desktop) */}
@@ -72,15 +50,15 @@ export function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={() => setActiveNav(link.name)}
-                  className={`text-sm font-medium transition-colors relative py-1 ${
+                  className={`font-sans text-xs font-medium transition-colors relative py-1 ${
                     isActive
-                      ? "text-slate-900 font-semibold"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "text-[#09090B] dark:text-white font-semibold"
+                      : "text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-white"
                   }`}
                 >
                   {link.name}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#FF5B14] rounded-full" />
+                    <span className="absolute bottom-0 left-0 right-0 h-px bg-[#09090B] dark:bg-white" />
                   )}
                 </a>
               );
@@ -88,61 +66,58 @@ export function Navbar() {
           </nav>
 
           {/* Right Controls */}
-          <div className="hidden sm:flex items-center gap-3">
-            {/* Language / Region Icon */}
-            <button
-              type="button"
-              className="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition-colors"
-              title="Change Language"
-              aria-label="Language selector"
-            >
-              <span className="text-xs font-bold font-mono">文A</span>
-            </button>
+          <div className="hidden sm:flex items-center gap-2.5">
+            <ThemeToggle />
 
-            {/* Settings Gear Icon */}
             <Link
               href="/dashboard"
-              className="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition-colors"
+              className="h-9 w-9 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#18181B] text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-white hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] flex items-center justify-center transition-colors"
               title="Dashboard Settings"
               aria-label="Settings"
             >
-              <Settings className="w-4 h-4" />
+              <SettingsIcon className="w-4 h-4" />
             </Link>
 
-            {/* Primary 'Get Started' Button */}
+            <Link
+              href="/login"
+              className="h-9 px-3.5 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#18181B] text-[#09090B] dark:text-white hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] text-xs font-semibold inline-flex items-center transition-colors"
+            >
+              Sign In
+            </Link>
+
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-900 hover:bg-black text-white text-xs font-semibold tracking-wide shadow-xs hover:shadow-sm transition-all transform active:scale-95"
+              className="h-9 px-4 rounded-lg bg-[#09090B] text-white hover:bg-[#27272A] dark:bg-white dark:text-[#09090B] dark:hover:bg-[#E4E4E7] text-xs font-semibold inline-flex items-center gap-2 transition-colors"
             >
               <span>Get Started</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRightIcon className="w-3.5 h-3.5" />
             </Link>
           </div>
 
           {/* Mobile Menu Button */}
           <div className="flex sm:hidden items-center gap-2">
+            <ThemeToggle />
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zinc-900 text-white text-xs font-semibold"
+              className="h-8 px-3 rounded-lg bg-[#09090B] text-white dark:bg-white dark:text-[#09090B] text-xs font-semibold inline-flex items-center gap-1"
             >
-              <span>Get Started</span>
-              <ArrowRight className="w-3 h-3" />
+              <span>Studio</span>
+              <ArrowRightIcon className="w-3 h-3" />
             </Link>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-700 hover:bg-slate-100"
+              className="h-8 w-8 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#18181B] text-[#09090B] dark:text-white flex items-center justify-center cursor-pointer"
               aria-label="Toggle menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <XIcon className="w-4 h-4" /> : <MenuIcon className="w-4 h-4" />}
             </button>
           </div>
-
         </div>
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-3 pt-3 pb-4 border-t border-slate-200/60 bg-white/95 rounded-2xl p-4 shadow-xl space-y-3">
+          <div className="md:hidden mt-3 pt-3 pb-4 border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#111113] rounded-xl p-4 space-y-2">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -151,18 +126,29 @@ export function Navbar() {
                   setActiveNav(link.name);
                   setMobileMenuOpen(false);
                 }}
-                className={`block px-3 py-2 rounded-lg text-sm font-medium ${
-                  activeNav === link.name
-                    ? "bg-orange-50 text-[#FF5B14] font-semibold"
-                    : "text-slate-700 hover:bg-slate-50"
-                }`}
+                className="block px-3 py-2 rounded-lg font-sans text-sm font-medium text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-white hover:bg-[#F4F4F5] dark:hover:bg-[#18181B] transition-colors"
               >
                 {link.name}
               </a>
             ))}
+            <div className="pt-2 border-t border-[#E4E4E7] dark:border-[#27272A] flex items-center gap-2">
+              <Link
+                href="/login"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex-1 h-9 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] text-xs font-semibold flex items-center justify-center text-[#09090B] dark:text-white"
+              >
+                Sign In
+              </Link>
+              <Link
+                href="/dashboard"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex-1 h-9 rounded-lg bg-[#09090B] text-white dark:bg-white dark:text-[#09090B] text-xs font-semibold flex items-center justify-center"
+              >
+                Open Studio
+              </Link>
+            </div>
           </div>
         )}
-
       </div>
     </header>
   );
