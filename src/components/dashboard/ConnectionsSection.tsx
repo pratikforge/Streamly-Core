@@ -108,7 +108,7 @@ const getDefaultPlatforms = (creatorSlug: string): Record<string, PlatformConnec
   },
 });
 
-export function ConnectionsSection({ creatorSlug = "casetoo" }: ConnectionsSectionProps) {
+export function ConnectionsSection({ creatorSlug = "aarav" }: ConnectionsSectionProps) {
   const [connections, setConnections] = useState<Record<string, PlatformConnectionStatus>>(() =>
     getDefaultPlatforms(creatorSlug)
   );
@@ -117,6 +117,10 @@ export function ConnectionsSection({ creatorSlug = "casetoo" }: ConnectionsSecti
   const [lastCheckedAt, setLastCheckedAt] = useState<string | null>(null);
   const [redirectNotice, setRedirectNotice] = useState<string | null>(null);
   const [copiedOverlay, setCopiedOverlay] = useState<boolean>(false);
+  const [ytChannelSummary, setYtChannelSummary] = useState<{
+    handle?: string | null;
+    remainingUnits?: number;
+  } | null>(null);
 
   // Modal State
   const [activeModalPlatform, setActiveModalPlatform] = useState<PlatformConnectionStatus | null>(null);
@@ -166,7 +170,22 @@ export function ConnectionsSection({ creatorSlug = "casetoo" }: ConnectionsSecti
         params.set("instagram_user", saved.instagram.accountIdentifier);
       }
 
-      const res = await fetch(`/api/connections/check?${params.toString()}`);
+      const [res, ytRes] = await Promise.all([
+        fetch(`/api/connections/check?${params.toString()}`),
+        fetch(`/api/youtube/channel?creatorSlug=${encodeURIComponent(creatorSlug)}`),
+      ]);
+      if (ytRes.ok) {
+        const ytData = await ytRes.json();
+        if (ytData?.channel) {
+          setYtChannelSummary({
+            handle: ytData.channel.handle,
+            remainingUnits: Math.max(
+              0,
+              (ytData.quota?.safetyCeiling ?? 9600) - (ytData.quota?.unitsUsedToday ?? 0)
+            ),
+          });
+        }
+      }
       if (res.ok) {
         const data = await res.json();
         const updated = { ...data.connections };
@@ -376,13 +395,27 @@ export function ConnectionsSection({ creatorSlug = "casetoo" }: ConnectionsSecti
     }
   };
 
-  const handleDisconnect = () => {
+  const handleDisconnect = async () => {
     if (!activeModalPlatform) return;
     const platformId = activeModalPlatform.id;
 
     const saved = loadSavedAccounts();
     delete saved[platformId];
     saveAccountsToStorage(saved);
+
+    try {
+      await fetch("/api/connections/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          platform: platformId,
+          creatorId: creatorSlug,
+          action: "disconnect",
+        }),
+      });
+    } catch {
+      // Offline fallback
+    }
 
     const defaultPlat = getDefaultPlatforms(creatorSlug)[platformId];
     setConnections((prev) => ({
@@ -484,14 +517,16 @@ export function ConnectionsSection({ creatorSlug = "casetoo" }: ConnectionsSecti
 
           <div className="p-3.5 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-800 space-y-1">
             <div className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
-              OBS Overlay Pipeline
+              YouTube Shorts &amp; OBS Pipeline
             </div>
             <div className="text-base font-bold font-mono flex items-center gap-1.5">
-              <span>Operational</span>
+              <span>{ytChannelSummary?.handle || "Operational"}</span>
               <ShieldCheckIcon className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-400" />
             </div>
             <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
-              SSE listener active for alerts
+              {ytChannelSummary?.remainingUnits !== undefined
+                ? `${ytChannelSummary.remainingUnits.toLocaleString()} YouTube quota units available`
+                : "SSE listener active for alerts"}
             </div>
           </div>
         </div>

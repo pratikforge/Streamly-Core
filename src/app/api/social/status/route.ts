@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { SocialPublisherService } from "@/lib/socialPublisher";
-
-const publisher = new SocialPublisherService();
+import { getStudioProfileByToken } from "@/lib/creatorProfiles";
+import {
+  isPlatformConnectedForSession,
+  sharedSocialPublisher,
+} from "@/lib/socialConnectionStore";
 
 /**
  * Authenticated Social Platform Status API
@@ -26,38 +28,53 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  // Determine connected platform readiness from environment flags without leaking raw values
+  const { searchParams } = new URL(req.url);
+  const querySlug = searchParams.get("creatorSlug")?.trim().toLowerCase();
+  const profile = getStudioProfileByToken(token);
+  const creatorSlug = querySlug || profile?.slug;
+
+  const ytConn = isPlatformConnectedForSession("youtube", token, creatorSlug);
+  const igConn = isPlatformConnectedForSession("instagram", token, creatorSlug);
+  const ttConn = isPlatformConnectedForSession("tiktok", token, creatorSlug);
+  const bskyConn = isPlatformConnectedForSession("bluesky", token, creatorSlug);
+
   const youtubeConfigured = Boolean(
-    process.env.YOUTUBE_CLIENT_ID || process.env.YOUTUBE_ACCESS_TOKEN || process.env.NODE_ENV !== "production"
+    ytConn.connected || process.env.YOUTUBE_CLIENT_ID || process.env.NODE_ENV !== "production"
   );
-  const instagramConfigured = Boolean(
-    process.env.INSTAGRAM_ACCESS_TOKEN || process.env.META_APP_SECRET
-  );
-  const tiktokConfigured = Boolean(
-    process.env.TIKTOK_ACCESS_TOKEN || process.env.TIKTOK_CLIENT_KEY
-  );
+  const instagramConfigured = Boolean(igConn.connected || process.env.META_APP_SECRET);
+  const tiktokConfigured = Boolean(ttConn.connected || process.env.TIKTOK_CLIENT_KEY);
   const blueskyConfigured = Boolean(
-    process.env.BLUESKY_HANDLE && process.env.BLUESKY_APP_PASSWORD
+    bskyConn.connected || (process.env.BLUESKY_HANDLE && process.env.BLUESKY_APP_PASSWORD)
   );
 
-  const userId = "creator_authenticated";
+  const quotaKey = creatorSlug ? `yt_${creatorSlug}` : "creator_authenticated";
+  const unitsUsedToday = sharedSocialPublisher.getYouTubeDailyUsage(quotaKey);
+  const safetyCeiling = 9600;
+  const remainingUploads = Math.max(0, Math.floor((safetyCeiling - unitsUsedToday) / 1600));
 
   return NextResponse.json({
     authenticated: true,
+    creatorSlug: creatorSlug || null,
     platforms: {
       youtube: {
         connected: youtubeConfigured,
-        quotaAvailable: publisher.canUploadToYouTube(userId),
-        unitsUsedToday: publisher.getYouTubeDailyUsage(userId),
+        handle: ytConn.accountIdentifier || null,
+        quotaAvailable: sharedSocialPublisher.canUploadToYouTube(quotaKey),
+        unitsUsedToday,
+        safetyCeiling,
+        remainingUploads,
       },
       instagram: {
         connected: instagramConfigured,
+        handle: igConn.accountIdentifier || null,
       },
       tiktok: {
         connected: tiktokConfigured,
+        handle: ttConn.accountIdentifier || null,
       },
       bluesky: {
         connected: blueskyConfigured,
+        handle: bskyConn.accountIdentifier || null,
       },
     },
     checkedAt: new Date().toISOString(),

@@ -7,9 +7,13 @@ import { ShieldCheckIcon, ArrowRightIcon, LockIcon, MailIcon } from "@/component
 import { StreamlyBrandLogo } from "@/components/brand/StreamlyBrandLogo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { CreatorLoginSchema } from "@/schemas/tipping";
+import { useStreamlyStore } from "@/store";
+import { listSelectableStudioProfiles } from "@/lib/creatorProfiles";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { switchCreatorProfile } = useStreamlyStore();
+  const studioProfiles = listSelectableStudioProfiles();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [platform, setPlatform] = useState<"YOUTUBE" | "TWITCH" | "KICK">("YOUTUBE");
@@ -129,6 +133,34 @@ export default function LoginPage() {
             )}
           </button>
         </form>
+
+        {/* Quick Studio Access */}
+        <div className="mt-6 pt-5 border-t border-[#E4E4E7] dark:border-[#27272A] space-y-2.5">
+          <div className="font-mono text-[10px] uppercase tracking-wider text-[#71717A]">
+            Verified Studio Profiles
+          </div>
+          {studioProfiles.map((profile) => (
+            <button
+              key={profile.slug}
+              type="button"
+              onClick={() => {
+                switchCreatorProfile(profile.slug);
+                router.push("/dashboard");
+              }}
+              className="w-full p-3 rounded-lg bg-white dark:bg-[#09090B] border border-[#E4E4E7] dark:border-[#27272A] hover:border-[#09090B] dark:hover:border-white text-left flex items-center justify-between gap-3 transition-colors cursor-pointer"
+            >
+              <div className="min-w-0">
+                <div className="text-xs font-semibold text-[#09090B] dark:text-white truncate">
+                  Continue as {profile.displayName}
+                </div>
+                <div className="font-mono text-[11px] text-[#71717A] truncate">
+                  {profile.handle} · {profile.slug === "aarav" ? "YouTube & Socials Linked" : "Standard Profile"}
+                </div>
+              </div>
+              <ArrowRightIcon className="w-3.5 h-3.5 text-[#71717A] shrink-0" />
+            </button>
+          ))}
+        </div>
 
         {/* Footer info */}
         <div className="mt-6 pt-6 border-t border-[#E4E4E7] dark:border-[#27272A] text-center space-y-3">

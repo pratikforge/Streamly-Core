@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { SocialPlatform } from "@/lib/socialPublisher";
+import { useStreamlyStore } from "@/store";
 
 interface SocialPublishModalProps {
   isOpen: boolean;
@@ -27,36 +28,90 @@ interface ErrorDetails {
   code?: string;
 }
 
+interface PlatformStatusInfo {
+  connected: boolean;
+  handle?: string | null;
+  quotaAvailable?: boolean;
+  unitsUsedToday?: number;
+  safetyCeiling?: number;
+  remainingUploads?: number;
+}
+
 export function SocialPublishModal({
   isOpen,
   onClose,
   clip,
 }: SocialPublishModalProps) {
-  const [selectedPlatform, setSelectedPlatform] = useState<SocialPlatform>("instagram");
+  const { currentCreator, studioToken } = useStreamlyStore();
+  const creatorSlug = currentCreator?.slug || "aarav";
+
+  const [selectedPlatform, setSelectedPlatform] = useState<SocialPlatform>("youtube");
   const [caption, setCaption] = useState<string>(
     clip.autoHookText
-      ? `${clip.autoHookText} - Highlight clip from live stream! #streamly`
-      : `${clip.title} - Highlight clip from live stream! #streamly`
+      ? `${clip.autoHookText} - Highlight clip from live stream! #streamly #Shorts`
+      : `${clip.title} - Highlight clip from live stream! #streamly #Shorts`
   );
+  const [privacyStatus, setPrivacyStatus] = useState<"public" | "unlisted" | "private">("public");
+  const [tagsInput, setTagsInput] = useState<string>("streamly, shorts, gaming");
   const [stage, setStage] = useState<PublishStage>("IDLE");
   const [statusMessage, setStatusMessage] = useState<string>("");
   const [errorDetails, setErrorDetails] = useState<ErrorDetails | null>(null);
   const [publishedUrl, setPublishedUrl] = useState<string | null>(null);
+  const [studioUrl, setStudioUrl] = useState<string | null>(null);
+  const [channelHandle, setChannelHandle] = useState<string | null>(null);
   const [copied, setCopied] = useState<boolean>(false);
+  const [platformStatus, setPlatformStatus] = useState<Record<string, PlatformStatusInfo>>({});
+
+  useEffect(() => {
+    if (!isOpen) return;
+    let active = true;
+
+    fetch(`/api/social/status?creatorSlug=${encodeURIComponent(creatorSlug)}`, {
+      headers: {
+        Authorization: `Bearer ${studioToken}`,
+      },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data?.platforms) {
+          setPlatformStatus(data.platforms);
+        }
+      })
+      .catch(() => {
+        // Ignore transient status fetch failure
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [isOpen, creatorSlug, studioToken]);
 
   if (!isOpen) return null;
+
+  const activePlatformInfo = platformStatus[selectedPlatform];
+  const ytRemainingUnits =
+    platformStatus.youtube?.safetyCeiling !== undefined &&
+    platformStatus.youtube?.unitsUsedToday !== undefined
+      ? Math.max(0, platformStatus.youtube.safetyCeiling - platformStatus.youtube.unitsUsedToday)
+      : 9600;
 
   const handleStartPublish = async () => {
     setStage("PUBLISHING");
     setStatusMessage(`Publishing clip to ${selectedPlatform.toUpperCase()}...`);
     setErrorDetails(null);
 
+    const parsedTags = tagsInput
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean)
+      .slice(0, 15);
+
     try {
       const res = await fetch("/api/social/publish", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: "Bearer streamly_creator_session_token",
+          Authorization: `Bearer ${studioToken}`,
         },
         body: JSON.stringify({
           clipId: clip.id,
@@ -64,6 +119,10 @@ export function SocialPublishModal({
           title: clip.title,
           caption,
           platforms: [selectedPlatform],
+          creatorSlug,
+          ...(selectedPlatform === "youtube"
+            ? { privacyStatus, tags: parsedTags }
+            : {}),
         }),
       });
 
@@ -85,6 +144,8 @@ export function SocialPublishModal({
 
       if (platformResult && platformResult.status === "SUCCESS") {
         setPublishedUrl(platformResult.postUrl);
+        setStudioUrl(platformResult.studioUrl || null);
+        setChannelHandle(platformResult.channelHandle || null);
         setStage("SUCCESS");
         setStatusMessage(`Successfully published to ${selectedPlatform.toUpperCase()}!`);
       } else if (platformResult && platformResult.status === "QUOTA_EXCEEDED") {
@@ -175,23 +236,66 @@ export function SocialPublishModal({
         {/* Content Body */}
         {stage === "IDLE" ? (
           <div className="space-y-4 text-xs">
-            {/* Destination Platform Dropdown (Rule 5: No button grids) */}
+            {/* Destination Platform Dropdown */}
             <div>
-              <label htmlFor="destination-platform-select" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
-                Destination Platform
-              </label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label htmlFor="destination-platform-select" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                  Destination Platform
+                </label>
+                {activePlatformInfo?.connected && (
+                  <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                    Connected: {activePlatformInfo.handle || `@${creatorSlug}`}
+                  </span>
+                )}
+              </div>
               <select
                 id="destination-platform-select"
                 value={selectedPlatform}
                 onChange={(e) => setSelectedPlatform(e.target.value as SocialPlatform)}
                 className="w-full h-9 px-3 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-medium text-zinc-900 dark:text-zinc-100 shadow-xs focus:outline-hidden focus:border-zinc-500 cursor-pointer"
               >
-                <option value="instagram">Instagram Reels</option>
                 <option value="youtube">YouTube Shorts</option>
+                <option value="instagram">Instagram Reels</option>
                 <option value="tiktok">TikTok Video</option>
                 <option value="bluesky">Bluesky Video</option>
               </select>
             </div>
+
+            {selectedPlatform === "youtube" && (
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="yt-visibility-select" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+                    Visibility
+                  </label>
+                  <select
+                    id="yt-visibility-select"
+                    value={privacyStatus}
+                    onChange={(e) =>
+                      setPrivacyStatus(e.target.value as "public" | "unlisted" | "private")
+                    }
+                    className="w-full h-9 px-2.5 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-900 dark:text-zinc-100 cursor-pointer"
+                  >
+                    <option value="public">Public</option>
+                    <option value="unlisted">Unlisted</option>
+                    <option value="private">Private</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="yt-tags-input" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+                    Tags
+                  </label>
+                  <input
+                    id="yt-tags-input"
+                    type="text"
+                    value={tagsInput}
+                    onChange={(e) => setTagsInput(e.target.value)}
+                    className="w-full h-9 px-2.5 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-900 dark:text-zinc-100"
+                    placeholder="streamly, shorts, gaming"
+                  />
+                </div>
+              </div>
+            )}
 
             {/* Post Caption */}
             <div>
@@ -206,6 +310,12 @@ export function SocialPublishModal({
                 className="w-full p-2.5 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-hidden focus:border-zinc-500 shadow-xs resize-none"
               />
             </div>
+
+            {selectedPlatform === "youtube" && (
+              <div className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                YouTube daily quota: {ytRemainingUnits.toLocaleString()} units remaining (1,600 units/upload)
+              </div>
+            )}
 
             {/* Action Buttons */}
             <div className="flex items-center justify-end gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
@@ -294,8 +404,9 @@ export function SocialPublishModal({
             {stage === "SUCCESS" && publishedUrl && (
               <div className="space-y-4 pt-1">
                 <div className="p-3 rounded-lg bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 space-y-2">
-                  <div className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-                    Published Link
+                  <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                    <span>Published Link</span>
+                    {channelHandle && <span className="font-mono">{channelHandle}</span>}
                   </div>
                   <div className="flex items-center justify-between gap-2 bg-white dark:bg-zinc-900 p-2 rounded-md">
                     <span className="font-mono text-xs truncate max-w-[280px] text-zinc-700 dark:text-zinc-300">
@@ -327,6 +438,16 @@ export function SocialPublishModal({
                 </div>
 
                 <div className="flex items-center justify-end gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                  {studioUrl && selectedPlatform === "youtube" && (
+                    <a
+                      href={studioUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="h-8 px-3 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-medium flex items-center gap-1.5"
+                    >
+                      <span>YouTube Studio</span>
+                    </a>
+                  )}
                   <a
                     href={publishedUrl}
                     target="_blank"

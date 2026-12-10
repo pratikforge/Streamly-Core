@@ -40,7 +40,7 @@ export default async function DeletionStatusPage({
             </div>
           </div>
 
-          <div className="space-y-4 pt-4 border-t border-zinc-200">
+          <div className="space-y-4 pt-2">
             <div>
               <div className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-1">
                 Confirmation Code

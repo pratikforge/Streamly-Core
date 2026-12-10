@@ -13,6 +13,7 @@ import { TrustIndicators } from "@/components/creator/TrustIndicators";
 import { SupportersList, type SupporterItem } from "@/components/creator/SupportersList";
 import { TipCard } from "@/components/creator/TipCard";
 import { LiveChat } from "@/components/creator/LiveChat";
+import { getStudioProfileBySlug } from "@/lib/creatorProfiles";
 
 const QRPaymentModal = dynamic(
   () => import("@/components/creator/QRPaymentModal").then((m) => m.QRPaymentModal),
@@ -29,12 +30,13 @@ interface TransactionPreviewData {
 
 export default function CreatorPage() {
   const params = useParams();
-  const slugParam = (params?.slug as string) || "casetoo";
+  const slugParam = (params?.slug as string) || "aarav";
   const slug = slugParam.toLowerCase();
+  const studioProfile = getStudioProfileBySlug(slug);
   const creatorDisplayName =
-    slug === "casetoo"
-      ? "Casetoo"
-      : slug.charAt(0).toUpperCase() + slug.slice(1);
+    studioProfile?.displayName ||
+    slug.charAt(0).toUpperCase() + slug.slice(1);
+  const creatorUpiVpa = studioProfile?.upiId || `${slug}@okhdfcbank`;
 
   const [selectedAmount, setSelectedAmount] = useState<number>(199);
   const [customAmount, setCustomAmount] = useState<string>("");
@@ -142,7 +144,7 @@ export default function CreatorPage() {
           transactionId: `txn_${Date.now()}_local`,
           amount: amountToPay,
           creatorSlug: slug,
-          creatorUpiId: `${slug}@okhdfcbank`,
+          creatorUpiId: creatorUpiVpa,
         });
       }
     } catch {
@@ -150,7 +152,7 @@ export default function CreatorPage() {
         transactionId: `txn_${Date.now()}_local`,
         amount: amountToPay,
         creatorSlug: slug,
-        creatorUpiId: `${slug}@okhdfcbank`,
+        creatorUpiId: creatorUpiVpa,
       });
     } finally {
       setIsProcessing(false);

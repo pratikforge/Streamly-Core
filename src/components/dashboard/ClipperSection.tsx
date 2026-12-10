@@ -491,8 +491,23 @@ export function ClipperSection({
             />
             <button
               type="button"
-              onClick={() => {
+              onClick={async () => {
                 setVodPath("");
+                const trimmedUrl = streamUrl.trim();
+                if (trimmedUrl && (trimmedUrl.includes("youtube.com") || trimmedUrl.includes("youtu.be"))) {
+                  try {
+                    const ytRes = await fetch(`/api/youtube/channel?url=${encodeURIComponent(trimmedUrl)}`);
+                    if (ytRes.ok) {
+                      const ytData = await ytRes.json();
+                      if (ytData?.title) {
+                        setVodTitle(ytData.title);
+                        notify(`Connected YouTube stream: ${ytData.title}`);
+                      }
+                    }
+                  } catch {
+                    // Continue to highlight analysis
+                  }
+                }
                 setActiveStep(2);
                 handleAnalyzeMoments();
               }}

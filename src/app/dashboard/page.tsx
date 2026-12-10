@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ElementType, type FormEvent } from "react";
+import { useState, useEffect, type ElementType, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -34,6 +34,7 @@ import { TippingPreviewSection } from "@/components/dashboard/TippingPreviewSect
 import { AlertsSection } from "@/components/dashboard/AlertsSection";
 import { ConnectionsSection } from "@/components/dashboard/ConnectionsSection";
 import { useStreamlyStore } from "@/store";
+import { listSelectableStudioProfiles } from "@/lib/creatorProfiles";
 import { formatINR } from "@/lib/utils";
 
 type TabId =
@@ -49,7 +50,8 @@ type TabId =
   | "SETTINGS";
 
 export default function DashboardPage() {
-  const { currentCreator } = useStreamlyStore();
+  const { currentCreator, setCurrentCreator, switchCreatorProfile } = useStreamlyStore();
+  const selectableProfiles = listSelectableStudioProfiles();
 
   const [activeTab, setActiveTab] = useState<TabId>("OVERVIEW");
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -68,18 +70,40 @@ export default function DashboardPage() {
   >([]);
 
   // Goal State (Free of emoji slop)
-  const [goalTitle, setGoalTitle] = useState<string>("New 4K Dual PC Streaming Setup");
-  const [goalTarget, setGoalTarget] = useState<number>(150000);
-  const [goalCurrent, setGoalCurrent] = useState<number>(0);
+  const [goalTitle, setGoalTitle] = useState<string>(
+    currentCreator?.goal?.title || "New 4K Dual PC Streaming Setup"
+  );
+  const [goalTarget, setGoalTarget] = useState<number>(
+    currentCreator?.goal?.targetINR || 150000
+  );
+  const [goalCurrent, setGoalCurrent] = useState<number>(
+    currentCreator?.goal?.currentINR || 0
+  );
   const [goalSaved, setGoalSaved] = useState<boolean>(false);
 
   // Settings State
-  const [creatorDisplayName, setCreatorDisplayName] = useState<string>("Casetoo");
-  const [creatorUpiVpa, setCreatorUpiVpa] = useState<string>("casetoo@okaxis");
+  const [creatorDisplayName, setCreatorDisplayName] = useState<string>(
+    currentCreator?.displayName || "Aarav Verma"
+  );
+  const [creatorUpiVpa, setCreatorUpiVpa] = useState<string>(
+    currentCreator?.upiId || "aarav@okhdfcbank"
+  );
   const [autoClipEnabled, setAutoClipEnabled] = useState<boolean>(true);
   const [settingsSaved, setSettingsSaved] = useState<boolean>(false);
 
-  const creatorSlug = currentCreator?.slug || "casetoo";
+  const creatorSlug = currentCreator?.slug || "aarav";
+  const creatorAvatar = currentCreator?.avatarUrl || "/images/avatars/rohan.jpg";
+
+  useEffect(() => {
+    if (!currentCreator) return;
+    setCreatorDisplayName(currentCreator.displayName);
+    setCreatorUpiVpa(currentCreator.upiId);
+    if (currentCreator.goal) {
+      setGoalTitle(currentCreator.goal.title);
+      setGoalTarget(currentCreator.goal.targetINR);
+      setGoalCurrent(currentCreator.goal.currentINR);
+    }
+  }, [currentCreator]);
   const baseUrl =
     typeof window !== "undefined"
       ? window.location.origin
@@ -137,6 +161,13 @@ export default function DashboardPage() {
 
   const handleSaveSettings = (e: FormEvent) => {
     e.preventDefault();
+    if (currentCreator) {
+      setCurrentCreator({
+        ...currentCreator,
+        displayName: creatorDisplayName,
+        upiId: creatorUpiVpa,
+      });
+    }
     setSettingsSaved(true);
     setTimeout(() => setSettingsSaved(false), 2500);
   };
@@ -216,8 +247,8 @@ export default function DashboardPage() {
                 icon: (
                   <div className="relative w-7 h-7 rounded-full overflow-hidden border border-[#D4D4D8] dark:border-[#3F3F46] flex-shrink-0">
                     <Image
-                      src="/images/creators/casetoo.jpg"
-                      alt="Avatar"
+                      src={creatorAvatar}
+                      alt={creatorDisplayName}
                       fill
                       className="object-cover"
                     />
@@ -268,14 +299,14 @@ export default function DashboardPage() {
             <div className="flex items-center gap-2 pl-2 border-l border-[#E4E4E7] dark:border-[#27272A]">
               <div className="relative w-8 h-8 rounded-full overflow-hidden border border-[#D4D4D8] dark:border-[#3F3F46]">
                 <Image
-                  src="/images/creators/casetoo.jpg"
-                  alt="Avatar"
+                  src={creatorAvatar}
+                  alt={creatorDisplayName}
                   fill
                   className="object-cover"
                 />
               </div>
-              <span className="text-xs font-semibold text-[#09090B] dark:text-white hidden md:inline capitalize">
-                {creatorSlug}
+              <span className="text-xs font-semibold text-[#09090B] dark:text-white hidden md:inline">
+                {creatorDisplayName}
               </span>
             </div>
           </div>
@@ -662,6 +693,36 @@ export default function DashboardPage() {
                 <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-1">
                   Manage your direct bank settlement UPI ID, display handle, and studio automations.
                 </p>
+              </div>
+
+              <div className="space-y-2 pb-2">
+                <label className="block text-[11px] font-medium text-[#71717A] uppercase tracking-wider">
+                  Active Studio Profile
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {selectableProfiles.map((profile) => {
+                    const isActive = profile.slug === creatorSlug;
+                    return (
+                      <button
+                        key={profile.slug}
+                        type="button"
+                        onClick={() => switchCreatorProfile(profile.slug)}
+                        className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
+                          isActive
+                            ? "border-[#09090B] bg-[#F4F4F5] dark:border-white dark:bg-[#27272A]"
+                            : "border-[#E4E4E7] bg-white hover:bg-[#FAFAFA] dark:border-[#27272A] dark:bg-[#09090B] dark:hover:bg-[#27272A]"
+                        }`}
+                      >
+                        <div className="text-xs font-semibold text-[#09090B] dark:text-white">
+                          {profile.displayName}
+                        </div>
+                        <div className="font-mono text-[11px] text-[#71717A] mt-0.5">
+                          {profile.handle} · {profile.upiId}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <form onSubmit={handleSaveSettings} className="space-y-5">

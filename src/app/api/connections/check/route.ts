@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { realtimeHub } from "@/lib/realtime";
 import { AlertEvent } from "@/schemas/overlay";
+import type { StudioPlatformKey } from "@/lib/creatorProfiles";
+import {
+  connectCreatorPlatform,
+  disconnectCreatorPlatform,
+  getCreatorConnections,
+} from "@/lib/socialConnectionStore";
 
 export interface PlatformCredentials {
   handle?: string;
@@ -38,6 +44,7 @@ export async function GET(request: NextRequest) {
     ? [platformParam.toLowerCase()]
     : ["youtube", "twitch", "obs", "kick", "instagram", "discord"];
 
+  const savedConns = getCreatorConnections(creatorId);
   const results: Record<string, PlatformConnectionStatus> = {};
 
   for (const plat of platformsToCheck) {
@@ -45,7 +52,8 @@ export async function GET(request: NextRequest) {
 
     switch (plat) {
       case "youtube": {
-        const handleParam = searchParams.get("youtube_handle");
+        const handleParam =
+          searchParams.get("youtube_handle") || savedConns.youtube?.accountIdentifier;
         const hasToken = Boolean(
           process.env.YOUTUBE_ACCESS_TOKEN ||
             process.env.GOOGLE_CLIENT_SECRET ||
@@ -94,7 +102,9 @@ export async function GET(request: NextRequest) {
       }
 
       case "twitch": {
-        const userParam = searchParams.get("twitch_username");
+        const userParam =
+          searchParams.get("twitch_username") ||
+          savedConns.twitch?.accountIdentifier?.replace(/^twitch\.tv\//, "");
         const hasToken = Boolean(
           process.env.TWITCH_CLIENT_ID ||
             process.env.TWITCH_ACCESS_TOKEN ||
@@ -165,7 +175,9 @@ export async function GET(request: NextRequest) {
       }
 
       case "kick": {
-        const kickParam = searchParams.get("kick_channel");
+        const kickParam =
+          searchParams.get("kick_channel") ||
+          savedConns.kick?.accountIdentifier?.replace(/^kick\.com\//, "");
         let reachable = false;
         try {
           const controller = new AbortController();
@@ -209,7 +221,8 @@ export async function GET(request: NextRequest) {
       }
 
       case "instagram": {
-        const instaParam = searchParams.get("instagram_user");
+        const instaParam =
+          searchParams.get("instagram_user") || savedConns.instagram?.accountIdentifier;
         const hasToken = Boolean(process.env.INSTAGRAM_ACCESS_TOKEN || instaParam);
         let reachable = false;
         try {
@@ -408,25 +421,67 @@ export async function POST(request: NextRequest) {
     });
   }
 
+  // Handle explicit disconnect action
+  if (action === "disconnect") {
+    const normalizedPlat = String(platform).toLowerCase() as StudioPlatformKey;
+    disconnectCreatorPlatform(creatorId, normalizedPlat);
+    const url = new URL(request.url);
+    url.searchParams.set("platform", normalizedPlat);
+    url.searchParams.set("creatorId", creatorId);
+    return GET(
+      new NextRequest(url.toString(), {
+        method: "GET",
+        headers: request.headers,
+      })
+    );
+  }
+
   // Forward to GET with query parameters matching the credentials
   const url = new URL(request.url);
   url.searchParams.set("platform", platform);
   url.searchParams.set("creatorId", creatorId);
 
   if (credentials.handle || credentials.channelId) {
-    url.searchParams.set("youtube_handle", credentials.handle || credentials.channelId || "");
+    const ytHandle = credentials.handle || credentials.channelId || "";
+    const formattedYt = ytHandle.startsWith("@") ? ytHandle : `@${ytHandle}`;
+    url.searchParams.set("youtube_handle", formattedYt);
+    connectCreatorPlatform(creatorId, "youtube", {
+      accountIdentifier: formattedYt,
+      channelId: credentials.channelId,
+      studioUrl: "https://studio.youtube.com/channel/live",
+    });
   }
-  if (credentials.username) {
-    url.searchParams.set("twitch_username", credentials.username);
+  if (credentials.username && platform === "twitch") {
+    const cleanTwitch = credentials.username.replace(/^twitch\.tv\//, "").replace(/^@/, "");
+    url.searchParams.set("twitch_username", cleanTwitch);
+    connectCreatorPlatform(creatorId, "twitch", {
+      accountIdentifier: `twitch.tv/${cleanTwitch}`,
+      studioUrl: `https://dashboard.twitch.tv/u/${cleanTwitch}/stream-manager`,
+    });
   }
   if (credentials.channelName) {
-    url.searchParams.set("kick_channel", credentials.channelName);
+    const cleanKick = credentials.channelName.replace(/^kick\.com\//, "").replace(/^@/, "");
+    url.searchParams.set("kick_channel", cleanKick);
+    connectCreatorPlatform(creatorId, "kick", {
+      accountIdentifier: `kick.com/${cleanKick}`,
+      studioUrl: "https://kick.com/dashboard/stream",
+    });
   }
   if (credentials.webhookUrl) {
     url.searchParams.set("discord_webhook", credentials.webhookUrl);
+    connectCreatorPlatform(creatorId, "discord", {
+      accountIdentifier: "Webhook Active",
+    });
   }
   if (credentials.username && platform === "instagram") {
-    url.searchParams.set("instagram_user", credentials.username);
+    const formattedIg = credentials.username.startsWith("@")
+      ? credentials.username
+      : `@${credentials.username}`;
+    url.searchParams.set("instagram_user", formattedIg);
+    connectCreatorPlatform(creatorId, "instagram", {
+      accountIdentifier: formattedIg,
+      studioUrl: "https://business.facebook.com/creatorstudio",
+    });
   }
 
   const newReq = new NextRequest(url.toString(), {

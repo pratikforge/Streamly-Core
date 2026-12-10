@@ -1,5 +1,9 @@
 import { create } from "zustand";
 import { AlertNotification, CreatorProfile } from "@/types";
+import {
+  DEFAULT_STUDIO_CREATOR,
+  getStudioProfileBySlug,
+} from "@/lib/creatorProfiles";
 
 interface StreamlyState {
   // Alert Notification State
@@ -10,7 +14,10 @@ interface StreamlyState {
 
   // Active Creator Session
   currentCreator: CreatorProfile | null;
+  studioToken: string;
   setCurrentCreator: (creator: CreatorProfile | null) => void;
+  setStudioToken: (token: string) => void;
+  switchCreatorProfile: (slug: string) => void;
 
   // Savings Calculator State
   monthlyDonationVolume: number;
@@ -18,7 +25,6 @@ interface StreamlyState {
 }
 
 export const useStreamlyStore = create<StreamlyState>((set) => ({
-  // Zero-Fake Invariant: No initial demo alert pre-seeded
   currentAlert: null,
   isSimulating: false,
 
@@ -44,25 +50,18 @@ export const useStreamlyStore = create<StreamlyState>((set) => ({
   },
   clearAlert: () => set({ currentAlert: null }),
 
-  currentCreator: {
-    id: "creator-session",
-    slug: "streamer",
-    displayName: "Verified Streamer",
-    avatarUrl: "/images/creators/casetoo.jpg",
-    bio: "Broadcast gaming highlights, live gameplay, and interactive community streaming.",
-    platform: "YOUTUBE",
-    upiId: "streamer@upi",
-    plan: "pro",
-    verified: true,
-    overlayToken: "strm_live_verified",
-    goal: {
-      title: "Active Stream Milestone Goal",
-      currentINR: 0,
-      targetINR: 100000,
-      active: true,
-    },
-  },
+  currentCreator: DEFAULT_STUDIO_CREATOR,
+  studioToken: DEFAULT_STUDIO_CREATOR.studioToken,
   setCurrentCreator: (creator) => set({ currentCreator: creator }),
+  setStudioToken: (token) => set({ studioToken: token }),
+  switchCreatorProfile: (slug) => {
+    const matched = getStudioProfileBySlug(slug);
+    if (!matched) return;
+    set({
+      currentCreator: matched,
+      studioToken: matched.studioToken,
+    });
+  },
 
   monthlyDonationVolume: 0,
   setMonthlyDonationVolume: (val) => set({ monthlyDonationVolume: val }),
