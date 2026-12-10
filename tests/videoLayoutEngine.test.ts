@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   calculateCropArea,
+  calculateFacecamCrop,
   FaceCentroidTracker,
   generateLayoutFilterGraph,
   clampEven,
@@ -188,22 +189,22 @@ describe("M02: Video Layout & Dynamic Re-framing Engine", () => {
       expect(filter).toContain("scale=1080:1920");
     });
 
-    it("Generates valid FFmpeg filtergraph for SplitLayout (stacked 9:8 viewports)", () => {
+    it("Generates valid FFmpeg filtergraph for SplitLayout (1080x640 facecam + 1080x1280 gameplay)", () => {
       const filter = generateLayoutFilterGraph({
         mode: "split",
         inputWidth: 1920,
         inputHeight: 1080,
-        speakerCrop: { width: 606, height: 540, x: 656, y: 0 },
-        contentCrop: { width: 606, height: 540, x: 656, y: 540 },
+        speakerCrop: { width: 576, height: 340, x: 1344, y: 0 },
+        contentCrop: { width: 910, height: 1080, x: 504, y: 0 },
         vfrNormalize: true,
       });
 
       expect(filter).toContain("vstack=inputs=2");
-      expect(filter).toContain("scale=1080:960");
-      expect(filter).toContain("scale=1080:1920");
+      expect(filter).toContain("scale=1080:640");
+      expect(filter).toContain("scale=1080:1280");
     });
 
-    it("Generates valid FFmpeg filtergraph for FitLayout (blurred backdrop padding)", () => {
+    it("Generates valid FFmpeg filtergraph for FitLayout (clean black padding, zero boxblur)", () => {
       const filter = generateLayoutFilterGraph({
         mode: "fit",
         inputWidth: 1920,
@@ -211,8 +212,24 @@ describe("M02: Video Layout & Dynamic Re-framing Engine", () => {
         vfrNormalize: true,
       });
 
-      expect(filter).toContain("boxblur=");
-      expect(filter).toContain("overlay=(W-w)/2:(H-h)/2");
+      expect(filter).toContain("pad=1080:1920:(ow-iw)/2:(oh-ih)/2:black");
+      expect(filter).not.toContain("boxblur=");
+    });
+
+    it("Calculates even-pixel H.264 macroblock-aligned facecam crops for all corners", () => {
+      const corners = ["top-right", "bottom-right", "top-left", "bottom-left"] as const;
+      for (const corner of corners) {
+        const crop = calculateFacecamCrop(1280, 720, corner);
+        expect(crop).not.toBeNull();
+        expect(crop!.width % 2).toBe(0);
+        expect(crop!.height % 2).toBe(0);
+        expect(crop!.x % 2).toBe(0);
+        expect(crop!.y % 2).toBe(0);
+        expect(crop!.x + crop!.width).toBeLessThanOrEqual(1280);
+        expect(crop!.y + crop!.height).toBeLessThanOrEqual(720);
+      }
+
+      expect(calculateFacecamCrop(1280, 720, "none")).toBeNull();
     });
 
     it("Generates valid FFmpeg filtergraph for PipLayout (floating inset)", () => {

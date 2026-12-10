@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useRef, ChangeEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useRef, useEffect, ChangeEvent } from "react";
 import { formatSecondsToTime } from "@/lib/highlightDetector";
+import type { FacecamPosition } from "@/types/caadpContracts";
+import type { LayoutMode } from "@/lib/videoLayoutEngine";
 import { SocialPublishModal } from "./SocialPublishModal";
 
 export interface ClipperSectionProps {
@@ -11,507 +12,816 @@ export interface ClipperSectionProps {
   onNotify?: (msg: string) => void;
 }
 
+interface VodItem {
+  id: string;
+  filename: string;
+  displayName: string;
+  vodPath: string;
+  url: string;
+  fileSizeBytes: number;
+  durationSec: number;
+  width: number;
+  height: number;
+  uploadedAt: string;
+}
+
+interface DetectedHighlight {
+  id: string;
+  title: string;
+  startTime: number;
+  endTime: number;
+  duration: number;
+  timestampRange: string;
+  hypeReason: string;
+  hypeScore: number;
+  triggerSignals: string[];
+  suggestedFacecam?: FacecamPosition;
+  scorecard?: {
+    compositeScore: number;
+    hookScore: number;
+    pacingScore: number;
+    payoffScore: number;
+    autoHookText?: string;
+  };
+}
+
+interface CutClipResult {
+  clipUrl: string;
+  status: string;
+  duration: number;
+  isVertical: boolean;
+  layoutMode: LayoutMode;
+  facecamPosition: FacecamPosition;
+  width: number;
+  height: number;
+}
+
+const FACECAM_POSITIONS: Array<{ id: FacecamPosition; label: string }> = [
+  { id: "top-right", label: "Top Right" },
+  { id: "bottom-right", label: "Bottom Right" },
+  { id: "top-left", label: "Top Left" },
+  { id: "bottom-left", label: "Bottom Left" },
+  { id: "none", label: "None" },
+];
+
+const LAYOUT_MODES: Array<{ id: LayoutMode; label: string; desc: string }> = [
+  { id: "split", label: "Split Facecam", desc: "1080x640 facecam + 1080x1280 gameplay" },
+  { id: "fill", label: "Center Fill", desc: "Smart 9:16 center/centroid crop" },
+  { id: "fit", label: "Fit", desc: "Clean 16:9 letterbox in 1080x1920" },
+];
+
+function formatBytes(bytes: number): string {
+  if (!bytes || bytes <= 0) return "0 MB";
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
 export function ClipperSection({
   initialVideoSrc = "",
   initialTitle = "",
   onNotify,
 }: ClipperSectionProps) {
-  const router = useRouter();
-
-  // Playback & Video State
-  const videoRef = useRef<HTMLVideoElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const [videoSrc, setVideoSrc] = useState<string>(initialVideoSrc);
-  const [videoTitle, setVideoTitle] = useState<string>(initialTitle);
-  const [currentTime, setCurrentTime] = useState<number>(0);
-  const [duration, setDuration] = useState<number>(0);
-  const [isMuted, setIsMuted] = useState<boolean>(true);
-  const [aspectRatio, setAspectRatio] = useState<"9:16" | "16:9">("9:16");
 
-  // Trim controls
+  // Step 1: Select Stream / VOD
+  const [activeStep, setActiveStep] = useState<1 | 2 | 3 | 4>(1);
+  const [sourceTab, setSourceTab] = useState<"upload" | "library" | "url">("upload");
+  const [vods, setVods] = useState<VodItem[]>([]);
+  const [isLoadingVods, setIsLoadingVods] = useState<boolean>(false);
+  const [isUploading, setIsUploading] = useState<boolean>(false);
+  const [vodPath, setVodPath] = useState<string>(initialVideoSrc);
+  const [vodTitle, setVodTitle] = useState<string>(initialTitle);
+  const [vodMeta, setVodMeta] = useState<{ duration: number; width: number; height: number }>({
+    duration: 0,
+    width: 1920,
+    height: 1080,
+  });
+  const [streamUrl, setStreamUrl] = useState<string>("");
+
+  // Step 2: Auto-Detect Best Moments
+  const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
+  const [highlights, setHighlights] = useState<DetectedHighlight[]>([]);
+  const [selectedHighlight, setSelectedHighlight] = useState<DetectedHighlight | null>(null);
+
+  // Step 3: Configure 9:16 Reel & Facecam Crop
+  const [layoutMode, setLayoutMode] = useState<LayoutMode>("split");
+  const [facecamPosition, setFacecamPosition] = useState<FacecamPosition>("top-right");
+  const [captionsEnabled, setCaptionsEnabled] = useState<boolean>(false);
   const [trimStart, setTrimStart] = useState<number>(0);
-  const [trimEnd, setTrimEnd] = useState<number>(0);
+  const [trimDuration, setTrimDuration] = useState<number>(15);
 
-  // Export State
-  const [isExporting, setIsExporting] = useState<boolean>(false);
-  const [exportComplete, setExportComplete] = useState<boolean>(false);
-  const [exportError, setExportError] = useState<string | null>(null);
+  // Step 4: Cut & Preview Real 9:16 MP4
+  const [isCutting, setIsCutting] = useState<boolean>(false);
+  const [cutResult, setCutResult] = useState<CutClipResult | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [publishModalOpen, setPublishModalOpen] = useState<boolean>(false);
 
-  const togglePlay = () => {
-    if (!videoRef.current || !videoSrc) return;
-    if (isPlaying) {
-      videoRef.current.pause();
-      setIsPlaying(false);
-    } else {
-      videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
-    }
-  };
-
-  const handleTimeUpdate = () => {
-    if (videoRef.current) {
-      setCurrentTime(videoRef.current.currentTime);
-      if (trimEnd > 0 && videoRef.current.currentTime >= trimEnd) {
-        videoRef.current.currentTime = trimStart;
+  const loadVods = async () => {
+    setIsLoadingVods(true);
+    try {
+      const res = await fetch("/api/stream/vods");
+      const data = await res.json();
+      if (res.ok && Array.isArray(data.vods)) {
+        setVods(data.vods);
       }
+    } catch {
+      // ignore initial list failure
+    } finally {
+      setIsLoadingVods(false);
     }
   };
 
-  const handleLoadedMetadata = () => {
-    if (videoRef.current && videoRef.current.duration) {
-      const dur = Math.round(videoRef.current.duration);
-      setDuration(dur);
-      if (trimEnd === 0 || trimEnd > dur) {
-        setTrimEnd(dur);
-      }
-    }
+  useEffect(() => {
+    loadVods();
+  }, []);
+
+  const notify = (msg: string) => {
+    if (onNotify) onNotify(msg);
   };
 
-  const handleFileUpload = (e: ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const blobUrl = URL.createObjectURL(file);
-    setVideoSrc(blobUrl);
-    setVideoTitle(file.name.replace(/\.[^/.]+$/, ""));
-    setCurrentTime(0);
-    setTrimStart(0);
-    setTrimEnd(0);
-    setExportError(null);
-    if (onNotify) onNotify(`Loaded video: ${file.name}`);
-  };
-
-  const handleExportClip = async (isVertical: boolean) => {
-    if (!videoSrc) {
-      setExportError("Please upload or load a video before cutting clips.");
-      return;
-    }
-
-    setIsExporting(true);
-    setExportComplete(false);
-    setExportError(null);
-
-    const safeDuration = Math.max(1, trimEnd - trimStart);
+    setIsUploading(true);
+    setErrorMsg(null);
+    setCutResult(null);
 
     try {
-      const response = await fetch("/api/highlights/cut", {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const res = await fetch("/api/stream/upload-vod", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          clipId: `clipper-${Date.now()}`,
-          vodPath: videoTitle ? `storage/vods/${videoTitle}.mp4` : undefined,
-          startTime: trimStart,
-          duration: safeDuration,
-          vertical: isVertical,
-        }),
+        body: formData,
       });
+      const data = await res.json();
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        setExportError(data.detail || data.error || `Export failed with HTTP ${response.status}`);
+      if (!res.ok || !data.success) {
+        setErrorMsg(data.error || `Upload failed with HTTP ${res.status}`);
         return;
       }
 
-      setExportComplete(true);
-      if (onNotify) onNotify(`Exported ${isVertical ? "9:16 Vertical" : "16:9"} clip successfully`);
+      const uploadedPath = data.vodPath || data.videoPath;
+      setVodPath(uploadedPath);
+      setVodTitle(data.originalName || data.filename);
+      setVodMeta({
+        duration: Number(data.duration) || 0,
+        width: Number(data.width) || 1920,
+        height: Number(data.height) || 1080,
+      });
+      setTrimStart(0);
+      setTrimDuration(Math.min(30, Math.max(1, Math.round(Number(data.duration) || 15))));
+      setActiveStep(2);
+      notify(`Uploaded VOD: ${data.originalName || data.filename}`);
+      loadVods();
     } catch (err: any) {
-      setExportError(err?.message || "Failed to communicate with video slicing service.");
+      setErrorMsg(err?.message || "Failed to upload VOD.");
     } finally {
-      setIsExporting(false);
-      setTimeout(() => setExportComplete(false), 3000);
+      setIsUploading(false);
+    }
+  };
+
+  const handleSelectExistingVod = (vod: VodItem) => {
+    setVodPath(vod.vodPath);
+    setVodTitle(vod.displayName);
+    setVodMeta({
+      duration: vod.durationSec,
+      width: vod.width || 1920,
+      height: vod.height || 1080,
+    });
+    setTrimStart(0);
+    setTrimDuration(Math.min(30, Math.max(1, Math.round(vod.durationSec || 15))));
+    setErrorMsg(null);
+    setCutResult(null);
+    setActiveStep(2);
+    notify(`Selected VOD: ${vod.displayName}`);
+  };
+
+  const handleAnalyzeMoments = async () => {
+    if (!vodPath && !streamUrl.trim()) {
+      setErrorMsg("Select or upload a VOD, or enter a stream URL first.");
+      return;
+    }
+
+    setIsAnalyzing(true);
+    setErrorMsg(null);
+    try {
+      const payload = vodPath
+        ? { vodPath }
+        : { youtubeUrl: streamUrl.trim() };
+
+      const res = await fetch("/api/highlights/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        setErrorMsg(data.detail || data.error || `Analysis failed with HTTP ${res.status}`);
+        return;
+      }
+
+      const list: DetectedHighlight[] = Array.isArray(data.highlights) ? data.highlights : [];
+      setHighlights(list);
+      if (list.length > 0) {
+        const best = list[0];
+        setSelectedHighlight(best);
+        setTrimStart(best.startTime);
+        setTrimDuration(Math.min(60, Math.max(1, Math.round(best.duration))));
+        if (best.suggestedFacecam) {
+          setFacecamPosition(best.suggestedFacecam);
+        }
+        setActiveStep(3);
+      }
+      notify(`Detected ${list.length} highlight moments`);
+    } catch (err: any) {
+      setErrorMsg(err?.message || "Highlight analysis failed.");
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
+
+  const handleSelectHighlight = (item: DetectedHighlight) => {
+    setSelectedHighlight(item);
+    setTrimStart(item.startTime);
+    setTrimDuration(Math.min(60, Math.max(1, Math.round(item.duration))));
+    if (item.suggestedFacecam) {
+      setFacecamPosition(item.suggestedFacecam);
+    }
+    setActiveStep(3);
+  };
+
+  const handleCutReel = async () => {
+    if (!vodPath) {
+      setErrorMsg("Local uploaded VOD required for FFmpeg 9:16 cutting.");
+      return;
+    }
+
+    setIsCutting(true);
+    setErrorMsg(null);
+
+    try {
+      const clipId = `reel_${Date.now()}_${layoutMode}`;
+      const res = await fetch("/api/highlights/cut", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          vodPath,
+          startTime: trimStart,
+          duration: trimDuration,
+          clipId,
+          vertical: true,
+          layoutMode,
+          facecamPosition,
+          captions: captionsEnabled
+            ? {
+                text: selectedHighlight?.title || vodTitle || "Streamly Highlight",
+                presetId: "kinetic-bold-punch",
+              }
+            : false,
+        }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        setErrorMsg(data.detail || data.error || `Cut failed with HTTP ${res.status}`);
+        return;
+      }
+
+      setCutResult(data);
+      setActiveStep(4);
+      notify("9:16 MP4 reel generated");
+    } catch (err: any) {
+      setErrorMsg(err?.message || "Failed to cut 9:16 reel.");
+    } finally {
+      setIsCutting(false);
     }
   };
 
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E4E4E7] dark:border-[#27272A]">
         <div>
-          <h2 className="text-lg font-display font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-900 dark:text-zinc-100" aria-hidden="true">
-              <rect width="18" height="18" x="3" y="3" rx="2" />
-              <path d="M7 3v18" />
-              <path d="M3 7.5h4" />
-              <path d="M3 12h18" />
-              <path d="M3 16.5h4" />
-              <path d="M17 3v18" />
-              <path d="M17 7.5h4" />
-              <path d="M17 16.5h4" />
+          <h2 className="font-display text-lg uppercase tracking-[0.06em] text-[#09090B] dark:text-white flex items-center gap-2.5">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="text-[#09090B] dark:text-white shrink-0"
+              aria-hidden="true"
+            >
+              <rect width="14" height="20" x="5" y="2" rx="2" />
+              <line x1="5" x2="19" y1="8" y2="8" />
             </svg>
-            <span>Vertical Video Clipper &amp; Re-Framer</span>
+            <span>9:16 Clip Studio</span>
           </h2>
-          <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
-            Convert widescreen stream VODs into 9:16 vertical shorts, reels, and highlights with timeline precision.
+          <p className="font-sans text-xs text-[#52525B] dark:text-[#A1A1AA] mt-1">
+            Upload stream VODs, detect peak moments, configure facecam split layout, and export 1080x1920 MP4 reels.
           </p>
         </div>
 
-        {/* Aspect Ratio Switcher */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setAspectRatio("9:16")}
-            className={`h-8 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border ${
-              aspectRatio === "9:16"
-                ? "bg-indigo-50 dark:bg-zinc-800 border-indigo-300 dark:border-zinc-600 text-indigo-700 dark:text-zinc-200"
-                : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800"
-            }`}
-          >
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
-              <path d="M12 18h.01" />
-            </svg>
-            <span>9:16 Vertical</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setAspectRatio("16:9")}
-            className={`h-8 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border ${
-              aspectRatio === "16:9"
-                ? "bg-indigo-50 dark:bg-zinc-800 border-indigo-300 dark:border-zinc-600 text-indigo-700 dark:text-zinc-200"
-                : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800"
-            }`}
-          >
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect width="20" height="14" x="2" y="5" rx="2" />
-              <line x1="2" x2="22" y1="10" y2="10" />
-            </svg>
-            <span>16:9 Landscape</span>
-          </button>
+        {/* 4-Step Progress Indicator */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[
+            { num: 1 as const, label: "1. Stream" },
+            { num: 2 as const, label: "2. Moments" },
+            { num: 3 as const, label: "3. Crop" },
+            { num: 4 as const, label: "4. Export" },
+          ].map((step) => {
+            const isActive = activeStep === step.num;
+            return (
+              <button
+                key={step.num}
+                type="button"
+                onClick={() => setActiveStep(step.num)}
+                className={`h-7 px-2.5 rounded-md font-display text-[11px] uppercase tracking-wider border transition-colors cursor-pointer ${
+                  isActive
+                    ? "bg-[#09090B] border-[#09090B] text-white dark:bg-white dark:border-white dark:text-[#09090B]"
+                    : "bg-white border-[#E4E4E7] text-[#52525B] hover:bg-[#F4F4F5] dark:bg-[#18181B] dark:border-[#27272A] dark:text-[#A1A1AA] dark:hover:bg-[#27272A]"
+                }`}
+              >
+                {step.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Main Workspace: Split View */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left: Video Preview Canvas / Empty Dropzone */}
-        <div className="lg:col-span-7 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-xs">
-          <div className="p-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
-            <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">
-              {videoTitle || (videoSrc ? "Active Video" : "No Video Loaded")}
-            </div>
-            {videoSrc && duration > 0 && (
-              <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
-                {formatSecondsToTime(currentTime)} / {formatSecondsToTime(duration)}
-              </div>
-            )}
-          </div>
+      {/* Error Banner */}
+      {errorMsg && (
+        <div className="p-3 rounded-lg border border-[#DC2626] dark:border-[#EF4444] bg-white dark:bg-[#18181B] flex items-center justify-between gap-3">
+          <p className="font-sans text-xs text-[#DC2626] dark:text-[#EF4444]">
+            {errorMsg}
+          </p>
+          <button
+            type="button"
+            onClick={() => setErrorMsg(null)}
+            className="font-sans text-xs text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-white cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
-          <div className="relative bg-zinc-950 flex items-center justify-center min-h-[340px] sm:min-h-[420px] p-4">
-            {videoSrc ? (
-              aspectRatio === "9:16" ? (
-                /* 9:16 Vertical Device Frame Preview */
-                <div className="relative aspect-[9/16] w-56 sm:w-64 max-w-full rounded-2xl overflow-hidden border border-zinc-700 bg-black shadow-xl">
-                  <video
-                    ref={videoRef}
-                    src={videoSrc}
-                    onTimeUpdate={handleTimeUpdate}
-                    onLoadedMetadata={handleLoadedMetadata}
-                    onEnded={() => setIsPlaying(false)}
-                    className="w-full h-full object-cover"
-                    playsInline
-                    muted={isMuted}
-                  />
-                  {/* 9:16 Mobile Overlay Preview */}
-                  <div className="absolute inset-0 p-3 flex flex-col justify-between pointer-events-none text-white">
-                    <div className="flex items-center justify-between text-[10px] font-bold text-white/90 drop-shadow">
-                      <span className="bg-black/50 px-2 py-0.5 rounded backdrop-blur-xs">Streamly 9:16</span>
-                      <span className="font-mono bg-black/50 px-2 py-0.5 rounded backdrop-blur-xs">
-                        {Math.max(1, trimEnd - trimStart)}s
-                      </span>
-                    </div>
-                    <div className="bg-black/60 p-2.5 rounded-lg backdrop-blur-xs space-y-1">
-                      <div className="text-xs font-bold text-white truncate">{videoTitle || "Untitled Clip"}</div>
-                      <div className="text-[10px] text-zinc-300 font-mono">
-                        {formatSecondsToTime(trimStart)} - {formatSecondsToTime(trimEnd)}
-                      </div>
-                    </div>
-                  </div>
-                </div>
+      {/* Step 1: Select Stream */}
+      <section className="rounded-xl bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 className="font-display text-xs uppercase tracking-wider text-[#09090B] dark:text-white">
+              Step 1: Select Stream Source
+            </h3>
+            <p className="font-sans text-xs text-[#52525B] dark:text-[#A1A1AA] mt-0.5">
+              {vodPath ? (
+                <span>
+                  Active VOD: <span className="font-mono tabular-nums text-[#09090B] dark:text-white">{vodTitle || vodPath}</span>
+                  {vodMeta.duration > 0 && (
+                    <span className="font-mono tabular-nums ml-2">
+                      ({vodMeta.width}x{vodMeta.height}, {vodMeta.duration.toFixed(1)}s)
+                    </span>
+                  )}
+                </span>
               ) : (
-                /* 16:9 Landscape Video Preview */
-                <div className="relative aspect-video w-full rounded-lg overflow-hidden bg-black flex items-center justify-center">
-                  <video
-                    ref={videoRef}
-                    src={videoSrc}
-                    onTimeUpdate={handleTimeUpdate}
-                    onLoadedMetadata={handleLoadedMetadata}
-                    onEnded={() => setIsPlaying(false)}
-                    className="w-full h-full object-contain"
-                    playsInline
-                    muted={isMuted}
-                  />
-                </div>
-              )
-            ) : (
-              /* Authentic High-Contrast Empty State Dropzone */
-              <div className="w-full max-w-md p-8 flex flex-col items-center justify-center text-center space-y-4 text-zinc-400">
-                <div className="w-14 h-14 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" x2="12" y1="3" y2="15" />
-                  </svg>
-                </div>
-                <div className="space-y-1.5">
-                  <div className="text-sm font-semibold text-white">No Video Recording Loaded</div>
-                  <p className="text-xs text-zinc-400 leading-relaxed max-w-xs">
-                    Import an MP4/WebM stream recording or select an AI-extracted moment from the Highlights tab to begin trimming.
-                  </p>
-                </div>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="video/mp4,video/webm"
-                  onChange={handleFileUpload}
-                  className="hidden"
-                />
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="h-9 px-4 rounded-lg bg-zinc-100 hover:bg-white text-zinc-900 text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors cursor-pointer"
-                >
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" x2="12" y1="3" y2="15" />
-                  </svg>
-                  <span>Upload Video File</span>
-                </button>
-              </div>
-            )}
-
-            {/* Play Button Overlay (when video is loaded) */}
-            {videoSrc && !isPlaying && (
-              <button
-                type="button"
-                onClick={togglePlay}
-                className="absolute inset-0 flex items-center justify-center bg-black/20 hover:bg-black/30 transition-colors group cursor-pointer"
-                aria-label="Play video"
-              >
-                <div className="w-14 h-14 rounded-full bg-white/90 text-zinc-900 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" className="ml-0.5 text-zinc-900" aria-hidden="true">
-                    <polygon points="5 3 19 12 5 21 5 3" />
-                  </svg>
-                </div>
-              </button>
-            )}
-
-            {/* Audio Mute Button */}
-            {videoSrc && (
-              <button
-                type="button"
-                onClick={() => setIsMuted(!isMuted)}
-                className="absolute bottom-4 right-4 p-2 rounded-lg bg-black/60 hover:bg-black/80 text-white text-xs flex items-center gap-1.5 backdrop-blur-xs transition-colors cursor-pointer"
-                aria-label="Toggle mute"
-              >
-                {isMuted ? (
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                    <line x1="22" x2="16" y1="9" y2="15" />
-                    <line x1="16" x2="22" y1="9" y2="15" />
-                  </svg>
-                ) : (
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                  </svg>
-                )}
-              </button>
-            )}
+                "Upload an MP4/WebM recording, pick from uploaded VODs, or paste a stream URL."
+              )}
+            </p>
           </div>
 
-          {/* Scrubber Bar */}
-          {videoSrc && duration > 0 && (
-            <div className="px-5 py-3.5 bg-zinc-50 dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-1.5">
+            {(["upload", "library", "url"] as const).map((tab) => (
               <button
+                key={tab}
                 type="button"
-                onClick={togglePlay}
-                className="h-8 px-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 font-semibold text-xs flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                onClick={() => setSourceTab(tab)}
+                className={`h-7 px-2.5 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
+                  sourceTab === tab
+                    ? "bg-[#09090B] border-[#09090B] text-white dark:bg-white dark:border-white dark:text-[#09090B]"
+                    : "bg-white border-[#E4E4E7] text-[#52525B] hover:bg-[#F4F4F5] dark:bg-[#18181B] dark:border-[#27272A] dark:text-[#A1A1AA] dark:hover:bg-[#27272A]"
+                }`}
               >
-                {isPlaying ? (
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-                    <rect x="6" y="4" width="4" height="16" />
-                    <rect x="14" y="4" width="4" height="16" />
-                  </svg>
-                ) : (
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-                    <polygon points="5 3 19 12 5 21 5 3" />
-                  </svg>
-                )}
-                <span>{isPlaying ? "Pause" : "Play"}</span>
+                {tab === "upload" ? "Upload VOD" : tab === "library" ? `Library (${vods.length})` : "Stream URL"}
               </button>
-
-              <div className="flex-1 flex items-center gap-2">
-                <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
-                  {formatSecondsToTime(currentTime)}
-                </span>
-                <input
-                  type="range"
-                  min="0"
-                  max={duration}
-                  value={currentTime}
-                  onChange={(e) => {
-                    const val = Number(e.target.value);
-                    setCurrentTime(val);
-                    if (videoRef.current) {
-                      videoRef.current.currentTime = val;
-                    }
-                  }}
-                  className="flex-1 h-1.5 accent-indigo-600 rounded-lg cursor-pointer bg-zinc-200 dark:bg-zinc-700"
-                />
-                <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
-                  {formatSecondsToTime(duration)}
-                </span>
-              </div>
-            </div>
-          )}
+            ))}
+          </div>
         </div>
 
-        {/* Right: Trimming Timeline & Export Controls */}
-        <div className="lg:col-span-5 space-y-4">
-          {/* Trimming Card */}
-          <div className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-700 dark:text-zinc-300" aria-hidden="true">
-                  <line x1="4" x2="20" y1="21" y2="21" />
-                  <line x1="4" x2="20" y1="14" y2="14" />
-                  <line x1="4" x2="20" y1="7" y2="7" />
-                  <circle cx="14" cy="7" r="2" />
-                  <circle cx="8" cy="14" r="2" />
-                  <circle cx="16" cy="21" r="2" />
-                </svg>
-                <span>Timeline Trim &amp; Bounds</span>
-              </h3>
-              <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-indigo-50 dark:bg-zinc-800 text-indigo-700 dark:text-zinc-300 border border-indigo-200 dark:border-zinc-700">
-                Duration: {duration > 0 ? Math.max(1, trimEnd - trimStart) : 0}s
-              </span>
+        {sourceTab === "upload" && (
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-lg bg-[#FAFAFA] dark:bg-[#09090B]">
+            <div className="space-y-1">
+              <p className="font-sans text-xs font-medium text-[#09090B] dark:text-white">
+                Upload local MP4 or WebM stream VOD (max 100MB)
+              </p>
+              <p className="font-sans text-xs text-[#71717A]">
+                Automatically probed with ffprobe for exact resolution and duration.
+              </p>
             </div>
-
-            <div className="space-y-3">
-              <div>
-                <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400 mb-1">
-                  <span>Start Timestamp</span>
-                  <span className="font-mono text-zinc-900 dark:text-zinc-100">
-                    {formatSecondsToTime(trimStart)} ({trimStart}s)
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min="0"
-                  max={Math.max(0, trimEnd - 1)}
-                  value={trimStart}
-                  disabled={!videoSrc || duration === 0}
-                  onChange={(e) => setTrimStart(Number(e.target.value))}
-                  className="w-full accent-indigo-600 cursor-pointer disabled:opacity-40"
-                />
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400 mb-1">
-                  <span>End Timestamp</span>
-                  <span className="font-mono text-zinc-900 dark:text-zinc-100">
-                    {formatSecondsToTime(trimEnd)} ({trimEnd}s)
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min={trimStart + 1}
-                  max={Math.max(1, duration)}
-                  value={trimEnd}
-                  disabled={!videoSrc || duration === 0}
-                  onChange={(e) => setTrimEnd(Number(e.target.value))}
-                  className="w-full accent-indigo-600 cursor-pointer disabled:opacity-40"
-                />
-              </div>
-            </div>
-
-            <div className="p-3 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400 space-y-1">
-              <div className="font-semibold text-zinc-900 dark:text-zinc-200">
-                Target Render Format
-              </div>
-              <div>
-                Aspect: <b className="text-zinc-800 dark:text-zinc-200">{aspectRatio}</b> • Resolution:{" "}
-                <b className="text-zinc-800 dark:text-zinc-200">{aspectRatio === "9:16" ? "1080x1920" : "1920x1080"}</b>
-              </div>
+            <div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="video/mp4,video/webm,.mp4,.webm"
+                onChange={handleFileUpload}
+                className="hidden"
+              />
+              <button
+                type="button"
+                disabled={isUploading}
+                onClick={() => fileInputRef.current?.click()}
+                className="h-9 px-4 rounded-lg bg-[#09090B] text-white hover:bg-[#27272A] dark:bg-white dark:text-[#09090B] dark:hover:bg-[#E4E4E7] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+              >
+                {isUploading ? "Uploading..." : "Choose MP4 / WebM"}
+              </button>
             </div>
           </div>
+        )}
 
-          {/* Export Actions Card */}
-          <div className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-3">
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-              Export &amp; Delivery
-            </h3>
-
-            {exportError && (
-              <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-red-700 dark:text-red-300 text-xs">
-                <div className="font-semibold">Export Failed</div>
-                <div className="text-[11px] mt-0.5">{exportError}</div>
+        {sourceTab === "library" && (
+          <div className="space-y-2">
+            {isLoadingVods ? (
+              <p className="font-sans text-xs text-[#71717A]">Loading uploaded VODs...</p>
+            ) : vods.length === 0 ? (
+              <p className="font-sans text-xs text-[#71717A]">
+                No uploaded VODs found in public/uploads/vods yet.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {vods.map((vod) => {
+                  const isSelected = vodPath === vod.vodPath;
+                  return (
+                    <button
+                      key={vod.id}
+                      type="button"
+                      onClick={() => handleSelectExistingVod(vod)}
+                      className={`text-left p-3 rounded-lg border transition-colors cursor-pointer ${
+                        isSelected
+                          ? "border-[#09090B] bg-[#F4F4F5] dark:border-white dark:bg-[#27272A]"
+                          : "border-[#E4E4E7] bg-white hover:bg-[#FAFAFA] dark:border-[#27272A] dark:bg-[#09090B] dark:hover:bg-[#27272A]"
+                      }`}
+                    >
+                      <div className="font-sans text-xs font-semibold text-[#09090B] dark:text-white truncate">
+                        {vod.displayName}
+                      </div>
+                      <div className="font-mono tabular-nums text-[11px] text-[#71717A] mt-1 flex items-center gap-3">
+                        <span>{vod.width}x{vod.height}</span>
+                        <span>{vod.durationSec.toFixed(1)}s</span>
+                        <span>{formatBytes(vod.fileSizeBytes)}</span>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             )}
+          </div>
+        )}
 
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => handleExportClip(aspectRatio === "9:16")}
-                disabled={isExporting || !videoSrc}
-                className="h-9 px-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
-              >
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" x2="12" y1="15" y2="3" />
-                </svg>
-                <span>{isExporting ? "Rendering..." : exportComplete ? "Saved!" : "Download MP4"}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setPublishModalOpen(true)}
-                disabled={!videoSrc}
-                className="h-9 px-3 rounded-lg bg-indigo-50 dark:bg-zinc-800 hover:bg-indigo-100 dark:hover:bg-zinc-700 text-indigo-700 dark:text-zinc-200 border border-indigo-200 dark:border-zinc-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
-              >
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="18" cy="5" r="3" />
-                  <circle cx="6" cy="12" r="3" />
-                  <circle cx="18" cy="19" r="3" />
-                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-                </svg>
-                <span>Publish Clip</span>
-              </button>
-            </div>
-
+        {sourceTab === "url" && (
+          <div className="flex flex-col sm:flex-row gap-2">
+            <input
+              type="url"
+              value={streamUrl}
+              onChange={(e) => setStreamUrl(e.target.value)}
+              placeholder="https://www.youtube.com/watch?v=..."
+              className="flex-1 h-9 px-3 rounded-lg bg-white border border-[#E4E4E7] text-[#09090B] placeholder:text-[#71717A] focus:border-[#09090B] dark:bg-[#09090B] dark:border-[#27272A] dark:text-white dark:focus:border-white text-xs focus:outline-none"
+            />
             <button
               type="button"
-              onClick={() => router.push("/clip-studio")}
-              className="w-full h-9 px-3 rounded-lg bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-xs cursor-pointer"
+              onClick={() => {
+                setVodPath("");
+                setActiveStep(2);
+                handleAnalyzeMoments();
+              }}
+              className="h-9 px-4 rounded-lg bg-[#09090B] text-white hover:bg-[#27272A] dark:bg-white dark:text-[#09090B] dark:hover:bg-[#E4E4E7] text-xs font-semibold transition-colors cursor-pointer"
             >
-              <span>Open in Full Clip Studio Workstation</span>
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-500" aria-hidden="true">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" y1="14" x2="21" y2="3" />
-              </svg>
+              Connect &amp; Analyze
             </button>
           </div>
-        </div>
-      </div>
+        )}
+      </section>
 
-      {/* Social Publish Modal */}
-      {publishModalOpen && videoSrc && (
+      {/* Step 2: Auto-Detect Best Moments */}
+      <section className="rounded-xl bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 className="font-display text-xs uppercase tracking-wider text-[#09090B] dark:text-white">
+              Step 2: Auto-Detect Best Moments
+            </h3>
+            <p className="font-sans text-xs text-[#52525B] dark:text-[#A1A1AA] mt-0.5">
+              Analyzes audio energy spikes, scene transitions, and 3-act virality score.
+            </p>
+          </div>
+          <button
+            type="button"
+            disabled={isAnalyzing || (!vodPath && !streamUrl.trim())}
+            onClick={handleAnalyzeMoments}
+            className="h-9 px-4 rounded-lg bg-[#09090B] text-white hover:bg-[#27272A] dark:bg-white dark:text-[#09090B] dark:hover:bg-[#E4E4E7] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40"
+          >
+            {isAnalyzing ? "Detecting..." : "Detect Best Moments"}
+          </button>
+        </div>
+
+        {highlights.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {highlights.map((item) => {
+              const isSelected = selectedHighlight?.id === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleSelectHighlight(item)}
+                  className={`text-left p-3.5 rounded-lg border transition-colors cursor-pointer space-y-2 ${
+                    isSelected
+                      ? "border-[#09090B] bg-[#F4F4F5] dark:border-white dark:bg-[#27272A]"
+                      : "border-[#E4E4E7] bg-white hover:bg-[#FAFAFA] dark:border-[#27272A] dark:bg-[#09090B] dark:hover:bg-[#27272A]"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="font-sans text-xs font-semibold text-[#09090B] dark:text-white">
+                      {item.title}
+                    </span>
+                    <span className="font-mono tabular-nums text-[11px] px-2 py-0.5 rounded bg-[#FAFAFA] dark:bg-[#18181B] text-[#09090B] dark:text-white shrink-0">
+                      {item.hypeScore}/100
+                    </span>
+                  </div>
+                  <div className="font-mono tabular-nums text-[11px] text-[#71717A]">
+                    {item.timestampRange} ({item.duration}s)
+                  </div>
+                  <p className="font-sans text-xs text-[#52525B] dark:text-[#A1A1AA] line-clamp-2">
+                    {item.hypeReason}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* Step 3: Configure 9:16 Reel & Facecam Crop */}
+      <section className="rounded-xl bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] p-5 space-y-5">
+        <div>
+          <h3 className="font-display text-xs uppercase tracking-wider text-[#09090B] dark:text-white">
+            Step 3: Configure 9:16 Reel &amp; Facecam Crop
+          </h3>
+          <p className="font-sans text-xs text-[#52525B] dark:text-[#A1A1AA] mt-0.5">
+            Choose layout framing, facecam corner, trim range, and burned-in kinetic captions.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Controls */}
+          <div className="lg:col-span-7 space-y-4">
+            {/* Layout Mode */}
+            <div className="space-y-2">
+              <label className="font-sans text-xs font-semibold text-[#09090B] dark:text-white block">
+                Layout Mode
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {LAYOUT_MODES.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setLayoutMode(m.id)}
+                    className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
+                      layoutMode === m.id
+                        ? "bg-[#09090B] border-[#09090B] text-white dark:bg-white dark:border-white dark:text-[#09090B]"
+                        : "bg-white border-[#E4E4E7] text-[#09090B] hover:bg-[#F4F4F5] dark:bg-[#09090B] dark:border-[#27272A] dark:text-white dark:hover:bg-[#27272A]"
+                    }`}
+                  >
+                    <div className="font-sans text-xs font-semibold">{m.label}</div>
+                    <div
+                      className={`font-sans text-[11px] mt-0.5 ${
+                        layoutMode === m.id
+                          ? "text-[#D4D4D8] dark:text-[#52525B]"
+                          : "text-[#71717A]"
+                      }`}
+                    >
+                      {m.desc}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Facecam Corner */}
+            {layoutMode === "split" && (
+              <div className="space-y-2">
+                <label className="font-sans text-xs font-semibold text-[#09090B] dark:text-white block">
+                  Facecam Corner
+                </label>
+                <div className="flex flex-wrap gap-1.5">
+                  {FACECAM_POSITIONS.map((pos) => (
+                    <button
+                      key={pos.id}
+                      type="button"
+                      onClick={() => setFacecamPosition(pos.id)}
+                      className={`h-7 px-2.5 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
+                        facecamPosition === pos.id
+                          ? "bg-[#09090B] border-[#09090B] text-white dark:bg-white dark:border-white dark:text-[#09090B]"
+                          : "bg-white border-[#E4E4E7] text-[#52525B] hover:bg-[#F4F4F5] dark:bg-[#09090B] dark:border-[#27272A] dark:text-[#A1A1AA] dark:hover:bg-[#27272A]"
+                      }`}
+                    >
+                      {pos.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Trim Range */}
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <label className="font-sans text-xs font-medium text-[#52525B] dark:text-[#A1A1AA] block">
+                  Start (sec)
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  step={0.5}
+                  value={trimStart}
+                  onChange={(e) => setTrimStart(Math.max(0, Number(e.target.value) || 0))}
+                  className="w-full h-9 px-3 rounded-lg bg-white border border-[#E4E4E7] text-[#09090B] dark:bg-[#09090B] dark:border-[#27272A] dark:text-white font-mono tabular-nums text-xs focus:outline-none focus:border-[#09090B] dark:focus:border-white"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="font-sans text-xs font-medium text-[#52525B] dark:text-[#A1A1AA] block">
+                  Duration (1-60s)
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  max={60}
+                  step={1}
+                  value={trimDuration}
+                  onChange={(e) =>
+                    setTrimDuration(Math.min(60, Math.max(1, Number(e.target.value) || 1)))
+                  }
+                  className="w-full h-9 px-3 rounded-lg bg-white border border-[#E4E4E7] text-[#09090B] dark:bg-[#09090B] dark:border-[#27272A] dark:text-white font-mono tabular-nums text-xs focus:outline-none focus:border-[#09090B] dark:focus:border-white"
+                />
+              </div>
+            </div>
+
+            {/* Captions Toggle */}
+            <div className="flex items-center justify-between p-3 rounded-lg bg-[#FAFAFA] dark:bg-[#09090B]">
+              <div>
+                <div className="font-sans text-xs font-semibold text-[#09090B] dark:text-white">
+                  Kinetic ASS Captions
+                </div>
+                <div className="font-sans text-[11px] text-[#71717A]">
+                  Burn word-synced karaoke captions via subtitleEngine.ts
+                </div>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={captionsEnabled}
+                onClick={() => setCaptionsEnabled((v) => !v)}
+                className={`h-7 px-3 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
+                  captionsEnabled
+                    ? "bg-[#09090B] border-[#09090B] text-white dark:bg-white dark:border-white dark:text-[#09090B]"
+                    : "bg-white border-[#E4E4E7] text-[#52525B] dark:bg-[#18181B] dark:border-[#27272A] dark:text-[#A1A1AA]"
+                }`}
+              >
+                {captionsEnabled ? "ON" : "OFF"}
+              </button>
+            </div>
+          </div>
+
+          {/* Visual 9:16 Crop Preview */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center p-4 rounded-lg bg-[#FAFAFA] dark:bg-[#09090B]">
+            <div className="font-mono tabular-nums text-[11px] text-[#71717A] mb-2">
+              9:16 PREVIEW (1080x1920)
+            </div>
+            <div className="w-[144px] h-[256px] rounded-md border border-[#D4D4D8] dark:border-[#3F3F46] bg-black overflow-hidden flex flex-col">
+              {layoutMode === "split" && (
+                <>
+                  <div className="h-[33.33%] bg-[#27272A] flex flex-col items-center justify-center p-1 text-center">
+                    <span className="font-display text-[9px] uppercase tracking-wider text-white">
+                      Facecam
+                    </span>
+                    <span className="font-mono text-[9px] text-[#D4D4D8]">
+                      {facecamPosition}
+                    </span>
+                  </div>
+                  <div className="h-[66.67%] bg-[#09090B] flex flex-col items-center justify-center p-1 text-center">
+                    <span className="font-display text-[9px] uppercase tracking-wider text-white">
+                      Gameplay
+                    </span>
+                    <span className="font-mono text-[9px] text-[#71717A]">
+                      1080x1280
+                    </span>
+                  </div>
+                </>
+              )}
+              {layoutMode === "fill" && (
+                <div className="w-full h-full bg-[#18181B] flex flex-col items-center justify-center p-2 text-center">
+                  <span className="font-display text-[9px] uppercase tracking-wider text-white">
+                    Center Fill
+                  </span>
+                  <span className="font-mono text-[9px] text-[#A1A1AA] mt-1">
+                    1080x1920
+                  </span>
+                </div>
+              )}
+              {layoutMode === "fit" && (
+                <div className="w-full h-full bg-black flex items-center justify-center">
+                  <div className="w-full h-[81px] bg-[#27272A] flex items-center justify-center">
+                    <span className="font-display text-[9px] uppercase tracking-wider text-white">
+                      16:9 Fit
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Step 4: Cut & Preview Real 9:16 MP4 */}
+      <section className="rounded-xl bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 className="font-display text-xs uppercase tracking-wider text-[#09090B] dark:text-white">
+              Step 4: Cut &amp; Preview Real 9:16 MP4
+            </h3>
+            <p className="font-sans text-xs text-[#52525B] dark:text-[#A1A1AA] mt-0.5">
+              Renders a vertical H.264 MP4 via FFmpeg and previews it below.
+            </p>
+          </div>
+          <button
+            type="button"
+            disabled={isCutting || !vodPath}
+            onClick={handleCutReel}
+            className="h-9 px-4 rounded-lg bg-[#09090B] text-white hover:bg-[#27272A] dark:bg-white dark:text-[#09090B] dark:hover:bg-[#E4E4E7] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40"
+          >
+            {isCutting ? "Rendering 9:16 MP4..." : "Cut 9:16 Reel"}
+          </button>
+        </div>
+
+        {cutResult && (
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start pt-2">
+            <div className="md:col-span-5 flex justify-center bg-[#09090B] rounded-lg p-3">
+              <video
+                src={cutResult.clipUrl}
+                controls
+                playsInline
+                className="w-full max-w-[260px] aspect-[9/16] rounded bg-black object-contain"
+              />
+            </div>
+
+            <div className="md:col-span-7 space-y-4">
+              <div className="p-4 rounded-lg bg-[#FAFAFA] dark:bg-[#09090B] space-y-2">
+                <div className="font-sans text-xs font-semibold text-[#09090B] dark:text-white">
+                  Export Ready
+                </div>
+                <div className="font-mono tabular-nums text-xs text-[#52525B] dark:text-[#A1A1AA] space-y-1">
+                  <div>Resolution: {cutResult.width}x{cutResult.height}</div>
+                  <div>Layout: {cutResult.layoutMode} ({cutResult.facecamPosition})</div>
+                  <div>Duration: {cutResult.duration.toFixed(1)}s</div>
+                  <div className="truncate">File: {cutResult.clipUrl}</div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={cutResult.clipUrl}
+                  download
+                  className="h-9 px-4 rounded-lg bg-[#09090B] text-white hover:bg-[#27272A] dark:bg-white dark:text-[#09090B] dark:hover:bg-[#E4E4E7] text-xs font-semibold inline-flex items-center justify-center transition-colors"
+                >
+                  Download MP4
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setPublishModalOpen(true)}
+                  className="h-9 px-4 rounded-lg bg-white hover:bg-[#F4F4F5] border border-[#E4E4E7] text-[#09090B] dark:bg-[#18181B] dark:hover:bg-[#27272A] dark:border-[#27272A] dark:text-white text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  Social Publish
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {publishModalOpen && cutResult && (
         <SocialPublishModal
           isOpen={publishModalOpen}
           onClose={() => setPublishModalOpen(false)}
           clip={{
-            id: `clip-custom-${Date.now()}`,
-            title: videoTitle || "Custom Highlight",
-            duration: Math.max(1, trimEnd - trimStart),
-            videoSrc,
-            timestampRange: `${formatSecondsToTime(trimStart)} - ${formatSecondsToTime(trimEnd)}`,
-            autoHookText: videoTitle,
+            id: selectedHighlight?.id || `clip-${Date.now()}`,
+            title: selectedHighlight?.title || vodTitle || "Streamly 9:16 Reel",
+            duration: cutResult.duration,
+            videoUrl: cutResult.clipUrl,
+            videoSrc: cutResult.clipUrl,
+            hypeScore: selectedHighlight?.hypeScore,
+            timestampRange:
+              selectedHighlight?.timestampRange ||
+              `${formatSecondsToTime(trimStart)} - ${formatSecondsToTime(trimStart + trimDuration)}`,
+            autoHookText: selectedHighlight?.scorecard?.autoHookText,
           }}
         />
       )}
