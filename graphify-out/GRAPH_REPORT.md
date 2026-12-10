@@ -1,86 +1,75 @@
 # Graph Report - Streamly  (2026-12-10)
 
 ## Corpus Check
-- 191 files · ~2,223,672 words
+- 172 files · ~608,732 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 40 file(s) not represented in the graph (top: (none) 26, .css 9, .zip 2)
+- Unclassified: 10 file(s) not represented in the graph (top: (none) 4, .css 3, .example 1)
 
 ## Summary
-- 1385 nodes · 2573 edges · 111 communities (81 shown, 30 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 82 edges (avg confidence: 0.86)
+- 1235 nodes · 2509 edges · 100 communities (73 shown, 27 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 75 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `cff02f04`
+- Built from commit: `ad2e2fe1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - socialPublisher.ts
 - workerPool
-- next
-- verify_clean_studio_webbridge.mjs
+- ZapIcon
+- react
 - Streamly — ARCHITECTURE.md
 - icons.tsx
-- FaceCentroidTracker
-- stream-connector.js
+- socialConnectionStore.ts
+- verify_clean_studio_webbridge.mjs
 - Streamly
-- check/route.ts
+- overlay.ts
 - package.json
 - Streamly — TECHSTACK.md
-- HighlightSection.tsx
-- 01. Enhanced Problem Statement: AI Stream Highlights & TTS Donation Safety
-- dashboard/page.tsx
-- assets/index.ts
-- ClipperSection.tsx
 - zero_fake_invariant.test.tsx
-- Streamly Core
+- 01. Enhanced Problem Statement: AI Stream Highlights & TTS Donation Safety
+- leaderboard/[creatorId]/page.tsx
+- social/publish/route.ts
+- ClipperSection.tsx
+- creatorProfiles.ts
+- analyze/route.ts
+- viralityJudge.ts
+- Streamly Monochrome Obsidian Design System (`DESIGN.md`)
 - [slug]/about/page.tsx
 - app/layout.tsx
+- XIcon
+- README.md
+- channel/route.ts
 - 11. Traffic Management
-- test-safety.js
+- dependencies
 - 27. Graceful Degradation
-- dependencies
-- dependencies
-- scripts
 - compilerOptions
 - TTSModerationDrawer.tsx
 - 3. EXTERNAL ENGINEERING REFERENCES (ADOPT METHODOLOGY, NOT STACK)
 - spec/README.md
-- index.js
-- manifest.json
 - Streamly Architecture, Scalability & Edge-Case Engineering Audit
 - ffmpegClipper.ts
-- assets/code/app.js
-- Streamly Assets & Reference Codebase
 - Streamly Cleanroom IP, Regulatory & Platform Compliance Audit
-- public/code/app.js
 - Streamly
-- react
 - Streamly — Mandatory Directives & External Reference Guidelines
-- server.js
 - vercel.json
 - next.config.mjs
 - ConnectionsSection.tsx
-- ArrowRightIcon
-- Streamly_demo/package.json
-- SafetyFilter
+- next
 - 02. Speedrun Implementation Plan: AI Stream Highlights & TTS Donation Safety
-- StreamConnector
 - Implementation Plan & Work Breakdown
-- streamConnectLogic.test.tsx
-- sidebar.tsx
 - components.json
 - Milestones & Execution Tasks
-- test_anti_slop_design.py
-- clip/page.tsx
+- subtitleEngine.ts
 - highlightDetector.ts
 - Layer 7: SRE, Telemetry, Observability & Operations
 - Streamly AI Clipping & Video Repurposing Engine
 - Streamly Key Moments Detection & Intelligent Clipping Algorithm
 - Layer 6: Backend Design, Tactical DDD & Data Architecture
 - Layer 6: Backend Design, Tactical DDD & Data Architecture
-- Streamly Monochrome Obsidian Design System (`DESIGN.md`)
+- Streamly
 - rateLimiter.ts
 - chatModerator.ts
 - Streamly TDD Implementation Plan: Light Design System & AI Clipping Engine
@@ -90,7 +79,6 @@
 - Streamly UI/UX Design System Brief & Visual Contracts
 - devDependencies
 - Streamly Comprehensive Light Redesign, Working AI Clipper & Simulated Social Publisher
-- videoLayoutEngine.ts
 - Streamly High-Level Design (HLD) & Distributed Architecture
 - Streamly Enterprise Product Requirements Document (PRD)
 - verify_webbridge.mjs
@@ -103,172 +91,174 @@
 - Streamly App Flow & State Map
 - 3. 4-Tier TDD Testing Specifications
 - 3. 4-Tier TDD Testing Specifications
-- creator/[slug]/page.tsx
-- highlight-clipper.js
+- dashboard/page.tsx
 - scripts
 - tailwindcss
-- build_pages.js
 
 ## God Nodes (most connected - your core abstractions)
-1. `next` - 62 edges
+1. `next` - 65 edges
 2. `react` - 40 edges
 3. `Streamly — ARCHITECTURE.md` - 37 edges
-4. `DashboardPage()` - 33 edges
+4. `DashboardPage()` - 34 edges
 5. `ShieldCheckIcon()` - 31 edges
 6. `formatINR()` - 27 edges
 7. `ArrowRightIcon()` - 25 edges
 8. `Streamly — TECHSTACK.md` - 24 edges
 9. `CheckIcon()` - 23 edges
-10. `ConnectionsSection()` - 20 edges
+10. `StreamlyBrandLogo()` - 20 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Milestone 2: Navbar Component (`src/components/home/Navbar.tsx`)` --references--> `Home()`  [INFERRED]
   spec/final_homepage_implementation_plan.md → src/app/page.tsx
+- `2. Security & STRIDE Threat Boundaries` --references--> `UploadedVodItem`  [INFERRED]
+  spec/CAADP_MASTER_REDESIGN_AND_CORE_ENGINES_PLAN.md → src/types/caadpContracts.ts
+- `2. Security & STRIDE Threat Boundaries` --references--> `ClipExportRequest`  [INFERRED]
+  spec/CAADP_MASTER_REDESIGN_AND_CORE_ENGINES_PLAN.md → src/types/caadpContracts.ts
 - `Tier 1: Space & Time Complexity Testing` --references--> `ClipperSection()`  [INFERRED]
   spec/implementation_plan.md → src/components/dashboard/ClipperSection.tsx
 - `Tier 1: Space & Time Complexity Testing` --references--> `ClipperSection()`  [INFERRED]
   spec/STREAMLY_ENTERPRISE_SURGICAL_REFACTOR_PLAN.md → src/components/dashboard/ClipperSection.tsx
-- `Tier 1: Space & Time Complexity Testing` --references--> `HighlightSection()`  [INFERRED]
-  spec/implementation_plan.md → src/components/dashboard/HighlightSection.tsx
-- `Tier 1: Space & Time Complexity Testing` --references--> `HighlightSection()`  [INFERRED]
-  spec/STREAMLY_ENTERPRISE_SURGICAL_REFACTOR_PLAN.md → src/components/dashboard/HighlightSection.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (111 total, 30 thin omitted)
+## Communities (100 total, 27 thin omitted)
 
 ### Community 0 - "socialPublisher.ts"
-Cohesion: 0.12
-Nodes (16): POST(), publisher, POST(), publisher, GET(), publisher, getPacificTimeDateKey(), isTokenExpired() (+8 more)
-
-### Community 2 - "next"
 Cohesion: 0.14
-Nodes (15): next, creatorsDb, OBSAlertOverlay(), GoalData, OBSGoalOverlay(), OBSLeaderboardOverlay(), Supporter, OBSRecentTipsTicker() (+7 more)
+Nodes (11): POST(), publisher, getPacificTimeDateKey(), isTokenExpired(), MetaSignedRequestPayload, parseMetaSignedRequest(), PublishPayload, PublishResult (+3 more)
 
-### Community 3 - "verify_clean_studio_webbridge.mjs"
-Cohesion: 0.83
-Nodes (3): cmd(), main(), sleep()
+### Community 1 - "workerPool"
+Cohesion: 0.17
+Nodes (6): GET(), GET(), QueuedTask, WorkerContext, workerPool, WorkerPoolConfig
+
+### Community 2 - "ZapIcon"
+Cohesion: 0.67
+Nodes (3): OBSRecentTipsTicker(), RecentTip, ZapIcon()
+
+### Community 3 - "react"
+Cohesion: 0.15
+Nodes (17): react, ClipData, ClipStudioContent(), ClipStudioPage(), formatSeconds(), SAMPLE_SUBTITLE_TOKENS, CreatorLayout(), CreatorLayoutProps (+9 more)
 
 ### Community 4 - "Streamly — ARCHITECTURE.md"
 Cohesion: 0.06
 Nodes (35): 10. Socket.IO Scaling, 12. Viral Creator Scenario, 13. DDoS Scenario, 14. Database Failure, 15. Redis Failure, 16. Queue Failure, 17. Backpressure, 18. Security Architecture (+27 more)
 
 ### Community 5 - "icons.tsx"
-Cohesion: 0.21
-Nodes (16): DashboardShowcase(), FeaturePillars(), InteractiveShowcase(), ArrowUpRightIcon(), AwardIcon(), BarChartIcon(), ChevronLeftIcon(), ChevronRightIcon() (+8 more)
+Cohesion: 0.19
+Nodes (18): OBSAlertOverlay(), DashboardShowcase(), FeaturePillars(), InteractiveShowcase(), ArrowUpRightIcon(), AwardIcon(), BarChartIcon(), ChevronLeftIcon() (+10 more)
 
-### Community 7 - "stream-connector.js"
-Cohesion: 0.10
-Nodes (15): ALLOWED_EXTENSIONS, GET(), VodListItem, chatParser, { exec }, fs, highlightClipper, path (+7 more)
+### Community 6 - "socialConnectionStore.ts"
+Cohesion: 0.16
+Nodes (20): GET(), PlatformConnectionStatus, PlatformCredentials, POST(), StudioConnectedAccount, StudioPlatformKey, buildYouTubeVideoId(), connectCreatorPlatform() (+12 more)
+
+### Community 7 - "verify_clean_studio_webbridge.mjs"
+Cohesion: 0.83
+Nodes (3): cmd(), main(), sleep()
 
 ### Community 8 - "Streamly"
 Cohesion: 0.50
 Nodes (3): 1. Project Overview & Acceptance Criteria, 2. Technical Stack & Implementation Plan, Streamly
 
-### Community 9 - "check/route.ts"
+### Community 9 - "overlay.ts"
 Cohesion: 0.06
-Nodes (26): react-dom, zod, dynamic, GET(), PlatformConnectionStatus, PlatformCredentials, POST(), goalsDb (+18 more)
+Nodes (21): zod, dynamic, goalsDb, processedEventIds, AlertListener, RealtimeEventManager, realtimeHub, Goal (+13 more)
 
 ### Community 13 - "package.json"
 Cohesion: 0.08
-Nodes (25): description, qrcode, name, private, version, autoprefixer, canvas-confetti, clsx (+17 more)
+Nodes (25): description, name, private, version, autoprefixer, canvas-confetti, clsx, happy-dom (+17 more)
 
 ### Community 16 - "Streamly — TECHSTACK.md"
 Cohesion: 0.08
 Nodes (25): 10. Payment Rules, 11. Realtime Rules, 12. Security Stack, 13. Traffic Control, 14. Failure Rules, 15. Observability, 16. Testing, 17. CI/CD (+17 more)
 
-### Community 21 - "HighlightSection.tsx"
-Cohesion: 0.27
-Nodes (8): HighlightSection(), HighlightSectionProps, normalizeHighlight(), VodEntry, ErrorDetails, PublishStage, SocialPublishModal(), SocialPublishModalProps
+### Community 21 - "zero_fake_invariant.test.tsx"
+Cohesion: 0.15
+Nodes (9): react-dom, vitest, liveLeaderboards, Supporter, contrastRatio(), hexToRgb(), relativeLuminance(), mockClip (+1 more)
 
 ### Community 22 - "01. Enhanced Problem Statement: AI Stream Highlights & TTS Donation Safety"
-Cohesion: 0.18
+Cohesion: 0.25
 Nodes (7): 01. Enhanced Problem Statement: AI Stream Highlights & TTS Donation Safety, 1. Executive Summary & Existing Product Baseline, 2. Core Problem & Dual Technical Wedge, 3. Must-Have Functional Requirements, 4. Live Judge Evaluation Protocol & Tricky Test Vectors, 5. Stretch Goal (Bonus Requirement), 6. Lean Implementation Architecture & Verification Plan
 
-### Community 23 - "dashboard/page.tsx"
-Cohesion: 0.24
-Nodes (22): DashboardPage(), TabId, QRPaymentModal(), QRPaymentModalProps, TipCard(), AlertsSection(), AlertsSectionProps, PreviewTransactionData (+14 more)
+### Community 23 - "leaderboard/[creatorId]/page.tsx"
+Cohesion: 0.33
+Nodes (8): OBSLeaderboardOverlay(), Supporter, PricingSection(), CrownIcon(), LayersIcon(), MedalIcon(), StarIcon(), TrophyIcon()
 
-### Community 24 - "assets/index.ts"
-Cohesion: 0.11
-Nodes (18): AlertAnimationAsset, AssetDimensions, BaseAsset, BrandLogoAsset, CreatorAvatarAsset, PaymentProviderAsset, StreamlyAsset, ALERT_ANIMATIONS (+10 more)
+### Community 24 - "social/publish/route.ts"
+Cohesion: 0.32
+Nodes (12): extractBearerToken(), GET(), POST(), GET(), extractBearerToken(), GET(), POST(), YouTubePublishSchema (+4 more)
 
 ### Community 25 - "ClipperSection.tsx"
-Cohesion: 0.23
-Nodes (12): ClipperSection(), ClipperSectionProps, CutClipResult, DetectedHighlight, FACECAM_POSITIONS, formatBytes(), LAYOUT_MODES, VodItem (+4 more)
+Cohesion: 0.09
+Nodes (28): ClipperSectionProps, CutClipResult, DetectedHighlight, FACECAM_POSITIONS, formatBytes(), LAYOUT_MODES, VodItem, HighlightSectionProps (+20 more)
 
-### Community 28 - "zero_fake_invariant.test.tsx"
-Cohesion: 0.16
-Nodes (9): vitest, GET(), liveLeaderboards, Supporter, contrastRatio(), hexToRgb(), relativeLuminance(), mockClip (+1 more)
+### Community 26 - "creatorProfiles.ts"
+Cohesion: 0.20
+Nodes (11): DEFAULT_STUDIO_CREATOR, STUDIO_CREATOR_PROFILES, StudioCreatorProfile, StreamlyState, AlertNotification, CreatorProfile, Donation, DonationGoal (+3 more)
 
-### Community 29 - "Streamly Core"
-Cohesion: 0.29
-Nodes (7): 🔒 Canonical Architecture Documents, 🛡️ Core Architectural Principles, ⚡ Hackathon Operating System & Pipeline, 📜 License, Locked Tech Stack, 🏗️ Production Architecture & Tech Stack, Streamly Core
+### Community 27 - "analyze/route.ts"
+Cohesion: 0.24
+Nodes (10): parseGeminiJson(), POST(), POST(), GET(), POST(), buildTempAssFile(), cutVideoClip(), detectHypeMoments() (+2 more)
+
+### Community 28 - "viralityJudge.ts"
+Cohesion: 0.40
+Nodes (9): applyTemporalNMS(), calculateIoU(), CandidateMoment, extractAutoHook(), sanitizeTranscriptText(), score3ActVirality(), segmentDiscourseWindows(), TranscriptSegment (+1 more)
+
+### Community 29 - "Streamly Monochrome Obsidian Design System (`DESIGN.md`)"
+Cohesion: 0.22
+Nodes (9): 1. Core Visual DNA & Design Philosophy, 2. 3-Tier Monochrome Primitive & Semantic Tokens, 3. Typography Scale & Hierarchy, 4. Structured Elevation & Hairline Tokens, 5. Authoritative Component Contracts, 6. Iconography & Brand Mark Contract, Dark Default (Obsidian), Light Mode (Pure-White) (+1 more)
 
 ### Community 30 - "[slug]/about/page.tsx"
-Cohesion: 0.15
-Nodes (23): CreatorAboutPage(), AboutBioCard(), AboutBioCardProps, ContentGamesCard(), CreatorHero(), CreatorHeroProps, CreatorStats(), CreatorStatsProps (+15 more)
+Cohesion: 0.19
+Nodes (16): CreatorAboutPage(), AboutBioCard(), AboutBioCardProps, ContentGamesCard(), CreatorStats(), CreatorStatsProps, MySetupCard(), MySetupCardProps (+8 more)
 
 ### Community 31 - "app/layout.tsx"
 Cohesion: 0.29
 Nodes (4): jetbrainsMono, metadata, michroma, spaceGrotesk
 
-### Community 32 - "11. Traffic Management"
+### Community 32 - "XIcon"
+Cohesion: 0.36
+Nodes (6): DeletionStatusPage(), DeletionStatusPageProps, WatchDemoModal(), WatchDemoModalProps, CheckCircleIcon(), XIcon()
+
+### Community 35 - "README.md"
+Cohesion: 0.33
+Nodes (3): 1. Master Plan Contract, 3. Deterministic Rollback Procedure, CAADP v3 Master Plan: Monochrome Obsidian Redesign & Core Engines
+
+### Community 36 - "channel/route.ts"
+Cohesion: 0.43
+Nodes (6): ALLOWED_YT_HOSTS, extractYouTubeVideoId(), GET(), getStudioProfileBySlug(), listPublishedClips(), sharedSocialPublisher
+
+### Community 37 - "11. Traffic Management"
 Cohesion: 0.40
 Nodes (5): 11. Traffic Management, Layer 1: Cloudflare, Layer 2: ALB, Layer 3: Application, Layer 4: Queue
-
-### Community 34 - "test-safety.js"
-Cohesion: 0.40
-Nodes (3): JUDGE_TEST_VECTORS, safetyFilter, STRESS_TEST_VECTORS
-
-### Community 35 - "27. Graceful Degradation"
-Cohesion: 0.50
-Nodes (4): 27. Graceful Degradation, Tier 0 — Critical, Tier 1 — Important, Tier 2 — Degradable
-
-### Community 37 - "dependencies"
-Cohesion: 0.50
-Nodes (4): dependencies, cors, express, qrcode
 
 ### Community 38 - "dependencies"
 Cohesion: 0.10
 Nodes (21): dependencies, canvas-confetti, clsx, framer-motion, @google/genai, lucide-react, next, qrcode (+13 more)
 
-### Community 39 - "scripts"
+### Community 39 - "27. Graceful Degradation"
 Cohesion: 0.50
-Nodes (4): scripts, dev, start, test
+Nodes (4): 27. Graceful Degradation, Tier 0 — Critical, Tier 1 — Important, Tier 2 — Degradable
 
 ### Community 43 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 44 - "TTSModerationDrawer.tsx"
-Cohesion: 0.08
-Nodes (38): zustand, sanitizeTextForDisplay(), ScorecardResult, TTSModerationDrawer(), EditIcon(), RotateCcwIcon(), VolumeMuteIcon(), ABUSIVE_PATTERNS (+30 more)
+Cohesion: 0.10
+Nodes (31): zustand, sanitizeTextForDisplay(), ScorecardResult, TTSModerationDrawer(), AlertTriangleIcon(), EditIcon(), RotateCcwIcon(), VolumeMuteIcon() (+23 more)
 
 ### Community 47 - "3. EXTERNAL ENGINEERING REFERENCES (ADOPT METHODOLOGY, NOT STACK)"
 Cohesion: 0.15
 Nodes (12): 1. Anthropic Cybersecurity Skills (`mukul975/Anthropic-Cybersecurity-Skills`), 1. HIERARCHY OF TRUTH, 2. Addy Osmani Agent Skills (`addyosmani/agent-skills`), 2. LOCKED PRODUCTION STACK, 3. EXTERNAL ENGINEERING REFERENCES (ADOPT METHODOLOGY, NOT STACK), 3. Graphify (`Graphify-Labs/graphify`), 4. Agency Agents (`msitarzewski/agency-agents`), 4. FINANCIAL & REALTIME INTEGRITY RULES (+4 more)
-
-### Community 94 - "index.js"
-Cohesion: 0.20
-Nodes (7): BRAND_COLORS, DESIGN_TOKENS, ALERT_ANIMATIONS, ALL_ASSETS, BRAND_LOGOS, CREATOR_AVATARS, PAYMENT_PROVIDERS
-
-### Community 95 - "manifest.json"
-Cohesion: 0.20
-Nodes (9): assets, categories, alert_animations, brand_logos, creator_avatars, payment_providers, description, name (+1 more)
 
 ### Community 99 - "Streamly Architecture, Scalability & Edge-Case Engineering Audit"
 Cohesion: 0.04
 Nodes (47): 1.1 Architecture Audit Scorecard, 1. BullMQ Queue Starvation:, 1. Executive Summary & Audit Scorecard, 2.1 The Queue & Resilience Dichotomy: SQS vs. BullMQ, 2.2 State Machine Disconnects & Race Conditions, 2.3 Layout Mode & Type Contract Discrepancies, 2.4 Word-Level Transcript Contract Discrepancies, 2.5 Micro-Trim Audio Glitch Bug (+39 more)
 
 ### Community 103 - "ffmpegClipper.ts"
-Cohesion: 0.25
-Nodes (13): GET(), POST(), AudioPeak, buildTempAssFile(), cutVideoClip(), detectAudioVolumePeaks(), detectLocalVodHighlights(), detectSceneChangeTimestamps() (+5 more)
-
-### Community 109 - "Streamly Assets & Reference Codebase"
-Cohesion: 0.29
-Nodes (6): 1. Visual Assets Catalog, 2. Reference Code Implementation (`assets/code/`), 3. Programmatic Usage in Frontend / Next.js, 4. Verification & Integrity, Directory Structure, Streamly Assets & Reference Codebase
+Cohesion: 0.17
+Nodes (14): POST(), verifyVideoSignature(), ALLOWED_EXTENSIONS, GET(), VodListItem, AudioPeak, detectAudioVolumePeaks(), detectLocalVodHighlights() (+6 more)
 
 ### Community 110 - "Streamly Cleanroom IP, Regulatory & Platform Compliance Audit"
 Cohesion: 0.06
@@ -278,29 +268,17 @@ Nodes (32): 1.1 Statutory Framework & Legal Precedents, 1.2 The Cleanroom Contam
 Cohesion: 0.29
 Nodes (6): 🔒 Canonical Architecture Documents, 🛡️ Core Architectural Principles, 📜 License, Locked Tech Stack, 🏗️ Production Architecture & Tech Stack, Streamly
 
-### Community 121 - "react"
-Cohesion: 0.14
-Nodes (16): react, DeletionStatusPage(), DeletionStatusPageProps, CreatorLayout(), CreatorLayoutProps, LoginPage(), Navbar(), NavbarProps (+8 more)
-
 ### Community 124 - "Streamly — Mandatory Directives & External Reference Guidelines"
 Cohesion: 0.50
 Nodes (3): External Reference Repositories (Methodology & Review Only), Locked Stack Summary, Streamly — Mandatory Directives & External Reference Guidelines
 
-### Community 127 - "server.js"
-Cohesion: 0.09
-Nodes (15): app, cors, creators, CREATORS_FILE, express, fs, highlightClipper, path (+7 more)
-
 ### Community 136 - "ConnectionsSection.tsx"
-Cohesion: 0.25
-Nodes (15): MySocialsCard(), MySocialsCardProps, ConnectionsSection(), ConnectionsSectionProps, getDefaultPlatforms(), SavedAccountConfig, IntegrationsBar(), ActivityIcon() (+7 more)
+Cohesion: 0.26
+Nodes (14): MySocialsCard(), MySocialsCardProps, ConnectionsSection(), ConnectionsSectionProps, getDefaultPlatforms(), SavedAccountConfig, IntegrationsBar(), ActivityIcon() (+6 more)
 
-### Community 144 - "ArrowRightIcon"
-Cohesion: 0.19
-Nodes (18): AboutPage(), NotFound(), Home(), StreamlyBrandLogo(), StreamlyBrandLogoProps, CreatorTrust(), CtaBanner(), Footer() (+10 more)
-
-### Community 148 - "Streamly_demo/package.json"
-Cohesion: 0.17
-Nodes (11): cors, express, author, description, qrcode, keywords, license, main (+3 more)
+### Community 144 - "next"
+Cohesion: 0.21
+Nodes (16): next, AboutPage(), NotFound(), Home(), StreamlyBrandLogo(), StreamlyBrandLogoProps, CreatorTrust(), CtaBanner() (+8 more)
 
 ### Community 151 - "02. Speedrun Implementation Plan: AI Stream Highlights & TTS Donation Safety"
 Cohesion: 0.40
@@ -310,14 +288,6 @@ Nodes (4): 02. Speedrun Implementation Plan: AI Stream Highlights & TTS Donation
 Cohesion: 0.20
 Nodes (9): Implementation Plan & Work Breakdown, Milestone 1: Universal Chat & Event Log Ingestion Engine, Milestone 2: Stream Connector & VOD Ingestion Service, Milestone 3: Live API Endpoints & Server Wiring, Milestone 4: Creator Dashboard Integration (UI Panels), Milestone 5: End-to-End Verification with Random Inputs, Part 1: System for Creator to Connect to the Stream, Part 2: Handling Unseen Video & Chat Logs from Judges (+1 more)
 
-### Community 158 - "streamConnectLogic.test.tsx"
-Cohesion: 0.22
-Nodes (7): GET(), GET(), POST(), verifyVideoSignature(), QueuedTask, WorkerContext, WorkerPoolConfig
-
-### Community 159 - "sidebar.tsx"
-Cohesion: 0.27
-Nodes (12): framer-motion, DesktopSidebar(), Links, MobileSidebar(), Sidebar(), SidebarBody(), SidebarContext, SidebarContextProps (+4 more)
-
 ### Community 161 - "components.json"
 Cohesion: 0.12
 Nodes (16): aliases, components, hooks, lib, ui, utils, rsc, $schema (+8 more)
@@ -326,17 +296,13 @@ Nodes (16): aliases, components, hooks, lib, ui, utils, rsc, $schema (+8 more)
 Cohesion: 0.11
 Nodes (17): Designated Skills Attribution (Rule 27), Mandatory Plan Guardrails Block (Rule 31), Milestone 10: Call-To-Action Banner & Footer (`src/components/home/CtaBanner.tsx`, `src/components/home/Footer.tsx`), Milestone 11: Main Page Assembly (`src/app/page.tsx`) & Watch Demo Modal, Milestone 12: Verification & Smoke Testing, Milestone 1: Layout & Color Tokens (`src/app/globals.css`, `tailwind.config.ts`), Milestone 2: Navbar Component (`src/components/home/Navbar.tsx`), Milestone 3: Hero Section & 3D Glass Prism Visual (`src/components/home/Hero.tsx`) (+9 more)
 
-### Community 164 - "test_anti_slop_design.py"
-Cohesion: 0.15
-Nodes (4): test_type1_slop_scanner_performance(), test_type2_production_frontend_is_slop_free(), test_type3_anti_slop_rules_completeness(), test_type4_security_no_regex_injection()
-
-### Community 168 - "clip/page.tsx"
-Cohesion: 0.14
-Nodes (27): ClipData, ClipStudioContent(), ClipStudioPage(), formatSeconds(), SAMPLE_SUBTITLE_TOKENS, KineticSubtitlePreview(), KineticSubtitlePreviewProps, CaptionOptions (+19 more)
+### Community 168 - "subtitleEngine.ts"
+Cohesion: 0.28
+Nodes (13): KineticSubtitlePreview(), KineticSubtitlePreviewProps, CaptionOptions, formatAssTimestamp(), generateAssScript(), getActiveWordAtTime(), getPresetConfig(), parseWhisperXTokens() (+5 more)
 
 ### Community 174 - "highlightDetector.ts"
-Cohesion: 0.08
-Nodes (34): @google/genai, parseGeminiJson(), POST(), POST(), addIntermediateItem(), detectHypeMoments(), detectHypeMomentsFromYouTube(), formatSecondsToTime() (+26 more)
+Cohesion: 0.10
+Nodes (27): addIntermediateItem(), detectHypeMomentsFromYouTube(), HypeHighlight, IntermediateChat, IntermediateDonation, isIsoDateTimeString(), normalizeIntermediateChats(), normalizeIntermediateDonations() (+19 more)
 
 ### Community 183 - "Layer 7: SRE, Telemetry, Observability & Operations"
 Cohesion: 0.25
@@ -358,9 +324,9 @@ Nodes (6): 1. Tactical Domain-Driven Design (DDD) Bounded Contexts, 2. PostgreSQ
 Cohesion: 0.29
 Nodes (6): 1. Tactical Domain-Driven Design (DDD) Bounded Contexts, 2. PostgreSQL Physical Schema & DDL Contracts, 3. Database Connection Pool Physics & Concurrency Bounds, 4. Zero-Fake Policy & RFC 7807 Error Handling Standard, Context & Authority, Layer 6: Backend Design, Tactical DDD & Data Architecture
 
-### Community 224 - "Streamly Monochrome Obsidian Design System (`DESIGN.md`)"
-Cohesion: 0.14
-Nodes (12): 1. Core Visual DNA & Design Philosophy, 2. 3-Tier Monochrome Primitive & Semantic Tokens, 3. Typography Scale & Hierarchy, 4. Structured Elevation & Hairline Tokens, 5. Authoritative Component Contracts, 6. Iconography & Brand Mark Contract, Dark Default (Obsidian), Light Mode (Pure-White) (+4 more)
+### Community 224 - "Streamly"
+Cohesion: 0.18
+Nodes (11): 9:16 Vertical Highlight Pipeline, Architecture & Flows, Configuration, Core Capabilities, Key Routes & Docs, License, Platform Overview, Quick Start (+3 more)
 
 ### Community 226 - "rateLimiter.ts"
 Cohesion: 0.12
@@ -368,7 +334,7 @@ Nodes (18): RFC-1918, GET(), POST(), RFC-7807, ALLOWED_DOMAINS, isRestrictedIp()
 
 ### Community 235 - "chatModerator.ts"
 Cohesion: 0.05
-Nodes (65): 2. Security & STRIDE Threat Boundaries, GET(), moderationRateLimiter, PATCH(), PatchLogActionSchema, PatchModerationSchema, PatchPolicySchema, POST() (+57 more)
+Nodes (66): @google/genai, 2. Security & STRIDE Threat Boundaries, GET(), moderationRateLimiter, PATCH(), PatchLogActionSchema, PatchModerationSchema, PatchPolicySchema (+58 more)
 
 ### Community 238 - "Streamly TDD Implementation Plan: Light Design System & AI Clipping Engine"
 Cohesion: 0.33
@@ -393,10 +359,6 @@ Nodes (11): devDependencies, autoprefixer, happy-dom, postcss, tailwindcss, @typ
 ### Community 248 - "Streamly Comprehensive Light Redesign, Working AI Clipper & Simulated Social Publisher"
 Cohesion: 0.29
 Nodes (6): 1. Safety Guardrails & Non-Negotiable Operational Invariants, 2. Graphify Codebase Navigation & Target Mapping, 3. Milestone Execution Sequence, 4. Fortified 4-Tier Test Harness Matrix, Hybrid YAML TDD Implementation & Scalable Verification Plan, Streamly Comprehensive Light Redesign, Working AI Clipper & Simulated Social Publisher
-
-### Community 249 - "videoLayoutEngine.ts"
-Cohesion: 0.36
-Nodes (9): calculateCropArea(), CalculateCropOptions, calculateFacecamCrop(), clampEven(), CropArea, FilterGraphOptions, FsmState, generateLayoutFilterGraph() (+1 more)
 
 ### Community 250 - "Streamly High-Level Design (HLD) & Distributed Architecture"
 Cohesion: 0.33
@@ -439,48 +401,40 @@ Cohesion: 0.50
 Nodes (3): 1. Route Navigation Architecture, 2. The 6 Mandatory UI States Matrix, Streamly App Flow & State Map
 
 ### Community 271 - "3. 4-Tier TDD Testing Specifications"
-Cohesion: 0.20
-Nodes (9): 1. Architectural Mandates & Non-Negotiable Invariants, 2. Refactor Milestones & Execution Workflows, 3. 4-Tier TDD Testing Specifications, Executive Context, Streamly Enterprise Surgical Refactor Plan: Zero-Fake Invariant & Clean Architecture, Tier 1: Space & Time Complexity Testing, Tier 2: Functional Logic Testing, Tier 3: UI & Integration Testing (+1 more)
+Cohesion: 0.22
+Nodes (8): 1. Architectural Mandates & Non-Negotiable Invariants, 2. Refactor Milestones & Execution Workflows, 3. 4-Tier TDD Testing Specifications, Executive Context, Streamly Enterprise Surgical Refactor Plan: Zero-Fake Invariant & Clean Architecture, Tier 2: Functional Logic Testing, Tier 3: UI & Integration Testing, Tier 4: QA & Security STRIDE Threat Modeling
 
 ### Community 273 - "3. 4-Tier TDD Testing Specifications"
-Cohesion: 0.20
-Nodes (9): 1. Architectural Mandates & Non-Negotiable Invariants, 2. Refactor Milestones & Execution Workflows, 3. 4-Tier TDD Testing Specifications, Executive Context, Streamly Enterprise Surgical Refactor Plan: Zero-Fake Invariant & Clean Architecture, Tier 1: Space & Time Complexity Testing, Tier 2: Functional Logic Testing, Tier 3: UI & Integration Testing (+1 more)
+Cohesion: 0.22
+Nodes (8): 1. Architectural Mandates & Non-Negotiable Invariants, 2. Refactor Milestones & Execution Workflows, 3. 4-Tier TDD Testing Specifications, Executive Context, Streamly Enterprise Surgical Refactor Plan: Zero-Fake Invariant & Clean Architecture, Tier 2: Functional Logic Testing, Tier 3: UI & Integration Testing, Tier 4: QA & Security STRIDE Threat Modeling
 
-### Community 274 - "creator/[slug]/page.tsx"
-Cohesion: 0.14
-Nodes (18): CreatorPage(), QRPaymentModal, TransactionPreviewData, FundingGoal(), FundingGoalProps, ChatMessage, LiveChat(), LiveChatProps (+10 more)
-
-### Community 279 - "highlight-clipper.js"
-Cohesion: 0.13
-Nodes (8): { exec }, fs, HighlightClipper, path, fs, highlightClipper, path, sampleEvents
+### Community 274 - "dashboard/page.tsx"
+Cohesion: 0.07
+Nodes (66): framer-motion, Tier 1: Space & Time Complexity Testing, Tier 1: Space & Time Complexity Testing, CreatorPage(), QRPaymentModal, TransactionPreviewData, DashboardPage(), TabId (+58 more)
 
 ### Community 280 - "scripts"
 Cohesion: 0.33
 Nodes (6): scripts, build, dev, lint, start, test
 
-### Community 299 - "build_pages.js"
-Cohesion: 0.20
-Nodes (9): dashboardHtml, dashboardHtmlPath, EXTRACTED, fs, landingHtml, landingHtmlPath, path, PUBLIC (+1 more)
-
 ## Knowledge Gaps
-- **604 isolated node(s):** `fs`, `path`, `ROOT`, `EXTRACTED`, `PUBLIC` (+599 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 742 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **30 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **516 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+511 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 620 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `next` to `socialPublisher.ts`, `icons.tsx`, `stream-connector.js`, `ConnectionsSection.tsx`, `check/route.ts`, `package.json`, `ArrowRightIcon`, `creator/[slug]/page.tsx`, `dashboard/page.tsx`, `zero_fake_invariant.test.tsx`, `[slug]/about/page.tsx`, `streamConnectLogic.test.tsx`, `app/layout.tsx`, `sidebar.tsx`, `clip/page.tsx`, `highlightDetector.ts`, `rateLimiter.ts`, `ffmpegClipper.ts`, `chatModerator.ts`, `react`?**
-  _High betweenness centrality (0.135) - this node is a cross-community bridge._
+- **Why does `next` connect `next` to `socialPublisher.ts`, `workerPool`, `ZapIcon`, `react`, `icons.tsx`, `socialConnectionStore.ts`, `ConnectionsSection.tsx`, `overlay.ts`, `package.json`, `dashboard/page.tsx`, `zero_fake_invariant.test.tsx`, `leaderboard/[creatorId]/page.tsx`, `social/publish/route.ts`, `creatorProfiles.ts`, `analyze/route.ts`, `[slug]/about/page.tsx`, `app/layout.tsx`, `XIcon`, `channel/route.ts`, `highlightDetector.ts`, `rateLimiter.ts`, `ffmpegClipper.ts`, `chatModerator.ts`?**
+  _High betweenness centrality (0.183) - this node is a cross-community bridge._
 - **Are the 14 inferred relationships involving `DashboardPage()` (e.g. with `BellIcon()` and `DollarSignIcon()`) actually correct?**
   _`DashboardPage()` has 14 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `fs`, `path`, `ROOT` to the rest of the system?**
-  _604 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `$schema`, `style`, `rsc` to the rest of the system?**
+  _516 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `socialPublisher.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.12183908045977011 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `react` to `next`, `icons.tsx`, `clip/page.tsx`, `ConnectionsSection.tsx`, `check/route.ts`, `chatModerator.ts`, `TTSModerationDrawer.tsx`, `package.json`, `ArrowRightIcon`, `creator/[slug]/page.tsx`, `HighlightSection.tsx`, `dashboard/page.tsx`, `ClipperSection.tsx`, `zero_fake_invariant.test.tsx`, `[slug]/about/page.tsx`, `sidebar.tsx`?**
-  _High betweenness centrality (0.052) - this node is a cross-community bridge._
+  _Cohesion score 0.1422924901185771 - nodes in this community are weakly interconnected._
+- **Why does `CAADP v3 Master Plan: Monochrome Obsidian Redesign & Core Engines` connect `README.md` to `chatModerator.ts`?**
+  _High betweenness centrality (0.065) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `ShieldCheckIcon()` (e.g. with `AboutPage()` and `DashboardPage()`) actually correct?**
   _`ShieldCheckIcon()` has 4 INFERRED edges - model-reasoned connections that need verification._
-- **Should `next` be split into smaller, more focused modules?**
-  _Cohesion score 0.14333333333333334 - nodes in this community are weakly interconnected._
+- **Should `react` be split into smaller, more focused modules?**
+  _Cohesion score 0.14666666666666667 - nodes in this community are weakly interconnected._
