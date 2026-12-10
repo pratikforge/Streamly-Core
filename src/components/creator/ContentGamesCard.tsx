@@ -14,36 +14,34 @@ export function ContentGamesCard() {
   ];
 
   return (
-    <div className="w-full rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 space-y-4 shadow-xs">
-      {/* Header */}
+    <div className="w-full rounded-xl bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] p-5 sm:p-6 space-y-4">
       <div className="flex items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <GamepadIcon className="w-4 h-4 text-indigo-600 dark:text-zinc-300" />
-            <h2 className="font-display font-extrabold text-lg sm:text-xl text-zinc-900 dark:text-zinc-100 tracking-tight">
-              Content & Games
+            <GamepadIcon className="w-4 h-4 text-[#09090B] dark:text-white shrink-0" />
+            <h2 className="font-display text-base sm:text-lg uppercase tracking-[0.06em] text-[#09090B] dark:text-white">
+              Content &amp; Games
             </h2>
           </div>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+          <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-0.5">
             Games and streaming content featured on the channel.
           </p>
         </div>
 
         <button
           type="button"
-          className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 flex items-center gap-1 transition-colors group shrink-0 cursor-pointer"
+          className="text-xs font-semibold text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-white flex items-center gap-1 transition-colors group shrink-0 cursor-pointer"
         >
           <span>View All</span>
           <ArrowRightIcon className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
         </button>
       </div>
 
-      {/* Game Cards Grid */}
       <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-2.5">
         {games.map((g, i) => (
           <div
             key={i}
-            className="group relative aspect-[3/4] rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-800 flex flex-col justify-end p-2 transition-all hover:border-zinc-400 cursor-pointer shadow-xs"
+            className="group relative aspect-[3/4] rounded-lg overflow-hidden border border-[#E4E4E7] dark:border-[#27272A] bg-[#F4F4F5] dark:bg-[#09090B] flex flex-col justify-end p-2 transition-colors hover:border-[#09090B] dark:hover:border-white cursor-pointer"
           >
             {g.image ? (
               <>
@@ -51,17 +49,21 @@ export function ContentGamesCard() {
                   src={g.image}
                   alt={g.name}
                   fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                <div className="absolute inset-0 bg-black/55" />
               </>
             ) : (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-zinc-100 dark:bg-zinc-800 p-2 text-center">
-                <GamepadIcon className="w-6 h-6 text-zinc-400 dark:text-zinc-500 mb-1.5" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#F4F4F5] dark:bg-[#09090B] p-2 text-center">
+                <GamepadIcon className="w-5 h-5 text-[#71717A] mb-1.5" />
               </div>
             )}
 
-            <span className="relative z-10 text-[11px] sm:text-xs font-display font-bold text-white text-center truncate">
+            <span
+              className={`relative z-10 text-[11px] font-sans font-semibold text-center truncate ${
+                g.image ? "text-white" : "text-[#52525B] dark:text-[#A1A1AA]"
+              }`}
+            >
               {g.name}
             </span>
           </div>

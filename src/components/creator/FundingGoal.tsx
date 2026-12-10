@@ -16,46 +16,38 @@ export function FundingGoal({
 }: FundingGoalProps) {
   const percentage = Math.min(
     100,
-    Math.max(
-      0,
-      targetAmount > 0 ? Math.round((currentAmount / targetAmount) * 100) : 0
-    )
+    Math.max(0, targetAmount > 0 ? Math.round((currentAmount / targetAmount) * 100) : 0)
   );
 
   return (
-    <div className="w-full rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 space-y-3.5 shadow-xs">
-      {/* Title & Percentage Header */}
+    <div className="w-full rounded-xl bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] p-4 sm:p-5 space-y-3.5">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-6 h-6 rounded-lg bg-indigo-50 dark:bg-zinc-800 flex items-center justify-center shrink-0 border border-indigo-200 dark:border-zinc-700">
-            <TargetIcon className="w-3.5 h-3.5 text-indigo-600 dark:text-zinc-300" />
-          </div>
-          <h2 className="font-display font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 truncate">
+          <TargetIcon className="w-4 h-4 text-[#09090B] dark:text-white shrink-0" />
+          <h2 className="font-display text-sm sm:text-base uppercase tracking-[0.06em] text-[#09090B] dark:text-white truncate">
             {title}
           </h2>
         </div>
-        <span className="font-mono font-extrabold text-sm sm:text-base text-indigo-600 dark:text-zinc-300 shrink-0 tracking-tight">
+        <span className="font-mono tabular-nums font-bold text-sm text-[#09090B] dark:text-white shrink-0">
           {percentage}%
         </span>
       </div>
 
-      {/* Horizontal Progress Bar */}
-      <div className="relative w-full h-2.5 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden border border-zinc-200 dark:border-zinc-700">
+      <div className="relative w-full h-2 rounded-full bg-[#F4F4F5] dark:bg-[#09090B] overflow-hidden border border-[#E4E4E7] dark:border-[#27272A]">
         <div
-          className="h-full rounded-full bg-indigo-600 dark:bg-zinc-100 transition-all duration-500 ease-out"
+          className="h-full rounded-full bg-[#09090B] dark:bg-white transition-all duration-500 ease-out"
           style={{ width: `${percentage}%` }}
         />
       </div>
 
-      {/* Amounts Raised & Target */}
-      <div className="flex items-center justify-between text-xs font-mono">
-        <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+      <div className="flex items-center justify-between text-xs font-mono tabular-nums">
+        <span className="font-semibold text-[#09090B] dark:text-white">
           {formatINR(currentAmount)}{" "}
-          <span className="text-zinc-500 font-sans font-normal">raised</span>
+          <span className="text-[#71717A] font-sans font-normal">raised</span>
         </span>
-        <span className="text-zinc-500 dark:text-zinc-400">
+        <span className="text-[#52525B] dark:text-[#A1A1AA]">
           Target:{" "}
-          <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+          <span className="font-semibold text-[#09090B] dark:text-white">
             {formatINR(targetAmount)}
           </span>
         </span>

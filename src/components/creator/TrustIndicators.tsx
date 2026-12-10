@@ -4,21 +4,9 @@ import { LandmarkIcon, PercentIcon, ShieldCheckIcon } from "@/components/ui/icon
 
 export function TrustIndicators() {
   const benefits = [
-    {
-      icon: LandmarkIcon,
-      title: "Direct",
-      subtitle: "Bank Settlement",
-    },
-    {
-      icon: PercentIcon,
-      title: "0%",
-      subtitle: "Platform Deduction",
-    },
-    {
-      icon: ShieldCheckIcon,
-      title: "100%",
-      subtitle: "Direct Support",
-    },
+    { icon: LandmarkIcon, title: "Direct", subtitle: "Bank Settlement" },
+    { icon: PercentIcon, title: "0%", subtitle: "Platform Deduction" },
+    { icon: ShieldCheckIcon, title: "100%", subtitle: "Direct Support" },
   ];
 
   return (
@@ -28,16 +16,14 @@ export function TrustIndicators() {
         return (
           <div
             key={i}
-            className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-3 sm:p-3.5 flex items-center gap-2.5 sm:gap-3 transition-colors shadow-xs"
+            className="rounded-xl bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] p-3 sm:p-3.5 flex items-center gap-2.5 sm:gap-3"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center shrink-0">
-              <Icon className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            </div>
+            <Icon className="w-4 h-4 text-[#09090B] dark:text-white shrink-0" />
             <div className="min-w-0">
-              <div className="font-display font-extrabold text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 leading-tight">
+              <div className="font-display text-xs uppercase tracking-wider text-[#09090B] dark:text-white leading-tight">
                 {b.title}
               </div>
-              <div className="text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400 leading-tight truncate">
+              <div className="text-[11px] text-[#71717A] leading-tight truncate">
                 {b.subtitle}
               </div>
             </div>

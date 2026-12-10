@@ -1,35 +1,100 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, type FormEvent } from "react";
 import Image from "next/image";
-import { SmileIcon, SendHorizontalIcon } from "@/components/ui/icons";
+import { SendHorizontalIcon, ShieldAlertIcon, ShieldCheckIcon } from "@/components/ui/icons";
 
 interface ChatMessage {
   id: string;
   sender: string;
   message: string;
   avatar?: string;
-  badge?: string;
-  color?: string;
+  censored?: boolean;
 }
 
-export function LiveChat() {
+export interface LiveChatProps {
+  creatorSlug?: string;
+  moderationEnabled?: boolean;
+}
+
+export function LiveChat({
+  creatorSlug = "casetoo",
+  moderationEnabled = true,
+}: LiveChatProps) {
   // Zero-Fake Invariant: No hardcoded fake chat messages pre-seeded
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputText, setInputText] = useState("");
+  const [isSending, setIsSending] = useState(false);
+  const [moderationNotice, setModerationNotice] = useState<{
+    type: "censor" | "block";
+    text: string;
+  } | null>(null);
   const chatScrollRef = useRef<HTMLDivElement>(null);
 
-  const handleSend = (e?: React.FormEvent) => {
+  const handleSend = async (e?: FormEvent) => {
     if (e) e.preventDefault();
     const trimmed = inputText.trim();
-    if (!trimmed) return;
+    if (!trimmed || isSending) return;
+
+    setModerationNotice(null);
+    let finalMessage = trimmed;
+    let wasCensored = false;
+
+    if (moderationEnabled) {
+      setIsSending(true);
+      try {
+        const res = await fetch("/api/moderation", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: trimmed,
+            sender: "You",
+            channel: creatorSlug,
+            source: "chat",
+          }),
+        });
+
+        if (res.ok) {
+          const payload = await res.json();
+          const result = payload?.data ?? payload?.result ?? payload;
+          const action = String(result?.action ?? "allow").toLowerCase();
+          const sanitized = String(
+            result?.censoredText ?? result?.sanitizedText ?? trimmed
+          );
+
+          if (action === "block") {
+            setModerationNotice({
+              type: "block",
+              text:
+                result?.reason ||
+                "Chat message blocked by Chat Guard policy.",
+            });
+            setIsSending(false);
+            return;
+          }
+
+          if (action === "censor" || action === "hold") {
+            finalMessage = sanitized;
+            wasCensored = true;
+            setModerationNotice({
+              type: "censor",
+              text: "Sensitive terms censored in-place by Chat Guard.",
+            });
+          }
+        }
+      } catch {
+        // Allow local fallback if moderation API is unavailable
+      } finally {
+        setIsSending(false);
+      }
+    }
 
     const newMessage: ChatMessage = {
       id: `m_${Date.now()}`,
       sender: "You",
-      message: trimmed,
+      message: finalMessage,
       avatar: "/brand/streamly-icon.png",
-      color: "text-indigo-600 dark:text-zinc-300",
+      censored: wasCensored,
     };
 
     setMessages((prev) => [...prev, newMessage]);
@@ -43,34 +108,35 @@ export function LiveChat() {
   }, [messages]);
 
   return (
-    <div className="w-full rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 flex flex-col justify-between space-y-3.5 shadow-xs">
-      {/* Header */}
-      <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-zinc-800">
-        <h3 className="font-display font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100">
+    <div className="w-full rounded-xl bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] p-4 sm:p-5 flex flex-col justify-between space-y-3.5">
+      <div className="flex items-center justify-between pb-2.5 border-b border-[#E4E4E7] dark:border-[#27272A]">
+        <h3 className="font-display text-sm uppercase tracking-[0.06em] text-[#09090B] dark:text-white">
           Live Chat
         </h3>
-        <div className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400 font-medium">
-          <span>Connected</span>
+        <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#52525B] dark:text-[#A1A1AA]">
+          <ShieldCheckIcon className="w-3.5 h-3.5 text-[#09090B] dark:text-white" />
+          <span>{moderationEnabled ? "Guarded" : "Connected"}</span>
         </div>
       </div>
 
-      {/* Messages Stream */}
       <div
         ref={chatScrollRef}
         className="space-y-2.5 max-h-56 sm:max-h-64 overflow-y-auto pr-1"
       >
         {messages.length === 0 ? (
-          <div className="py-10 text-center space-y-1 text-xs text-zinc-400 dark:text-zinc-500">
+          <div className="py-8 text-center space-y-1 text-xs text-[#71717A]">
             <div>No live chat messages yet.</div>
-            <div className="text-[11px]">Send a message below to join the live stream discussion!</div>
+            <div className="text-[11px]">
+              Send a message below to join the live stream discussion.
+            </div>
           </div>
         ) : (
           messages.map((item) => (
             <div
               key={item.id}
-              className="flex items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed group"
+              className="flex items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed"
             >
-              <div className="relative w-6 h-6 rounded-full overflow-hidden bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 shrink-0 mt-0.5">
+              <div className="relative w-6 h-6 rounded-full overflow-hidden bg-[#F4F4F5] dark:bg-[#27272A] shrink-0 mt-0.5">
                 {item.avatar ? (
                   <Image
                     src={item.avatar}
@@ -79,17 +145,22 @@ export function LiveChat() {
                     className="object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center font-bold text-[10px] text-zinc-600 dark:text-zinc-300">
+                  <div className="w-full h-full flex items-center justify-center font-bold text-[10px] text-[#09090B] dark:text-white">
                     {item.sender.charAt(0)}
                   </div>
                 )}
               </div>
 
               <div className="min-w-0 flex-1">
-                <span className={`font-bold mr-1.5 ${item.color || "text-zinc-900 dark:text-zinc-100"}`}>
+                <span className="font-semibold mr-1.5 text-[#09090B] dark:text-white">
                   {item.sender}
                 </span>
-                <span className="text-zinc-700 dark:text-zinc-300 break-words">
+                {item.censored && (
+                  <span className="mr-1.5 px-1.5 py-0.5 rounded border border-[#DC2626] dark:border-[#EF4444] text-[#DC2626] dark:text-[#EF4444] text-[10px] font-mono uppercase">
+                    Censored
+                  </span>
+                )}
+                <span className="text-[#52525B] dark:text-[#A1A1AA] break-words">
                   {item.message}
                 </span>
               </div>
@@ -98,35 +169,45 @@ export function LiveChat() {
         )}
       </div>
 
-      {/* Input Field */}
-      <form onSubmit={handleSend} className="pt-1">
-        <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 focus-within:border-indigo-600 px-3 py-2 flex items-center gap-2 transition-colors">
-          <button
-            type="button"
-            aria-label="Add emoji"
-            className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors p-0.5 shrink-0"
-          >
-            <SmileIcon className="w-4 h-4" />
-          </button>
+      {moderationNotice && (
+        <div
+          role="alert"
+          className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#FAFAFA] dark:bg-[#09090B] border border-[#DC2626] dark:border-[#EF4444] text-[#DC2626] dark:text-[#EF4444] text-xs font-medium"
+        >
+          <ShieldAlertIcon className="w-3.5 h-3.5 shrink-0" />
+          <span>{moderationNotice.text}</span>
+        </div>
+      )}
 
+      <form onSubmit={handleSend} className="pt-1">
+        <div
+          className={`rounded-lg bg-white dark:bg-[#09090B] border px-3 h-9 flex items-center gap-2 transition-colors ${
+            moderationNotice?.type === "block"
+              ? "border-[#DC2626] dark:border-[#EF4444]"
+              : "border-[#E4E4E7] dark:border-[#27272A] focus-within:border-[#09090B] dark:focus-within:border-white"
+          }`}
+        >
           <input
             type="text"
             placeholder="Say something..."
             value={inputText}
-            onChange={(e) => setInputText(e.target.value.slice(0, 200))}
+            onChange={(e) => {
+              setInputText(e.target.value.slice(0, 200));
+              if (moderationNotice) setModerationNotice(null);
+            }}
             maxLength={200}
-            className="bg-transparent text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none flex-1 min-w-0"
+            className="bg-transparent text-xs text-[#09090B] dark:text-white placeholder:text-[#71717A] focus:outline-none flex-1 min-w-0"
           />
 
-          <span className="text-[10px] text-zinc-400 font-mono shrink-0">
+          <span className="text-[10px] text-[#71717A] font-mono tabular-nums shrink-0">
             {inputText.length}/200
           </span>
 
           <button
             type="submit"
-            disabled={!inputText.trim()}
+            disabled={!inputText.trim() || isSending}
             aria-label="Send chat message"
-            className="w-7 h-7 rounded-lg bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-white disabled:opacity-40 text-white dark:text-zinc-900 flex items-center justify-center transition-colors shrink-0 shadow-xs cursor-pointer disabled:cursor-not-allowed"
+            className="w-7 h-7 rounded-md bg-[#09090B] text-white hover:bg-[#27272A] dark:bg-white dark:text-[#09090B] dark:hover:bg-[#E4E4E7] disabled:opacity-40 flex items-center justify-center transition-colors shrink-0 cursor-pointer disabled:cursor-not-allowed"
           >
             <SendHorizontalIcon className="w-3.5 h-3.5" />
           </button>
