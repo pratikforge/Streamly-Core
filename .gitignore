@@ -58,3 +58,7 @@ Streamly_demo/public/clips/test_cut_*.mp4
 Streamly_demo/public/clips/judge_clip_*.mp4
 
 
+
+# Quarantined Reverse Engineering & Research Dumps (Cleanroom Isolation)
+analysis/
+analysis/opus_pro/
